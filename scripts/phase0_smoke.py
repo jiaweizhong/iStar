@@ -37,7 +37,6 @@ SPOT_RADIUS = 27.5  # Visium spot diameter 55 um
 SPOT_PITCH = 100.0  # center-to-center distance
 FINE = 0.25  # um; raster used to compute spot/superpixel overlap areas
 FULL_COVER = 0.999
-MARKER = "ERBB2"
 EPS_QUANTILE = 0.95  # per-gene spot tolerance: quantile of |A x_GT - y| / sqrt(y + 1) on the calibration ROI
 SUBSTANTIAL = 0.20  # §14.1 thresholds, measured from the split-half floor instead of a perfect score
 SEED = 0
@@ -257,7 +256,7 @@ def solve_alternative(A, y, eps, g, D, s, cover, upper, tau, level):
     return res, time.perf_counter() - t0
 
 
-def select_genes(genes, gene, lx, ly, n_roi):
+def select_genes(genes, gene, lx, ly, n_roi, marker):
     """Marker / high / medium / sparse / spatially variable, from counts and Moran's I in the ROI (§5.2)."""
     G = len(genes)
     counts = np.bincount(gene, minlength=G)
@@ -265,7 +264,9 @@ def select_genes(genes, gene, lx, ly, n_roi):
     pairs, _ = grid_edges(ROI_SIZE // 32)
     moran = np.array([morans_i(v, pairs) for v in maps])
 
-    picked = {"marker": int(np.flatnonzero(genes == MARKER)[0])}
+    if marker not in genes:
+        raise ValueError(f"marker gene {marker!r} is not in the panel")
+    picked = {"marker": int(np.flatnonzero(genes == marker)[0])}
     order = [k for k in np.argsort(-counts, kind="stable") if counts[k] > 0 and k not in picked.values()]
     picked.update(high=order[0], medium=order[len(order) // 2])
     picked["sparse"] = [k for k in order if counts[k] >= 100][-1]
@@ -294,6 +295,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", type=Path, required=True, help="dataset dir containing outs/")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--marker", default="ERBB2", help="tissue marker gene, fixed before seeing results")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -306,7 +308,7 @@ def main():
     test, cal = crop(gene_all, x, y, test_origin), crop(gene_all, x, y, cal_origin)
     print(f"test ROI origin {test_origin} ({test[0].size} tx); calibration ROI origin {cal_origin} ({cal[0].size} tx)")
 
-    panel = select_genes(genes, *cal, cal[0].size)
+    panel = select_genes(genes, *cal, cal[0].size, args.marker)
     panel.to_csv(args.out / "genes.csv", index=False)
     print(panel.to_string(index=False))
 
@@ -392,7 +394,7 @@ def main():
     meta = {
         "data": str(args.data), "test_roi_origin_um": test_origin, "calibration_roi_origin_um": cal_origin,
         "roi_size_um": ROI_SIZE, "resolutions_um": RESOLUTIONS, "spot_radius_um": SPOT_RADIUS,
-        "spot_pitch_um": SPOT_PITCH, "fine_raster_um": FINE, "qv_min": QV_MIN,
+        "spot_pitch_um": SPOT_PITCH, "fine_raster_um": FINE, "qv_min": QV_MIN, "marker": args.marker,
         "control_prefixes": CONTROL_PREFIXES, "filter_counts": filter_counts, "eps_quantile": EPS_QUANTILE,
         "substantial": SUBSTANTIAL, "seed": SEED, "gaps": "fixed to x_GT (main analysis)",
         "versions": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
