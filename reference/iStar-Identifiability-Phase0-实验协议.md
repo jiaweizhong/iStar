@@ -2,6 +2,7 @@
 
 > 版本：2026-08-15  
 > 对应研究计划：[iStar-Identifiability.md](./iStar-Identifiability.md)  
+> 实验记录：[iStar-Identifiability-Phase0-实验记录.md](./iStar-Identifiability-Phase0-实验记录.md)  
 > 目标：在复现 iStar 或训练新模型前，以最低计算成本判断真实 Xenium 数据上的亚 spot 不可辨识性是否足够严重。
 
 ## 1. Phase 0 要回答的核心问题
@@ -236,13 +237,13 @@ y = A x_{\mathrm{GT}}.
 对同一 spot 中两个 superpixels $`j_1,j_2`$：
 
 ```math
-x'_{j_1}=x_{j_1}+\epsilon,qquad x'_{j_2}=x_{j_2}-\epsilon.
+x'_{j_1}=x_{j_1}+\epsilon,\qquad x'_{j_2}=x_{j_2}-\epsilon.
 ```
 
 只要 $`0\le\epsilon\le x_{j_2}`$，就有：
 
 ```math
-Ax'=Ax,qquad x'\ge0.
+Ax'=Ax,\qquad x'\ge0.
 ```
 
 这是首个 sanity check，不作为最终 biologically plausible alternative。
@@ -258,7 +259,7 @@ Ax'=Ax,qquad x'\ge0.
 subject to：
 
 ```math
-\|Ax-y\|_2\le\varepsilon_{mathrm{spot}},\qquad x\ge0,
+\|Ax-y\|_2\le\varepsilon_{\mathrm{spot}},\qquad x\ge0,
 ```
 
 并逐级加入现实约束：

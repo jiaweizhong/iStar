@@ -304,14 +304,13 @@ High-res SSIM   : 1.0 → 0.7 → 0.4 → 0.1
 
 ## Audit 2 — Resolution vs. Ambiguity
 
-分别构建：
+主分析分别构建：
 
-- 64 μm；
 - 32 μm；
 - 16 μm；
 - 8 μm；
 
-或其他对应 iStar super-resolution ratios 的 aggregation operator。
+或其他对应 iStar super-resolution ratios 的 aggregation operator。64 μm 仅作为低分辨率 sanity check，不进入主分析统计。
 
 每个 resolution 计算：
 
@@ -466,7 +465,7 @@ U_g = \frac{1}{N}\sum_j U_{jg}.
 
 继续做完整模型论文的条件：
 
-1. spot reconstruction 完全一致；
+1. spot reconstruction 误差（spot RMSE）小于预注册数值容差；
 2. high-resolution PCC / SSIM 可以显著变化；
 3. 归一化 effective ambiguity 随 resolution 增加，且结果不是由 spot 外 zero columns 单独驱动；
 4. 加入 smoothness / morphology constraints 后 ambiguity 仍明显；
