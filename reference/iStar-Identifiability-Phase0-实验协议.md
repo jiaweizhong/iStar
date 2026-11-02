@@ -5,6 +5,23 @@
 > 实验记录：[iStar-Identifiability-Phase0-实验记录.md](./iStar-Identifiability-Phase0-实验记录.md)  
 > 目标：在复现 iStar 或训练新模型前，以最低计算成本判断真实 Xenium 数据上的亚 spot 不可辨识性是否足够严重。
 
+> **修订说明（2026-11-01）**：Phase 0 已按本协议完成，判定为 Go，§14.2 复现通过。本协议是预注册文件，原文保留不改。执行中的偏离与修正如下，详见[实验记录](./iStar-Identifiability-Phase0-实验记录.md)第 3 节"由冒烟测试确定的修正"和各预注册规则表。
+>
+> | 本协议原文 | 实际执行 |
+> |---|---|
+> | §4 数据放在 `data/raw/` | 放在 `/data/datasets/10Xgenomics/<切片>/`，所有下载文件都核对了 md5 |
+> | §6.1 QV 阈值待定 | qv ≥ 20（与 10x 的 metrics 一致）；control 前缀包括 `antisense_` |
+> | §7.3 $`y=Ax_{\mathrm{GT}}`$；§8.2 $`\|Ax-y\|_2\le\varepsilon`$ | $`y`$ 为 spot 圆盘内的直接计数，各分辨率相同；逐 spot 容差 $`\lvert(Ax-y)_i\rvert\le\kappa_g\sqrt{y_i+1}`$，$`\kappa_g`$ 按 gene 从 calibration ROI 估计 |
+> | §8.3 指标在全部 superpixel 上计算 | 主指标只比较 spot 内质量 $`c_jx_j`$（按覆盖比例加权）；gap 单独分析（Audit 3） |
+> | §8.2 约束级别 | 实现了非负、上界、TV、Moran's I、morphology；sparsity 没有实现 |
+> | §9 $`\mathcal A_{g,r}`$ 的 D 未指定 | D 取 spot 内质量的 rel_L1；扣除噪声底线后的版本作为必报的次要指标 |
+> | §5.3 64 μm 作为 sanity check | 只放附录：superpixel 大于 spot，面积加权模型失配 |
+> | §14.1 "实质差异"相对完美分数判定 | 相对劈半噪声底线判定 |
+> | §13 / §14.2 "Sample 2" | 实际用的是 Sample 1 Rep2（同一组织块的相邻切片），只算技术重复 |
+> | §5.1 每张切片 3–5 个 ROI | 每张切片 5 个 test ROI（五类各一）加 3 个 calibration ROI，按预注册规则自动选取 |
+> | §12 H&E prior audit | 做了两层：简单 H&E 特征（ridge 回归）和 iStar 官方代码（HIPT / DINOv3 / 打乱特征） |
+> | §16 最低结果清单里的图 | **尚未制作** |
+
 ## 1. Phase 0 要回答的核心问题
 
 给定高分辨率表达 $`x_{\mathrm{GT}}`$ 和模拟 Visium 聚合算子 $`A`$，构造低分辨率观测：

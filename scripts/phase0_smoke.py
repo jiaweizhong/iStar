@@ -88,13 +88,13 @@ def crop(gene, x, y, origin):
     return gene[keep], x[keep] - x0, y[keep] - y0
 
 
-def spot_centers(size):
+def spot_centers(size, offset=(0.0, 0.0)):
     """Hexagonal Visium-like layout, keeping only spots that lie fully inside the ROI."""
     dy = SPOT_PITCH * np.sqrt(3) / 2
     out = []
     for k in range(int(size // dy) + 1):
-        cy = SPOT_PITCH / 2 + k * dy
-        for cx in np.arange(SPOT_PITCH / 2 * (1 + k % 2), size, SPOT_PITCH):
+        cy = SPOT_PITCH / 2 + offset[1] + k * dy
+        for cx in np.arange(SPOT_PITCH / 2 * (1 + k % 2) + offset[0], size, SPOT_PITCH):
             if cx <= size - SPOT_RADIUS and cy <= size - SPOT_RADIUS:
                 out.append((cx, cy))
     return np.array(out)

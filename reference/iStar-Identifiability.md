@@ -3,6 +3,15 @@
 
 > Phase 0 的可执行数据与实验流程见：[iStar-Identifiability-Phase0-实验协议.md](./iStar-Identifiability-Phase0-实验协议.md)。
 
+> **Phase 0 与方法原型的结果（2026-11-01）**：详见[实验记录](./iStar-Identifiability-Phase0-实验记录.md)第 0 节。本文原文保留，只在相关位置加"结果"标注。
+> - P1：✅ 支持。5 张切片、2 种组织都成立。
+> - H2：⚠️ 只有弱版本成立。分辨率越高，可行解之间差异越大；但"超出测量噪声"的版本不成立。
+> - H3：❌ 在合理的 prior 之间不成立。HIPT、DINOv3、不同种子给出几乎相同的预测，但都离真值较远。
+> - H4：❌ 只靠约束的区间太宽；✅ 以 iStar 为中心的 conformal 区间可以校准，切片内和跨切片都达到 90% 覆盖率。
+> - §7 Go 标准：第 1–5 条和第 7 条满足；**第 6 条不满足**（换 prior / encoder / 种子不会产生明显不同的高分辨率预测）。
+> - §8 的方向据此调整为：iStar 预测 + 分层 conformal 校准，而不是 uncertainty head 或集成。
+> - 补充：8 μm 下单 gene、单格子的不确定性主要来自测量深度，iStar 已接近理想预测器；但多 gene 聚合读出（组织分割、细胞类型）也只达到两次独立测量间一致性的一半左右。
+
 > **复核结论（2026-08-14）：总体合理，建议继续 Phase 0。** 该 proposal 准确抓住了 iStar 的核心逆问题，但需区分三层概念：线性聚合算子的结构不可辨识性是数学事实；加入非负、空间和形态约束后的“有效歧义”是待验证的经验问题；模型 posterior 的校准能力则属于预测不确定性问题。
 
 ## 0. 假设复核与必要修正
@@ -174,13 +183,22 @@ n\uparrow,
 \boxed{ \text{higher super-resolution} \Rightarrow \text{larger feasible solution space} }
 ```
 
+> **结果**：原始 rel_L1 在 5 张切片上都随分辨率提高而显著增大（+0.51 到 +0.77）。但真值本身的 Poisson 噪声增长更快，扣除噪声底线后反而下降。所以只能写"可行解之间的差异更大"，不能写"超出噪声的歧义更大"。
+
 ### H3 — Prior Dependence
 
 当 weak measurement constraint 无法唯一确定 $`x`$ 时，高分辨率预测对 histology prior 的选择和扰动更敏感。该假设至少应通过 encoder/domain/seed sensitivity 与 H&E—expression correspondence perturbation 检验。
 
+> **结果**：不支持。在 spot 拟合程度相近的 prior 之间（HIPT、DINOv3、5 个种子），iStar 的预测几乎相同（彼此 rel_L1 0.21–0.30），而它们离真值是 0.43–0.94。只有打乱 H&E 与位置的对应关系才会改变结果，但这同时也会让 spot 拟合变差。所以问题不在"对 prior 敏感"，而在"稳定地偏离真值，且无法自察"。
+
 ### H4 — Calibratable Set or Posterior Uncertainty
 
 由 feasible-set bounds 或 probabilistic predictor 给出的 uncertainty，应在 Xenium 高分辨率真值上具有可校准性：标称覆盖率与经验覆盖率接近，同时区间不能依靠无限变宽获得虚假覆盖。
+
+> **结果**：
+> - feasible-set bounds 能覆盖真值（≥ 0.999），宽窄也和误差相关（Spearman 0.41–0.47），但太宽：spot 内宽度中位数为允许范围的 54%–100%；
+> - 以 iStar 为中心的分层 conformal 区间可以校准：切片内覆盖率 0.90，跨切片 0.91，宽度只有允许范围的 4%–15%；
+> - 但 8 μm 下区间几乎处处宽于预测值本身，需要理想预测器对照来解释。
 
 ---
 
@@ -470,8 +488,8 @@ U_g = \frac{1}{N}\sum_j U_{jg}.
 3. 归一化 effective ambiguity 随 resolution 增加，且结果不是由 spot 外 zero columns 单独驱动；
 4. 加入 smoothness / morphology constraints 后 ambiguity 仍明显；
 5. 某些 genes / regions 的 uncertainty 特别高；
-6. prior/encoder/seed perturbation 能产生 spot-consistent 但高分辨率不同的预测；
-7. proposed interval 或 posterior uncertainty 在 Xenium 真值上可校准。
+6. prior/encoder/seed perturbation 能产生 spot-consistent 但高分辨率不同的预测；**（结果：不满足）**
+7. proposed interval 或 posterior uncertainty 在 Xenium 真值上可校准。**（结果：conformal 区间满足）**
 
 ## No-Go
 
@@ -542,6 +560,14 @@ L = L_{\mathrm{spot}} + \lambda_1 L_{\mathrm{morph}} + \lambda_2 L_{\mathrm{unce
 - 区分 epistemic、measurement 与 extrapolation uncertainty；
 - 在患者或切片级独立 Xenium 数据上检查 coverage、calibration error 与 interval width；
 - 与 bootstrap ensemble、deep ensemble、conformal interval 和简单 feasible LP bounds 比较。
+
+> **结果**：
+> - 集成（不同种子、不同 encoder）的分歧远小于真实误差，不能当作不确定性；
+> - feasible LP bounds 太宽；
+> - 把预测投影回可行集不能提高准确度；
+> - 用高分辨率监督训练的先验只带来约 3% 的提升，在这套特征下 H&E 的信息量本身有限。
+>
+> 因此模型改造的主线改为：以 iStar 预测为中心，按 spot 内 / gap、表达量、分辨率分层做 conformal 校准，并按可信度自适应选择输出分辨率。
 
 ---
 
