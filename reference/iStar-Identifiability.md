@@ -12,6 +12,7 @@
 > - §7 Go 标准：第 1–5 条和第 7 条满足；**第 6 条不满足**（换 prior / encoder / 种子不会产生明显不同的高分辨率预测）。
 > - §8 的方向据此调整为：iStar 预测 + 分层 conformal 校准，而不是 uncertainty head 或集成。
 > - 补充：8 μm 下单 gene、单格子的不确定性主要来自测量深度，iStar 已接近理想预测器；但多 gene 聚合读出（组织分割、细胞类型）也只达到两次独立测量间一致性的一半左右。
+> - **定位调整（2026-11-03）**：UTOPIA（[UTOPIA.pdf](./UTOPIA.pdf)，iStar 同组，bioRxiv 2026-03）已覆盖"与模型无关的 conformal 置信度 + 按分辨率控制 FDR"。本工作的创新点改为：spot 级超分辨率的不可识别性（含理论）、对 iStar 评估方式的审计、底色偏差的机制、噪声与模型误差的拆分、不依赖同组织真值的跨组织校准。见 §9 和实验记录第 5 节。
 
 > **复核结论（2026-08-14）：总体合理，建议继续 Phase 0。** 该 proposal 准确抓住了 iStar 的核心逆问题，但需区分三层概念：线性聚合算子的结构不可辨识性是数学事实；加入非负、空间和形态约束后的“有效歧义”是待验证的经验问题；模型 posterior 的校准能力则属于预测不确定性问题。
 
@@ -569,6 +570,11 @@ L = L_{\mathrm{spot}} + \lambda_1 L_{\mathrm{morph}} + \lambda_2 L_{\mathrm{unce
 > - 用高分辨率监督训练的先验只带来约 3% 的提升，在这套特征下 H&E 的信息量本身有限。
 >
 > 因此模型改造的主线改为：以 iStar 预测为中心，按 spot 内 / gap、表达量、分辨率分层做 conformal 校准，并按可信度自适应选择输出分辨率。
+>
+> **补充（2026-11-03）**：这条主线的思路已被 UTOPIA 覆盖，只保留"不依赖 gene 的跨组织校准"作为新增部分。后续的模型改造尝试也都按预注册判定失败：
+> - 按 spot 观测缩放；
+> - 用 Poisson 损失重新训练：修好了底色，但表达区域变差；
+> - 学习型自适应区间（CQR）。
 
 ---
 
@@ -581,6 +587,15 @@ L = L_{\mathrm{spot}} + \lambda_1 L_{\mathrm{morph}} + \lambda_2 L_{\mathrm{unce
 3. 建立 resolution–ambiguity relationship；
 4. 提出 identifiability uncertainty metric；
 5. 提出 uncertainty-aware super-resolution model。
+
+> **修订（2026-11-03）**：第 5 条已被 UTOPIA 覆盖（与模型无关的 conformal 置信度、按分辨率控制 FDR），而且我们改进模型的尝试都没有成功。贡献改为：
+> 1. spot 级超分辨率不可识别性的形式化结论，以及低成本的可行解集审计（原第 1–3 条）；
+> 2. 对现有评估方式的审计：spot 一致性、单一同类基线、min-max 指标；
+> 3. 偏差机制：训练目标与输出层造成不表达区域的系统性高估，以及修正它与表达区域精度之间的此消彼长；
+> 4. 理想预测器对照：区间宽度中测量噪声与模型误差各占多少（替代原第 4 条的 identifiability uncertainty metric）；
+> 5. 不依赖同组织真值的跨组织校准，针对 UTOPIA 的主要局限。
+>
+> 论文中把 UTOPIA 作为对照方法，并说明我们沿用了它的哪些做法。
 
 ---
 
