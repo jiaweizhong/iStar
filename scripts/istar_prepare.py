@@ -61,11 +61,31 @@ def warp_he(data, W, H, chunk_rows=512):
     return out
 
 
+def dapi_rgb(data, W, H, level=1, chunk_rows=512):
+    """DAPI MIP (already in the Xenium frame) at PIXEL_UM as pseudo-histology: intensity scaled between the image's
+    1st and 99.5th percentiles, inverted (white background, dark nuclei), copied to three channels."""
+    with tifffile.TiffFile(data / "outs" / "morphology_mip.ome.tif") as tf:
+        img = tf.series[0].levels[level].asarray()
+        lo, hi = np.percentile(tf.series[0].levels[4].asarray(), [1, 99.5])
+    src_px = json.loads((data / "outs" / "experiment.xenium").read_text())["pixel_size"] * 2 ** level
+    n_cols, n_rows = int(np.ceil(W / PIXEL_UM)), int(np.ceil(H / PIXEL_UM))
+    out = np.empty((n_rows, n_cols, 3), np.uint8)
+    xs = (np.arange(n_cols) + 0.5) * PIXEL_UM / src_px
+    for r0 in range(0, n_rows, chunk_rows):
+        ys = (np.arange(r0, min(r0 + chunk_rows, n_rows)) + 0.5) * PIXEL_UM / src_px
+        Y, X = np.meshgrid(ys, xs, indexing="ij")
+        v = map_coordinates(img, [Y.ravel(), X.ravel()], order=1, cval=lo).reshape(Y.shape)
+        out[r0:r0 + len(ys)] = (255 * (1 - np.clip((v - lo) / (hi - lo), 0, 1)))[..., None].astype(np.uint8)
+        print(f"  resampled rows {r0 + len(ys)} / {n_rows}", flush=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--prefix", type=Path, required=True, help="iStar data directory")
     ap.add_argument("--skip-he", action="store_true", help="sections without H&E: write spots and counts only")
+    ap.add_argument("--dapi", action="store_true", help="sections without H&E: use the inverted DAPI MIP as the image")
     args = ap.parse_args()
     args.prefix.mkdir(parents=True, exist_ok=True)
 
@@ -88,7 +108,9 @@ def main():
     (args.prefix / "pixel-size.txt").write_text(f"{PIXEL_UM}\n")
     (args.prefix / "gene-names.txt").write_text("\n".join(genes) + "\n")
 
-    if not args.skip_he:
+    if args.dapi:
+        Image.fromarray(dapi_rgb(args.data, W, H)).save(args.prefix / "he-raw.jpg", quality=95)
+    elif not args.skip_he:
         Image.fromarray(warp_he(args.data, W, H)).save(args.prefix / "he-raw.jpg", quality=95)
     print("done")
 
