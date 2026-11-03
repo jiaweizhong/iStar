@@ -30,8 +30,10 @@ iStar 的训练只约束一件事：每个 spot 内 superpixel 预测值之和�
 | 只靠约束的上下界 | ❌ 能覆盖真值，宽窄也和误差相关，但太宽 |
 | 用集成 / encoder 分歧当不确定性 | ❌ 分歧远小于真实误差 |
 | 把 iStar 投影到可行集 | ❌ 8 μm 准确度不变 |
+| 按 spot 观测缩放 iStar（方向 A） | ❌ 按预注册判定失败：16/32 μm 误差降低 3%–10%，但 8 μm 有两张切片略差，底色也没有修好（伪计数被选得太大）。底色来自 iStar 的训练目标和输出层（[0, 1] 尺度上的 MSE，输出层为 ELU(α=0.01)+0.01），事后缩放难以在去噪和去底色之间两全 |
 | 高分辨率监督训练的先验（迁移 + 微调） | ⚠️ 约 3% 的小幅提升，排除离群 ROI 后不显著；只迁移不微调则比 iStar 差 |
 | 理想预测器对照 | ✅ 已完成：8 μm 下 iStar 的区间在各表达量层级都只比理想预测器宽 8%–28%，主要来自测量噪声；32 μm 下约为 1.6–2.1 倍，模型的份额更大 |
+| 学习型自适应区间（CQR，用推断时可得的 7 个特征） | ❌ 跨组织时覆盖率偏高（0.95–0.96），16/32 μm 区间没有显著变窄，8 μm 反而更宽。只是让可报告位置在 Breast、Mouse 上更多 |
 | 局部自适应（Poisson 归一化）conformal | ❌ 覆盖率保持，但没有提高可报告比例。在 8 μm，iStar 已与理想预测器相当（约 0.6% 对 0.7%），没有可以找回的空间 |
 | 按可信度自适应选择分辨率 | ✅ 描述性结果：dense gene 在 8 μm 几乎不能逐点报告，16 μm 约 2%，32 μm 约 7%–10%，其余约 88%–91% 的位置在任何分辨率下区间都宽于预测值 |
 
@@ -375,6 +377,76 @@ A 和 B 结论不一致时，两者都报告，并以 B 为准（B 不依赖 Poi
 - FDR 控制：实际 FDR（判为阳性中真值 ≤ τ 的比例，合并计算）≤ q 即通过；
 - 与"区间下界 > τ"比较：FDR 都 ≤ q 时，召回率更高者更好（描述性，报告 CI）。
 
+### 方向 A：按 spot 缩放修正底色的预注册规则（2026-11-03，运行前冻结）
+
+**问题**：iStar 训练时 spot 内预测之和的误差用 MSE 计算，低计数 spot 的误差几乎不受惩罚，所以在 gene 不表达的区域留下一层底色（Mouse、Colon 上为真值的 22–46 倍）。
+
+**方法**（只用推断时可得的 spot 计数）
+- 对每个 spot s 和 gene，缩放系数 $`f_s=(y_s+a)/(\sum_{m\in s}\hat p_m+a)`$；spot 内的 superpixel 取 iStar 训练时的圆盘（与 spot 拟合评估相同）；
+- spot 内的 superpixel 乘以所在 spot 的 $`f_s`$；空隙处乘以周围 spot 的 $`f_s`$ 的高斯加权平均（σ = 50 μm，截断 3σ）；
+- 伪计数 a 从 {0, 0.5, 1, 2, 5, 10, 20} 中选：在全部切片的 calibration ROI 上（dense gene、8 μm），使各切片平均 rel_L1 的平均值最小。只选一个全局的 a。
+
+**评估**：5 张有 iStar 的切片（Breast Rep1/Rep2、Mouse Rep1/Rep2、Colon）。
+- test ROI、dense gene、8/16/32 μm：修正后 ÷ iStar 的 rel_L1 比值减 1，用双向 bootstrap 估计 CI；
+- 整张切片、全部 gene：rel_L1、min-max RMSE、SSIM，iStar 与插值作为对照。
+
+**判定**
+- 某张切片"优于 iStar"：test ROI 的比值减 1 在 8 μm 的 CI 上限 < 0，且整张切片 rel_L1 的差值 CI 上限 < 0；
+- 方向 A 成功：Mouse 和 Colon 的切片都优于 iStar，且 Breast 的两张切片在任一分辨率上都没有显著变差（CI 下限 ≤ 0）。
+
+### 实验设计：多测一次能缩小多少解集的预注册规则（2026-11-03，运行前冻结）
+
+**问题**：不可识别性只能靠加信息来减轻。多一套错开的 spot 网格能让可行解集缩小多少？
+
+**设置**：沿用 Phase 0 的 test ROI、dense gene、8/16/32 μm、可行集定义（spot 约束、表达上界、TV 预算，空隙不固定）和校准值。
+- 单网格：原有网格；
+- 双网格：再叠加一套偏移 (50, 50/√3) μm 的网格，即原网格三角形空隙的中心；两套网格计数同一批转录本，误差容限 κ√(y+1) 用同一个 κ，上界和 TV 预算不变；
+- 这是同一切片测两次的理论上限，现实中只能用相邻切片，效果会更弱。
+- 切片：Breast Rep1、Mouse Rep1、Colon。
+
+**指标**
+- 上下界宽度：沿用 Audit 4，每个 ROI × gene × 分辨率随机抽 8 个 spot 内和 4 个空隙 superpixel（按单网格划分），在两种设计下各求最小值和最大值；
+- 最远可行解：沿用 Audit 3 的推离方向，求可行解与真值的 rel_L1（全部 superpixel）。
+
+**判定**（每张切片、每个分辨率）：对"双网格 ÷ 单网格的宽度减 1"（在每个 ROI × gene 内取平均）做双向 bootstrap。CI 上限 < −0.2 记为"多测一次显著缩小解集"（至少窄 20%）。最远可行解的 rel_L1 比值是描述性的。
+
+### 方向 A2：用 Poisson 损失重新训练 iStar 的预注册规则（2026-11-03，运行前冻结）
+
+**问题**：事后缩放修不好底色（方向 A）。底色来自训练目标：[0, 1] 尺度上的 MSE，加上输出层 ELU(α=0.01) + 0.01。直接换训练目标。
+
+**改动**（其余与 iStar 完全相同：HIPT 特征、4 × 256 的网络、学习率 1e-4、400 epoch、batch 大小规则、5 个种子取中位数）
+- 输出层改为 exp(线性层)，预测值是每个 8 μm superpixel 的计数率；输出层偏置初始化为 log(该 gene 的平均 spot 计数 ÷ 圆盘 superpixel 数)；
+- 损失：spot 内预测率之和 Λ 与原始 spot 计数 y 的 Poisson 负对数似然 Λ − y log Λ，每个 gene 除以该 gene 的平均 spot 计数后再对 gene 和 spot 取平均。
+
+**切片**：Breast Rep1/Rep2、Mouse Rep1/Rep2（DAPI）、Colon，依次训练。
+
+**评估与判定**：与方向 A 完全相同（test ROI 比值减 1 的双向 bootstrap、整张切片 rel_L1 / RMSE / SSIM），只是把"修正后"换成 Poisson 版本：
+- 某张切片在某分辨率"优于 iStar"：test ROI 比值减 1 的 CI 上限 < 0，且整张切片 rel_L1 差值的 CI 上限 < 0；
+- A2 成功：Mouse 和 Colon 的切片在三个分辨率上都优于 iStar，且 Breast 的两张切片在任一分辨率上都没有显著变差。
+- 另外报告 Colon 肌层两个 ROI 和 Mouse 低表达 ROI 的误差（描述性）。
+
+### 方向 B：学习型自适应区间（CQR）的预注册规则（2026-11-03，运行前冻结）
+
+**问题**：现有区间只按分辨率 × spot 内/gap × 预测值五分位分层，32 μm 下宽度是理想预测器的 1.6–1.9 倍。用推断时可得的信息估计每个位置的误差大小，能否在保持覆盖率的同时缩短区间？
+
+**特征**（不依赖具体 gene，按分辨率在块上计算）
+- iStar 预测值、5 个种子的标准差、插值预测值（σ = 50 μm）；
+- 最近 spot 的计数（换算到块面积）、块中心到最近 spot 中心的距离、3σ 内 spot 密度的高斯加权标准差（换算到块面积）、块的 spot 覆盖比例。
+- 计数类特征取 log1p。
+
+**方法**：CQR（Romano 等 2019）。每个分辨率分别训练 5% 和 95% 两个分位数模型（sklearn HistGradientBoostingRegressor，max_iter 300，学习率 0.05，min_samples_leaf 200，random_state 0，每个分辨率最多随机抽 50 万行训练）。校准打分 $`E=\max(\hat q_{lo}-g,\ g-\hat q_{hi})`$，按分辨率 × spot 内/gap 分层取 90% 分位数 Q，区间为 $`[\max(\hat q_{lo}-Q,0),\ \hat q_{hi}+Q]`$。
+
+**设置**：三张切片（Breast Rep1、Mouse Rep1、Colon），留一组织：
+- 分位数模型用另外两张切片 test ROI 的数据训练；
+- conformal 校准用这两张切片的 calibration ROI；
+- 在目标切片的 test ROI 上评估。
+- 对照：现有不依赖 gene 的 conformal，用同一批 calibration ROI 校准。
+
+**判定**（每个目标切片分别判）
+- 有效：CQR 覆盖率在 [0.85, 0.95]；
+- 更好：有效，并且 16 μm 和 32 μm 上"CQR ÷ 对照的平均宽度减 1"的双向 bootstrap CI 上限 < 0（宽度比在每个 ROI × gene 内计算）；
+- 描述性：8 μm 的宽度比、各分辨率覆盖率、可报告比例（宽度 ≤ 预测值，限于预测值 ≥ 1 的位置）、高表达判定（下界 > τ，τ 为测试位置真值第 90 百分位）的 FDR 和召回率。
+
 ### 用原文指标复评的预注册规则（2026-11-02，运行前冻结）
 
 **目的**：原文只用 min-max 归一化后的 RMSE / SSIM 评估。检验这个指标是否看不到 Mouse 上 iStar 在低表达区域多出的"底色"。
@@ -405,6 +477,8 @@ A 和 B 结论不一致时，两者都报告，并以 B 为准（B 不依赖 Poi
 | Colon：Phase 0 | ⚠️ Go 判定未全部通过（准则 1 ✅、3 ❌、5 ❌） | dense 层"实质差异"比例在 8/16/32 μm 为 0.83 / 0.80 / 0.89，但 16 μm 的 CI 下限 0.465 < 0.5；high 层 8 → 32 μm 的 rel_L1 下降 0.49，CI 为 [−0.34, 0.80]。原因是这个 panel 的高表达 gene 全是上皮 gene，5 个 test ROI 中有 2 个（边界区、均质区）落在肌层或黏膜下层，那里这些 gene 几乎不表达，LP 多为不可行，指标不稳定。在含上皮的 3 个 ROI 里，"实质差异"比例为 0.69–1.00，8 → 32 μm 的 rel_L1 下降 0.39–0.91，与 Breast 一致 |
 | Colon：iStar（H&E） | ✅ 整张切片与 Breast 一致；⚠️ ROI 级被局部失败主导 | spot 拟合 rel_L1 0.19、Pearson 0.98。整张切片全部 gene：rel_L1 比插值低 8% / 9% / 8%（8/16/32 μm，91%–97% 的 gene 更好），min-max RMSE 低约 30%，SSIM 高 0.07–0.08，与 Breast 几乎相同。test ROI 上，含上皮的 3 个 ROI 误差比中位数为 0.81–0.90；肌层的 2 个 ROI 为 2.95–3.05：上皮和 B 细胞 gene 在那里几乎不表达，iStar 仍给每个格子一层约 0.04 count 的底色，总量是真值的 22–46 倍。均值因此为 5.3（插值 1.4），满深度底线版 F 的 CI 为 [−16, 1.0]，无法解读。这与 Mouse 上的失败是同一种 |
 | Colon：conformal | ✅ 通过 | 以 iStar 为中心：覆盖率 0.934，宽度 / 上界 0.033；以插值为中心：0.933、0.031。R_B 在 8/16/32 μm 为 0.77 / 1.26 / 1.66，与 Breast、Mouse 的规律相同。可报告的位置：iStar 在 32 μm 为 6.7%（插值 0.7%），被选中区间的覆盖率 0.92 |
+| 方向 A：按 spot 缩放修正底色（5 张切片） | ❌ 按预注册判定失败；16/32 μm 有小幅稳定改进 | 选出的伪计数 a = 20，落在候选范围的边界上。Breast、Mouse 的 calibration ROI 偏好大 a，Colon 偏好 a = 0：低计数 spot 的修正要么带来 Poisson 噪声，要么修不动底色。test ROI 上修正后 ÷ iStar 减 1：16 μm −3% 到 −8%，32 μm −5% 到 −10%，CI 都在 0 以下；8 μm 为 −1% 到 −7%，Breast Rep1 的 CI 跨 0。整张切片 rel_L1：16/32 μm 降低 0.2%–2.8%；8 μm 在 Breast Rep1 和 Colon 上显著变差，但幅度只有 0.08% 和 0.03%。min-max RMSE 在所有切片、分辨率上降低 6%–16%；SSIM 有升有降。**底色没有修好**：a = 20 时，计数接近 0 的 spot 的缩放系数约为 0.94，几乎不起作用；Colon 肌层的两个 ROI 误差中位数只从 6.2 降到 4.6、从 4.6 降到 4.1，仍是插值的 2–3 倍 |
+| 方向 B：学习型自适应区间（CQR，留一组织） | ❌ 按预注册判定失败 | 覆盖率偏高且超出范围：Breast 0.956、Mouse 0.951、Colon 0.960（对照 0.909 / 0.929 / 0.918）。CQR ÷ 对照的宽度减 1：8 μm +44% 到 +139%；16 μm Breast +31%，Mouse −4%、Colon +3%（CI 跨 0）；32 μm Breast +14%，Mouse −9%、Colon −5%（CI 跨 0）。CQR 的条件覆盖更均匀（32 μm 各预测值五分位为 0.91–0.97），32 μm 可报告比例在 Breast、Mouse 上更高（13% 对 8%、7.5% 对 1.9%），Colon 持平。高表达判定的 FDR 更低（32 μm 0.01–0.03 对 0.05），但召回率也更低（0.03–0.12 对 0.05–0.27）。这些特征对误差的预测力没有超过"按预测值分层"，跨组织训练又使区间更保守 |
 | 跨组织校准（分层不按 gene） | ✅ 留一组织 3/3 通过 | 用另外两种组织校准：Breast 0.895、Mouse 0.920、Colon 0.919，宽度 / 上界 0.015–0.084。两两迁移 6 组覆盖率 0.885–0.918，各分辨率 0.869–0.938。同一切片内（分层不按 gene）对照为 0.893–0.923，所以跨组织几乎不损失覆盖率。代价是按 gene 的条件覆盖变差：覆盖率 < 0.8 的"ROI × gene"占 2.5%–10%（切片内 2.2%–5.1%）。三张切片都来自 Xenium，跨平台（真实 Visium）未检验 |
 | conformal selection（BH，q = 0.1 / 0.2；Breast、Mouse 各切片内与跨切片，Colon 切片内） | ⚠️ 只在 32 μm 稳定控制住 FDR | q = 0.1 时实际 FDR：32 μm 0.03–0.09（有判定的 4 组都 ≤ 0.1），16 μm 0.06–0.15（只有 Colon 达标，1/4），8 μm 0.18–0.26（0/4）。q = 0.2：32 μm 5/5 通过，16 μm 3/4，8 μm 1/4。8/16 μm 的超标说明校准 ROI 与 test ROI 之间不满足可交换性（ROI 类型不同、空间相关）。召回率与"区间下界 > τ"相比：32 μm 下 Breast、Colon 更高（0.33–0.40 对 0.22–0.25），Mouse 更低（0–0.08 对 0.03–0.13）；Mouse 跨切片在 q = 0.1 时一个都没选出来，因为按 gene 分层后校准位置太少，p 值下限太高 |
 | 用原文指标复评（整张切片、全部 gene） | ❌ 原文指标没有掩盖错误：两种组织、三个分辨率都判为否 | iStar − 插值在三种指标上的 CI 都显示 iStar 更好。Mouse（DAPI）：rel_L1 比插值低 5% / 5% / 4%（8/16/32 μm），min-max RMSE 低 23%–26%，SSIM 高 0.05–0.09；Breast：rel_L1 低 8%–9%，RMSE 低 28%–29%，SSIM 高 0.12–0.13。两种指标结论一致，差别只在幅度：rel_L1 下的增益只有原文 RMSE 下的五分之一到三分之一。test ROI 上的局部失败（上一行）在整张切片平均中被稀释，与 test ROI 结果的差异来自评估范围，而不是指标 |
@@ -499,6 +573,12 @@ scripts/run_colon.sh
   --out results/phase1/transfer
 .venv/bin/python -I scripts/phase1_selection.py --cal-residuals results/phase1/transfer/residuals_<切片>.parquet \
   --cal-rois calibration|all --conformal <conformal 输出目录> --out results/phase1/selection/<组名>
+# 方向 A2：Poisson 损失重新训练 iStar（GPU，5 张切片依次训练后评估）；方向 B：CQR（留一组织）
+scripts/run_istar_poisson.sh
+OMP_NUM_THREADS=4 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 .venv-gpu/bin/python scripts/phase1_cqr.py \
+  --section <名称>=<数据目录>=<formal 目录> ... --out results/phase1/cqr
+# 方向 A：按 spot 缩放（5 张切片一起跑，先选伪计数再评估）
+OMP_NUM_THREADS=4 .venv-gpu/bin/python scripts/phase1_rescale.py --section <名称>=<数据目录>=<formal 目录> ... --out results/phase1/rescale
 # 我们的方法 vs iStar：每组以 iStar 为中心的 conformal 运行各跑一次（需要测试切片的 iStar 种子模型）
 OMP_NUM_THREADS=4 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 .venv-gpu/bin/python scripts/phase1_vs_istar.py \
   --conformal <conformal 输出目录> --test-data <测试切片> --test-formal results/phase0/formal_<测试切片> --out results/phase1/vs_istar/<组名>
