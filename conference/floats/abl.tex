@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Loss and output-layer ablation on colon (8\um)}
+\label{tab:abl}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccc}
+\toprule
+Loss & Output & Muscle 1 & Muscle 2 & Epithelium & Whole slide\\
+\midrule
+MSE & ELU & 3.64 & 3.16 & 0.86 & 1.66\\
+MSE & exp & 1.38 & 1.25 & 0.84 & 1.68\\
+Poisson & ELU & 1.13 & \textbf{1.01} & 0.85 & 1.66\\
+Poisson & exp & \textbf{1.10} & 1.03 & 0.85 & 1.71\\
+\midrule
+\multicolumn{2}{l}{Interpolation} & 1 & 1 & 1 & 1.79\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize ROI columns: gene-median error relative to interpolation. Whole slide: gene-median relative $L_1$. MSE with ELU is iStar's configuration; five seeds per cell, as in iStar.}
+\vspace{-3mm}
+\end{table}

@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Empirical FDR of the original UTOPIA ($q=0.1$)}
+\caption{Mean FDP of UTOPIA over random calibration placements ($q=0.1$)}
 \label{tab:utopia}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -8,12 +8,12 @@
 \toprule
 Setting & 8\um & 16\um & 32\um\\
 \midrule
-Demo (gastric) & \textbf{0.44} [.33, .55] & \textbf{0.28} [.21, .36] & \textbf{0.18} [.13, .23]\\
-Breast Rep1 & \textbf{0.19} [.17, .21] & 0.100 [.089, .112] & 0.098 [.091, .105]\\
-Breast Rep2 & \textbf{0.28} [.26, .31] & \textbf{0.16} [.14, .18] & 0.103 [.094, .111]\\
-Colon & \textbf{0.20} [.16, .24] & \textbf{0.135} [.117, .155] & 0.102 [.092, .111]\\
+Demo (gastric)$^{a}$ & \textbf{0.44} [.33, .55] & \textbf{0.28} [.21, .36] & \textbf{0.18} [.13, .23]\\
+Breast Rep1$^{b}$ & \textbf{0.19} [.17, .21] & 0.100 [.089, .112] & 0.098 [.091, .105]\\
+Breast Rep2$^{b}$ & \textbf{0.28} [.26, .31] & \textbf{0.16} [.14, .18] & 0.103 [.094, .111]\\
+Colon$^{b}$ & \textbf{0.20} [.16, .24] & \textbf{0.135} [.117, .155] & 0.102 [.092, .111]\\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\linewidth}{\scriptsize Mean over 8 random placements of the per-target FDP, averaged over targets; 95\% bootstrap CI over placements in brackets. Bold: CI lower bound $>q$ (pre-registered ``exceeds'').}
+\parbox{\linewidth}{\scriptsize FDP pooled over histology clusters per target, averaged over 8 random placements and then over targets; 95\% bootstrap CI over placements within the slide. Bold: CI lower bound $>q$. $^{a}$Authors' data and UNI features, 504-superpixel ROIs with $\ge$90\% tissue. $^{b}$DINOv3 features, 256-superpixel ROIs with $\ge$60\% tissue.}
 \vspace{-3mm}
 \end{table}

@@ -50,14 +50,14 @@ def fig1():
     bins = np.logspace(np.log10(th.lam.quantile(0.01)), np.log10(th.lam.quantile(0.99)), 12)
     mid = np.sqrt(bins[1:] * bins[:-1])
     cut = pd.cut(th.lam, bins)
-    for col, color, name in (("rel_l1", BLUE, "Ambiguity D (farthest feasible)"),
-                             ("rel_l1_floor", ORANGE, "Noise floor (split-half)")):
+    for col, color, name in (("rel_l1", BLUE, "Constructed alternative D̃ (lower bound on D)"),
+                             ("rel_l1_floor", ORANGE, "Split-half reference")):
         a.scatter(th.lam, th[col], s=4, color=color, alpha=0.15, linewidths=0)
         q = th.groupby(cut, observed=False)[col].quantile([0.25, 0.5, 0.75]).unstack()
         a.fill_between(mid, q[0.25], q[0.75], color=color, alpha=0.2, linewidth=0)
         a.plot(mid, q[0.5], color=color, label=name, marker="o", markersize=4)
     lam = np.logspace(np.log10(bins[0]), np.log10(bins[-1]), 200)
-    a.plot(lam, 2 * (i0e(lam) + i1e(lam)), color=MUTED, linestyle="--", linewidth=1.2, label="Poisson floor N(λ)")
+    a.plot(lam, 2 * (i0e(lam) + i1e(lam)), color=MUTED, linestyle="--", linewidth=1.2, label="Poisson thinning N(λ)")
     a.set(xscale="log", yscale="log", xlabel="Expected count per superpixel λ", ylabel="rel L1 vs truth",
           title="a  Depth")
     a.legend(loc="lower left", fontsize=7)
@@ -155,19 +155,30 @@ def slope(ax, pairs, labels, title, ylabel=None):
 def fig4():
     check = pd.read_csv(ROOT / "results/phase1/calib_repr/unit_vs_tile_check.csv")
     m = check[check.method == "U0"].groupby(["section", "res_um", "split"]).FDP.mean().unstack("split").reset_index()
-    ex = pd.read_csv(ROOT / "results/phase1/utopia_original/checks_summary.csv")
-    sec = {"xenium_breast_sample1": (BLUE, "o", "Breast Rep1"), "xenium_breast_sample1_rep2": (BLUE, "s", "Breast Rep2"),
-           "xenium_colon_nondiseased": (AQUA, "o", "Colon")}
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.5, 2.1), sharey=True, layout="constrained")
-    slope(a, [(r.unit, r.tile, TISSUE[r.section], "o") for r in m.itertuples()], ["Random\npositions", "Random\ntiles"],
+    import glob
+    mech = pd.concat([pd.read_csv(f).assign(setting=Path(f).stem.rsplit("_", 1)[0], placement=Path(f).stem.rsplit("_", 1)[1])
+                      for f in glob.glob(str(ROOT / "results/phase1/utopia_original/mechanism/*.csv"))])
+    mm = (mech.groupby(["setting", "res_um", "design", "placement", "target"]).FDP.mean()
+          .groupby(["setting", "res_um", "design"]).mean().unstack("design").reset_index())
+    style = {"breast_r1": (BLUE, "o"), "breast_r2": (BLUE, "s"), "colon": (AQUA, "o"), "demo": (YELLOW, "D")}
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.5, 2.2), sharey=True, gridspec_kw={"width_ratios": [1, 1.4]},
+                               layout="constrained")
+    slope(a, [(r.unit, r.tile, TISSUE[r.section], "o") for r in m.itertuples()], ["Random\nlocations", "Random\ntiles"],
           "a  iStar", "Mean FDP")
-    slope(b, [(r.fdp_roi, r.fdp_test_half, sec[r.section][0], sec[r.section][1]) for r in ex.itertuples()],
-          ["ROIs\n(released)", "Test\nhalf"], "b  UTOPIA")
+    for r in mm.itertuples():
+        color, marker = style[r.setting]
+        v = [r.roi_cv, r.blocks_oos, r.random_oos]
+        b.plot([0, 1, 2], v, color=color, linewidth=1, alpha=0.6)
+        b.scatter([0, 1, 2], v, s=18, color=color, marker=marker, edgecolors="white", linewidths=0.8, zorder=3)
+    b.axhline(Q, color=MUTED, linestyle="--", linewidth=1)
+    b.set(xticks=[0, 1, 2], xticklabels=["ROIs,\ncross-fit", "Blocks,\nheld-out", "Random,\nheld-out"],
+          xlim=(-0.35, 2.35), title="b  UTOPIA")
+    b.grid(axis="x", visible=False)
     hs = [plt.Line2D([], [], color=c, marker=mk, linestyle="", markersize=4, label=lab) for c, mk, lab in
-          ((BLUE, "o", "Breast Rep1"), (BLUE, "s", "Breast Rep2"), (ORANGE, "o", "Mouse brain"), (AQUA, "o", "Colon"))]
-    fig.legend(handles=hs, loc="outside lower center", ncol=4, fontsize=6.5, handletextpad=0.2, columnspacing=0.8)
+          ((YELLOW, "D", "Demo"), (BLUE, "o", "Breast Rep1"), (BLUE, "s", "Breast Rep2"), (ORANGE, "o", "Mouse"),
+           (AQUA, "o", "Colon"))]
+    fig.legend(handles=hs, loc="outside lower center", ncol=5, fontsize=5.8, handletextpad=0.1, columnspacing=0.5)
     save(fig, "fig4_exchangeability")
-
 
 def fig5():
     d = pd.read_csv(ROOT / "results/phase1/utopia_original/utopia_original_rows.csv")
@@ -183,7 +194,7 @@ def fig5():
             ax.plot([k - 0.28, k + 0.28], [np.median(v)] * 2, color=INK, linewidth=1.5)
         ax.axhline(Q, color=MUTED, linestyle="--", linewidth=1)
         ax.set(xticks=range(len(SETTINGS)), xticklabels=[n.replace("\n", " ") for n, _, _ in SETTINGS.values()],
-               ylabel="FDR per target")
+               ylabel="Mean FDP")
         ax.set_title(f"{res} µm", fontsize=8)
         ax.grid(axis="x", visible=False)
         ax.tick_params(axis="x", labelsize=7)

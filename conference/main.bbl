@@ -33,6 +33,12 @@ D.~Zhang, A.~Schroeder, H.~Yan, H.~Yang, J.~Hu, M.~Y.~Y. Lee, K.~S. Cho,
   spatial transcriptomics with histology,'' \emph{Nature Biotechnology},
   vol.~42, no.~9, pp. 1372--1377, 2024.
 
+\bibitem{xue2024scstgcn}
+S.~Xue, F.~Zhu, J.~Chen, and W.~Min, ``Inferring single-cell resolution spatial
+  gene expression via fusing spot-based spatial transcriptomics, location, and
+  histology using {GCN},'' \emph{Briefings in Bioinformatics}, vol.~26, no.~1,
+  p. bbae630, 2024.
+
 \bibitem{jin2026utopia}
 K.~Jin, Z.~Chen, X.~Yu, M.~Yuan, A.~Schroeder, others, Z.~Ren, N.~R. Zhang, and
   M.~Li, ``Multiscale confidence quantification for virtual spatial
@@ -57,6 +63,34 @@ Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate: a
 Y.~Jin and E.~J. Cand{\`e}s, ``Selection by prediction with conformal
   p-values,'' \emph{Journal of Machine Learning Research}, vol.~24, no. 244,
   pp. 1--41, 2023.
+
+\bibitem{chen2025vgat}
+Z.~Chen, M.~Han, X.~Zhang, S.~Ma, T.~Liu, X.~Wei, and L.~Zhang, ``{VGAT}: A
+  cancer survival analysis framework transitioning from generative visual
+  question answering to genomic reconstruction,'' in \emph{2025 IEEE
+  International Conference on Multimedia and Expo (ICME)}.\hskip 1em plus 0.5em
+  minus 0.4em\relax IEEE, 2025, pp. 1--6.
+
+\bibitem{by2001}
+Y.~Benjamini and D.~Yekutieli, ``The control of the false discovery rate in
+  multiple testing under dependency,'' \emph{The Annals of Statistics},
+  vol.~29, no.~4, pp. 1165--1188, 2001.
+
+\bibitem{mao2024spatial}
+H.~Mao, R.~Martin, and B.~J. Reich, ``Valid model-free spatial prediction,''
+  \emph{Journal of the American Statistical Association}, vol. 119, no. 546,
+  pp. 904--914, 2024.
+
+\bibitem{sun2024tissue}
+E.~D. Sun, R.~Ma, P.~Navarro~Negredo, A.~Brunet, and J.~Zou, ``{TISSUE}:
+  uncertainty-calibrated prediction of single-cell spatial transcriptomics
+  improves downstream analyses,'' \emph{Nature Methods}, vol.~21, pp. 444--454,
+  2024.
+
+\bibitem{tan2026stimage}
+X.~Tan, others, and Q.~Nguyen, ``Robust and interpretable prediction of gene
+  markers and cell types from spatial transcriptomics data,'' \emph{Nature
+  Communications}, 2026, doi:10.1038/s41467-026-68487-0.
 
 \bibitem{janesick2023xenium}
 A.~Janesick \emph{et~al.}, ``High resolution mapping of the tumor

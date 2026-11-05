@@ -81,8 +81,10 @@ def main():
     cb.set_label(f"{args.gene} counts per 8 µm superpixel", fontsize=7)
     cb.ax.tick_params(labelsize=6.5)
     save(fig, "fig_maps")
-    print({roi: {k: round(float(v.sum() / max(maps[roi]['truth'].sum(), 1e-12)), 2) for k, v in m.items()}
-           for roi, m in maps.items()})
+    for roi, m in maps.items():  # total relative to truth, and absolute error per superpixel (counts)
+        t = m["truth"]
+        print(roi, {k: (round(float(v.sum() / max(t.sum(), 1e-12)), 2), round(float(np.abs(v - t).mean()), 4))
+                    for k, v in m.items()})
 
 
 if __name__ == "__main__":

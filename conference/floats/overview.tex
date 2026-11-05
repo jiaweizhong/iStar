@@ -3,10 +3,10 @@
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[font=\sffamily,
-  box/.style={draw=black, line width=1pt, rounded corners=4pt, align=center, minimum height=1.25cm,
+  box/.style={draw=black, line width=1pt, rounded corners=4pt, align=center, minimum height=0.95cm,
               text width=3.7cm, font=\sffamily\footnotesize},
   stage1/.style={box, fill=dioYellow}, stage2/.style={box, fill=dioBlue}, stage3/.style={box, fill=dioGreen},
-  truth/.style={box, fill=dioPurple, text width=9.4cm, minimum height=0.8cm},
+  truth/.style={box, fill=dioPurple, text width=7.4cm, minimum height=0.6cm},
   fail/.style={draw=dioRedLine, line width=1pt, rounded corners=4pt, fill=dioRed, align=left, text width=3.7cm,
                font=\sffamily\scriptsize, inner sep=4pt},
   blockarrow/.style={single arrow, draw=black, line width=1pt, fill=white, minimum height=0.95cm,
@@ -19,14 +19,14 @@
 \node[stage2, right=0.15cm of a1] (map) {\textbf{Super-resolved map}\\ 8 / 16 / 32\um\ expression\\ iStar, XFuse};
 \node[blockarrow, right=0.15cm of map] (a2) {calibrate};
 \node[stage3, right=0.15cm of a2] (conf) {\textbf{Calibrated discoveries}\\ conformal p-values + BH\\ UTOPIA};
-\node[truth, above=0.75cm of map] (truth) {\textbf{Xenium truth} \,|\, transcripts in every superpixel; spots are pooled from the same transcripts};
+\node[truth, above=0.45cm of map] (truth) {\textbf{Xenium reference} \,|\, observed transcripts in every superpixel; spots are pooled from the same transcripts};
 \draw[eval] (truth.west) -| (obs.north);
 \draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {evaluate} (map.north);
 \draw[eval] (truth.east) -| (conf.north);
 
-\node[fail, below=0.55cm of obs] (f1) {\textbf{Not identified} (Sec.~\ref{sec:meas})\\ Many sub-spot patterns fit the spots. The ambiguity exceeds noise and survives deeper sequencing and a second grid.};
-\node[fail, below=0.55cm of map] (f2) {\textbf{Modest gain, local failure} (Sec.~\ref{sec:pred})\\ 5--11\% better than interpolation; in colon muscle a floor makes iStar 3\texttimes\ and XFuse 9\texttimes\ worse.};
-\node[fail, below=0.55cm of conf] (f3) {\textbf{FDR exceeded} (Sec.~\ref{sec:calib})\\ Intervals keep coverage, but ROI calibration is not exchangeable with the test region: 8\um\ FDR 0.19--0.44 at \textit{q}\,=\,0.1.};
+\node[fail, below=0.3cm of obs] (f1) {\textbf{Not identified} (Sec.~\ref{sec:meas})\\ Spot-consistent alternatives exceed measurement variability; depth and a second grid barely help.};
+\node[fail, below=0.3cm of map] (f2) {\textbf{Modest gain, local failure} (Sec.~\ref{sec:pred})\\ 5--11\% better than interpolation; in colon muscle a floor, mainly from the loss, makes iStar 3\texttimes\ worse.};
+\node[fail, below=0.3cm of conf] (f3) {\textbf{FDP inflated} (Sec.~\ref{sec:calib})\\ 8\um\ mean FDP 0.19--0.44 at \textit{q}\,=\,0.1; driven by contiguous calibration regions.};
 \draw[link] (obs) -- (f1);
 \draw[link] (map) -- (f2);
 \draw[link] (conf) -- (f3);
