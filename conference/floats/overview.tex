@@ -26,7 +26,7 @@
 
 \node[fail, below=0.3cm of obs] (f1) {\textbf{Not identified} (Sec.~\ref{sec:meas})\\ Spot-consistent alternatives exceed measurement variability; depth and a second grid barely help.};
 \node[fail, below=0.3cm of map] (f2) {\textbf{Modest gain, local failure} (Sec.~\ref{sec:pred})\\ 5--11\% better than interpolation; in colon muscle a floor, mainly from the loss, makes iStar 3\texttimes\ worse.};
-\node[fail, below=0.3cm of conf] (f3) {\textbf{FDP inflated} (Sec.~\ref{sec:calib})\\ 8\um\ mean FDP 0.19--0.44 at \textit{q}\,=\,0.1; driven by contiguous calibration regions.};
+\node[fail, below=0.3cm of conf] (f3) {\textbf{FDP inflated} (Sec.~\ref{sec:calib})\\ Per cluster near nominal, but slide-level FDP at 8\um\ is 0.19--0.44 at \textit{q}\,=\,0.1, driven by contiguous calibration.};
 \draw[link] (obs) -- (f1);
 \draw[link] (map) -- (f2);
 \draw[link] (conf) -- (f3);
