@@ -25,7 +25,14 @@ We used the released implementation with three changes to the experimental confi
 
 Table~\ref{tab:utopia} reports the mean FDP over placements, averaged over targets. At 8\um\ it exceeds $q$ in all four settings, by a factor of two to four, and at 16\um\ in three of them. At 32\um\ only the demo is clearly above; our sections sit at about 0.10. With $2\times10^3$ to $3\times10^4$ discoveries per target and placement on average, these are not small-sample fluctuations, and they are not driven by a few targets either (Fig.~\ref{fig:targets}). At 8\um, 17--19 of the 21 genes on each section exceed $q$, the worst reaching 0.53--0.66. The confidence intervals describe variation over placements within a slide, not over patients or tissues.
 
-Per cluster, the picture is milder. For each target and each cluster that makes discoveries, we averaged the cluster's FDP over the eight placements, counting placements without discoveries as zero, and then averaged over clusters. At 8\um\ this mean is 0.12 [0.10, 0.14] and 0.14 [0.12, 0.16] on the two breast sections, 0.10 [0.07, 0.14] on colon and 0.15 [0.10, 0.20] on the demo; at 16 and 32\um\ it is 0.07--0.12. The cluster-wise guarantee thus holds approximately, while the slide-level FDP does not. The difference lies in how discoveries are distributed. Within a cluster, the number of discoveries and their FDP are strongly correlated across placements (median correlation 0.75--0.98). A cluster whose calibration happens to be unrepresentative therefore contributes many discoveries, most of them false, and dominates the pooled count. Cluster-wise calibration does not by itself make the slide-wide set of discoveries reliable.
+The inflation is more moderate per cluster. For each target and each cluster that makes discoveries, we averaged the cluster's FDP over the eight placements, counting placements without discoveries as zero, and then averaged over clusters. At 8\um\ this mean is 0.12 [0.10, 0.14] and 0.14 [0.12, 0.16] on the two breast sections, 0.10 [0.07, 0.14] on colon and 0.15 [0.10, 0.20] on the demo; at 16 and 32\um\ it is 0.07--0.12. Cluster-level error rates are thus mildly inflated at 8\um, with confidence intervals above $q$ on both breast sections, whereas the slide-level FDP is inflated far more. The gap follows from how the pooled FDP weights the clusters. Writing $w_c=R_c/\sum_{c'}R_{c'}$ for a cluster's share of the discoveries in one placement,
+\[
+\mathrm{FDP}=\sum_c w_c\,\mathrm{FDP}_c,
+\]
+\[
+\mathbb E[\mathrm{FDP}]=\sum_c\mathbb E[w_c]\,\mathbb E[\mathrm{FDP}_c]+\sum_c\mathrm{Cov}(w_c,\mathrm{FDP}_c).
+\]
+Per-cluster control bounds the first term only. Here, the covariance is large. Within a cluster, the number of discoveries and their FDP are strongly correlated across placements (median correlation 0.75--0.98), so a cluster whose calibration happens to be unrepresentative contributes many discoveries, most of them false, and dominates the pooled count. Cluster-wise calibration does not by itself make the slide-wide set of discoveries reliable.
 
 \input{floats/targets}
 
@@ -38,4 +45,4 @@ Because the two recalibrations differ only in whether the calibration units are 
 
 Two simpler explanations find no support. Correcting a running-maximum normalization in the released code changes the mean FDP on our sections by at most 0.03 in either direction, and on the demo it mostly raises the FDP. Nor does the histology composition of a placement predict its FDP: across placements, the correlation has a sign that varies between settings ($\rho$ from $-0.83$ to $0.76$, eight placements each), unlike in our iStar experiment, so the clusters do not capture what separates the calibration regions from the rest.
 
-The picture that emerges is that the p-values are valid on average over the slide, and the per-cluster error rates are close to nominal, yet the slide-wide set of discoveries is not reliable, because calibration from contiguous regions misrepresents the places where discoveries are made.
+The picture that emerges is that the p-values are valid on average over the slide, and the per-cluster error rates are only mildly inflated, yet the slide-wide set of discoveries is not reliable, because calibration from contiguous regions misrepresents the places where discoveries are made.
