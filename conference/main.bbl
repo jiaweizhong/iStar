@@ -71,6 +71,12 @@ Z.~Chen, M.~Han, X.~Zhang, S.~Ma, T.~Liu, X.~Wei, and L.~Zhang, ``{VGAT}: A
   International Conference on Multimedia and Expo (ICME)}.\hskip 1em plus 0.5em
   minus 0.4em\relax IEEE, 2025, pp. 1--6.
 
+\bibitem{dai2026hgp}
+J.~Dai, C.~Wu, M.~Wu, Q.~Zhang, Z.~Wu, J.~Zhang, and H.~Xu, ``{HGP-Mamba}:
+  Integrating histology and generated protein features for {Mamba}-based
+  multimodal survival risk prediction,'' \emph{arXiv preprint
+  arXiv:2603.16421}, 2026.
+
 \bibitem{by2001}
 Y.~Benjamini and D.~Yekutieli, ``The control of the false discovery rate in
   multiple testing under dependency,'' \emph{The Annals of Statistics},
