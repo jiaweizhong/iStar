@@ -36,7 +36,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--model", action="append", default=[], help="name=prefix of another method's cnts-super")
     args = ap.parse_args()
+    models = dict(m.split("=") for m in args.model)
     args.out.mkdir(parents=True, exist_ok=True)
     prefix = args.data / "istar"
     names = (prefix / "gene-names.txt").read_text().split()
@@ -46,7 +48,19 @@ def main():
     tissue8 = ia.tissue_mask_superpixels(args.data, shape8).ravel()
     maps["istar"] = pg.istar_maps(prefix, genes, shape8)
     maps["interp"] = pg.interp_maps(prefix, genes, shape8, tissue8)
-    keep = [k for k, g in enumerate(genes) if maps["truth"][tissue8, k].sum() > 0]
+    excluded8 = np.zeros_like(tissue8)
+    support = {}  # every model is scored on the common support: genes each kept, superpixels each predicted
+    for name, pre in models.items():
+        have = {g for g in genes if (Path(pre) / "cnts-super" / f"{g}.pickle").exists()}
+        with open(Path(pre) / "cnts-super" / f"{min(have)}.pickle", "rb") as f:
+            predicted = np.isfinite(pickle.load(f)).ravel()
+        support[name] = {"genes_missing": sorted(set(genes) - have),
+                         "tissue_superpixels_without_prediction": int((tissue8 & ~predicted).sum())}
+        excluded8 |= tissue8 & ~predicted
+        tissue8 = tissue8 & predicted
+        maps[name] = pg.istar_maps(Path(pre), [g if g in have else min(have) for g in genes], shape8)
+    missing = {g for v in support.values() for g in v["genes_missing"]}
+    keep = [k for k, g in enumerate(genes) if maps["truth"][tissue8, k].sum() > 0 and g not in missing]
     print(f"{tissue8.sum()} tissue superpixels, {len(keep)} genes", flush=True)
 
     rows = []
@@ -58,8 +72,11 @@ def main():
             mm = {k: pg.coarsen(v, shape8, f)[0] for k, v in maps.items()}
             shape = pg.coarsen(maps["truth"][:, :1], shape8, f)[1]
             tissue = pg.coarsen(tissue8[:, None].astype(np.float32), shape8, f)[0].ravel() > f * f / 2
+            tissue &= pg.coarsen(excluded8[:, None].astype(np.float32), shape8, f)[0].ravel() == 0
         for k in keep:
-            for label, (p, t) in {"istar": ("istar", "truth"), "interp": ("interp", "truth"), "floor": ("h1", "h2")}.items():
+            pairs = {"istar": ("istar", "truth"), "interp": ("interp", "truth"), "floor": ("h1", "h2"),
+                     **{name: (name, "truth") for name in models}}
+            for label, (p, t) in pairs.items():
                 rows.append({"res_um": res, "gene": genes[k], "comparison": label,
                              **scores(mm[p][:, k].astype(np.float64), mm[t][:, k].astype(np.float64), tissue, shape)})
         print(f"res {res} done", flush=True)
@@ -73,8 +90,15 @@ def main():
         idx = rng.integers(0, len(w), (N_BOOT, len(w)))
         sig = {}
         for m in ("rmse", "ssim", "rel_l1"):
-            for c in ("istar", "interp", "floor"):
+            for c in ("istar", "interp", "floor", *models):
                 summ.append({"res_um": res, "metric": m, "comparison": c, "median": w[(m, c)].median(), "mean": w[(m, c)].mean()})
+            for name in models:
+                for ref in ("interp", "istar"):
+                    e = (w[(m, name)] - w[(m, ref)]).to_numpy()
+                    elo, ehi = np.percentile(e[idx].mean(1), [2.5, 97.5])
+                    summ.append({"res_um": res, "metric": m, "comparison": f"{name}_minus_{ref}", "mean": e.mean(),
+                                 "ci_lo": elo, "ci_hi": ehi,
+                                 f"frac_genes_{name}_better": ((e < 0) if m != "ssim" else (e > 0)).mean()})
             d = (w[(m, "istar")] - w[(m, "interp")]).to_numpy()
             lo, hi = np.percentile(d[idx].mean(1), [2.5, 97.5])
             better = (d < 0) if m != "ssim" else (d > 0)
@@ -86,7 +110,7 @@ def main():
                                "masked": bool((sig["rmse"] or sig["ssim"]) and not sig["rel_l1"])}
     summ = pd.DataFrame(summ)
     summ.to_csv(args.out / "paper_metric_summary.csv", index=False)
-    (args.out / "paper_metric_verdict.json").write_text(json.dumps(verdict, indent=2))
+    (args.out / "paper_metric_verdict.json").write_text(json.dumps({**verdict, "support": support}, indent=2))
     pd.set_option("display.width", 200)
     print(summ.round(4).to_string(index=False))
     print(json.dumps(verdict, indent=2))

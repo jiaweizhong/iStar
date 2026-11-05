@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Whole-slide error (gene median)}
+\label{tab:acc}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Relative $L_1$} & \multicolumn{3}{c}{Min-max RMSE}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Section & \textmu m & Interp. & iStar & XFuse & Interp. & iStar & XFuse\\
+\midrule
+Breast Rep1 & 8 & 1.78 & \textbf{1.64} & 1.95 & 0.116 & \textbf{0.087} & 0.291\\
+ & 16 & 1.43 & \textbf{1.28} & 1.62 & 0.107 & \textbf{0.079} & 0.307\\
+ & 32 & 0.95 & \textbf{0.85} & 1.21 & 0.096 & \textbf{0.067} & 0.291\\
+\addlinespace[1pt]
+Breast Rep2 & 8 & 1.75 & \textbf{1.67} & 1.82 & 0.118 & \textbf{0.086} & 0.207\\
+ & 16 & 1.38 & \textbf{1.28} & 1.57 & 0.109 & \textbf{0.080} & 0.250\\
+ & 32 & 0.94 & \textbf{0.85} & 1.17 & 0.095 & \textbf{0.069} & 0.260\\
+\addlinespace[1pt]
+Colon & 8 & 1.79 & \textbf{1.66} & 1.75 & 0.104 & \textbf{0.072} & 0.127\\
+ & 16 & 1.43 & \textbf{1.27} & 1.51 & 0.100 & \textbf{0.066} & 0.205\\
+ & 32 & 0.98 & \textbf{0.89} & 1.17 & 0.089 & \textbf{0.058} & 0.227\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize All tissue superpixels and all panel genes; lower is better, best in bold. Min-max RMSE is computed on per-gene min-max-scaled maps, as in the original iStar evaluation.}
+\vspace{-3mm}
+\end{table}
