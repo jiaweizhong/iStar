@@ -72,11 +72,6 @@ M.~Li, X.~Wang, S.~Xu, Y.~Yin, D.~Chen, X.~Guo, and D.~Song, ``Trustworthy
   super-resolution reconstruction across spatial omics modalities,''
   \emph{bioRxiv}, 2026, doi:10.64898/2026.09.25.754471.
 
-\bibitem{elbialy2026spatialcell}
-A.~Elbialy, ``{SpatialCell AI} achieves reference-free single-cell resolution
-  from spot-based spatial transcriptomics through morphology-guided
-  enhancement,'' \emph{Scientific Reports}, vol.~16, p. 27636, 2026.
-
 \bibitem{chen2025vgat}
 Z.~Chen, M.~Han, X.~Zhang, S.~Ma, T.~Liu, X.~Wei, and L.~Zhang, ``{VGAT}: A
   cancer survival analysis framework transitioning from generative visual
@@ -89,6 +84,11 @@ J.~Dai, C.~Wu, M.~Wu, Q.~Zhang, Z.~Wu, J.~Zhang, and H.~Xu, ``{HGP-Mamba}:
   Integrating histology and generated protein features for {Mamba}-based
   multimodal survival risk prediction,'' \emph{arXiv preprint
   arXiv:2603.16421}, 2026.
+
+\bibitem{elbialy2026spatialcell}
+A.~Elbialy, ``{SpatialCell AI} achieves reference-free single-cell resolution
+  from spot-based spatial transcriptomics through morphology-guided
+  enhancement,'' \emph{Scientific Reports}, vol.~16, p. 27636, 2026.
 
 \bibitem{wang2025benchmark}
 C.~Wang, A.~S. Chan, X.~Fu, S.~Ghazanfar, J.~Kim, E.~Patrick, and J.~Y. Yang,
@@ -131,11 +131,6 @@ M.~Wohlrapp, N.~Bubeck, D.~Rueckert, and W.~Lotter, ``Evaluating the impact of
 V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random
   World}.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2005.
 
-\bibitem{bates2023outliers}
-S.~Bates, E.~Cand{\`e}s, L.~Lei, Y.~Romano, and M.~Sesia, ``Testing for
-  outliers with conformal p-values,'' \emph{The Annals of Statistics}, vol.~51,
-  no.~1, pp. 149--178, 2023.
-
 \bibitem{bh1995}
 Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate: a
   practical and powerful approach to multiple testing,'' \emph{Journal of the
@@ -145,6 +140,11 @@ Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate: a
 Y.~Jin and E.~J. Cand{\`e}s, ``Selection by prediction with conformal
   p-values,'' \emph{Journal of Machine Learning Research}, vol.~24, no. 244,
   pp. 1--41, 2023.
+
+\bibitem{bates2023outliers}
+S.~Bates, E.~Cand{\`e}s, L.~Lei, Y.~Romano, and M.~Sesia, ``Testing for
+  outliers with conformal p-values,'' \emph{The Annals of Statistics}, vol.~51,
+  no.~1, pp. 149--178, 2023.
 
 \bibitem{by2001}
 Y.~Benjamini and D.~Yekutieli, ``The control of the false discovery rate in
