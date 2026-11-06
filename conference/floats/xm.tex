@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Other methods on the three H\&E sections}
+\label{tab:xm}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Rel.\ $L_1$, 8\um} & Spot & Pearson & Muscle\\
+\cmidrule(lr){2-3}
+Method & raw & matched & total & 8\um & ratio\\
+\midrule
+Interp.\ ($\sigma=25$\um) & 1.73--1.75 & -- & -- & 0.22--0.25 & --\\
+iStar & 1.64--1.70 & 1.70--1.72 & 0.95--0.99 & \textbf{0.27--0.30} & 3.4 / 3.0\\
+scstGCN, HIPT & \textbf{1.28--1.33} & 1.64--1.66 & 0.53--0.61 & 0.24--0.27 & 2.0 / 1.8\\
+scstGCN, DINOv3 & 1.36--1.39 & 1.62--1.65 & 0.67--0.70 & 0.26--0.27 & 2.4 / 2.2\\
+scstGCN, Phikon-v2 & 1.33--1.36 & \textbf{1.59--1.62} & 0.65--0.72 & 0.27--0.28 & 2.8 / 2.4\\
+FineST & 1.79--1.81 & 1.79--1.81 & 1.00$^a$ & 0.23--0.26 & 3.1 / 2.3\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize Ranges over the three sections; gene medians. Matched: each gene rescaled so that its predicted total over the training spots equals the observed total. Spot total: that predicted total divided by the observed one. Muscle ratio: error relative to interpolation ($\sigma=50$\um) in the two colon muscle ROIs. FineST: first of three seeds (muscle ratio 2.6--3.1 / 2.3 over seeds). $^a$FineST's objective does not fix the scale, so it is set by this rule.}
+\vspace{-3mm}
+\end{table}

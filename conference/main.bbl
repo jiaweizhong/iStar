@@ -33,11 +33,23 @@ D.~Zhang, A.~Schroeder, H.~Yan, H.~Yang, J.~Hu, M.~Y.~Y. Lee, K.~S. Cho,
   spatial transcriptomics with histology,'' \emph{Nature Biotechnology},
   vol.~42, no.~9, pp. 1372--1377, 2024.
 
-\bibitem{xue2024scstgcn}
+\bibitem{xue2025inferring}
 S.~Xue, F.~Zhu, J.~Chen, and W.~Min, ``Inferring single-cell resolution spatial
   gene expression via fusing spot-based spatial transcriptomics, location, and
   histology using {GCN},'' \emph{Briefings in Bioinformatics}, vol.~26, no.~1,
-  p. bbae630, 2024.
+  p. bbae630, 2025.
+
+\bibitem{li2026finest}
+L.~Li, T.~Wang, Z.~Liang, H.~Yu, S.~Ma, L.~Yu, and Y.~Huang, ``{FineST}:
+  contrastive learning integrates histology and spatial transcriptomics for
+  nuclei-resolved ligand-receptor analysis,'' \emph{Nature Communications},
+  vol.~17, no.~1, p. 4645, 2026.
+
+\bibitem{zhu2025magnet}
+J.~Zhu, R.~Deng, T.~Yao, J.~Xiong, C.~Qu, J.~Guo, S.~Lu, Y.~Tang, D.~Xu, M.~Yin
+  \emph{et~al.}, ``{MagNet}: Multi-level attention graph network for predicting
+  high-resolution spatial transcriptomics,'' \emph{arXiv preprint
+  arXiv:2502.21011}, 2025.
 
 \bibitem{jin2026utopia}
 K.~Jin, Z.~Chen, X.~Yu, M.~Yuan, A.~Schroeder, others, Z.~Ren, N.~R. Zhang, and
@@ -98,6 +110,22 @@ D.~Ruiz, P.~C{\'a}rdenas, L.~Manrique, D.~Vega, G.~Mejia, and P.~Arbel{\'a}ez,
   ``Completing spatial transcriptomics data for gene expression prediction
   benchmarking,'' \emph{Medical Image Analysis}, p. 103754, 2025.
 
+\bibitem{singh2026seeing}
+A.~Singh, D.~Raghavan, B.~Baheti, and A.~Madabhushi, ``Seeing is not knowing:
+  Current limits of virtual staining for spatial transcriptomics from
+  histology,'' in \emph{NeurIPS Workshop on GenAI for Health}, 2026.
+
+\bibitem{batique2026uncertainty}
+T.~Batique, K.~Nonchev, V.~H. Koelzer, and G.~R{\"a}tsch, ``Probabilistic
+  uncertainty in virtual spatial transcriptomics from histology is largely
+  redundant with the predicted mean,'' in \emph{NeurIPS Workshop on Failure
+  Modes of AI in Biology (ICBINB)}, 2026.
+
+\bibitem{testa2026tidest}
+L.~Testa, J.~Lei, and K.~Roeder, ``Accurate prediction in reconstructed spatial
+  transcriptomes does not ensure valid biological discovery,'' \emph{bioRxiv},
+  2026, doi:10.64898/2026.06.19.733432.
+
 \bibitem{sun2024tissue}
 E.~D. Sun, R.~Ma, P.~Navarro~Negredo, A.~Brunet, and J.~Zou, ``{TISSUE}:
   uncertainty-calibrated prediction of single-cell spatial transcriptomics
@@ -109,6 +137,11 @@ X.~Tan, others, and Q.~Nguyen, ``Robust and interpretable prediction of gene
   markers and cell types from spatial transcriptomics data,'' \emph{Nature
   Communications}, 2026, doi:10.1038/s41467-026-68487-0.
 
+\bibitem{li2026spenhance}
+M.~Li, X.~Wang, S.~Xu, Y.~Yin, D.~Chen, X.~Guo, and D.~Song, ``Trustworthy
+  super-resolution reconstruction across spatial omics modalities,''
+  \emph{bioRxiv}, 2026, doi:10.64898/2026.09.25.754471.
+
 \bibitem{janesick2023xenium}
 A.~Janesick \emph{et~al.}, ``High resolution mapping of the tumor
   microenvironment using integrated single-cell, spatial and in situ
@@ -119,18 +152,43 @@ R.~J. Chen, C.~Chen, Y.~Li, T.~Y. Chen, A.~D. Trister, R.~G. Krishnan, and
   F.~Mahmood, ``Scaling vision transformers to gigapixel images via
   hierarchical self-supervised learning,'' in \emph{CVPR}, 2022.
 
-\bibitem{simeoni2025dinov3}
-O.~Sim{\'e}oni \emph{et~al.}, ``{DINOv3},'' \emph{arXiv preprint
-  arXiv:2508.10104}, 2025.
-
 \bibitem{chen2024uni}
 R.~J. Chen, others, and F.~Mahmood, ``Towards a general-purpose foundation
   model for computational pathology,'' \emph{Nature Medicine}, vol.~30, pp.
   850--862, 2024.
 
+\bibitem{simeoni2025dinov3}
+O.~Sim{\'e}oni \emph{et~al.}, ``{DINOv3},'' \emph{arXiv preprint
+  arXiv:2508.10104}, 2025.
+
+\bibitem{filiot2024phikonv2}
+A.~Filiot, P.~Jacob, A.~Mac~Kain, and C.~Saillard, ``{Phikon-v2}, a large and
+  public feature extractor for biomarker prediction,'' \emph{arXiv preprint
+  arXiv:2409.09173}, 2024.
+
+\bibitem{ye2026astra}
+J.~Ye and Q.~Cui, ``{ASTRA} enables zero-shot super-resolution of spatial
+  transcriptomics across capture geometries,'' \emph{bioRxiv}, 2026,
+  doi:10.64898/2026.09.30.755663.
+
+\bibitem{elbialy2026spatialcell}
+A.~Elbialy, ``{SpatialCell AI} achieves reference-free single-cell resolution
+  from spot-based spatial transcriptomics through morphology-guided
+  enhancement,'' \emph{Scientific Reports}, vol.~16, p. 27636, 2026.
+
 \bibitem{barber2023beyond}
 R.~F. Barber, E.~J. Cand{\`e}s, A.~Ramdas, and R.~J. Tibshirani, ``Conformal
   prediction beyond exchangeability,'' \emph{The Annals of Statistics},
   vol.~51, no.~2, pp. 816--845, 2023.
+
+\bibitem{wohlrapp2026evaluating}
+M.~Wohlrapp, N.~Bubeck, D.~Rueckert, and W.~Lotter, ``Evaluating the impact of
+  medical image reconstruction on downstream {AI} fairness and performance,''
+  \emph{arXiv preprint arXiv:2604.10904}, 2026.
+
+\bibitem{bereska2025sacp}
+J.~I. Bereska, H.~Karimi, and R.~Samavi, ``{SACP}: Spatially-adaptive conformal
+  prediction in uncertainty quantification of medical image segmentation,'' in
+  \emph{Medical Imaging with Deep Learning}, 2025.
 
 \end{thebibliography}

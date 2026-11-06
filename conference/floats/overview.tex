@@ -16,7 +16,7 @@
 ]
 \node[stage1] (obs) {\textbf{Spot data}\\ 55\um\ spot counts\\ + H\&E image};
 \node[blockarrow, right=0.15cm of obs] (a1) {predict};
-\node[stage2, right=0.15cm of a1] (map) {\textbf{Super-resolved map}\\ 8 / 16 / 32\um\ expression\\ iStar, XFuse};
+\node[stage2, right=0.15cm of a1] (map) {\textbf{Super-resolved map}\\ 8 / 16 / 32\um\ expression\\ iStar, XFuse, scstGCN, FineST};
 \node[blockarrow, right=0.15cm of map] (a2) {calibrate};
 \node[stage3, right=0.15cm of a2] (conf) {\textbf{Calibrated discoveries}\\ conformal p-values + BH\\ UTOPIA};
 \node[truth, above=0.45cm of map] (truth) {\textbf{Xenium reference} \,|\, observed transcripts in every superpixel; spots are pooled from the same transcripts};
@@ -24,8 +24,8 @@
 \draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {evaluate} (map.north);
 \draw[eval] (truth.east) -| (conf.north);
 
-\node[fail, below=0.3cm of obs] (f1) {\textbf{Not identified} (Sec.~\ref{sec:meas})\\ Spot-consistent alternatives exceed measurement variability; depth and a second grid barely help.};
-\node[fail, below=0.3cm of map] (f2) {\textbf{Modest gain, local failure} (Sec.~\ref{sec:pred})\\ 5--11\% better than interpolation; in colon muscle a floor, mainly from the training objective, makes iStar 3\texttimes\ worse.};
+\node[fail, below=0.3cm of obs] (f1) {\textbf{Not identified} (Sec.~\ref{sec:meas})\\ Spot-consistent alternatives exceed measurement variability; depth, a second grid and spot-only validation cannot resolve them.};
+\node[fail, below=0.3cm of map] (f2) {\textbf{Small gain, local failure} (Sec.~\ref{sec:pred})\\ Small gain at matched scale. Where a gene is absent, all four methods predict a floor (iStar: mainly the objective); it is mostly invisible in the spots and missed by slide-wide validation.};
 \node[fail, below=0.3cm of conf] (f3) {\textbf{FDP inflated} (Sec.~\ref{sec:calib})\\ Mild per-cluster inflation; slide-level FDP at 8\um\ is 0.19--0.44 at \textit{q}\,=\,0.1, driven by contiguous calibration.};
 \draw[link] (obs) -- (f1);
 \draw[link] (map) -- (f2);

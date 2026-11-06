@@ -29,7 +29,9 @@ DESIGNS = (("random", 3), ("random", 12), ("random", 48), ("matched", 12), ("mis
 OCC_RES = 16
 
 
-def load_section(data, formal):
+def load_section(data, formal, model="istar"):
+    """model: directory (under data) whose cnts-super supplies the conformal scores; features, spots and tiles always
+    come from iStar's inputs, so splits and histology clusters are identical across models (E1)."""
     prefix = data / "istar"
     panel = pd.read_csv(formal / "genes.csv")
     genes = panel[panel.stratum.isin(pa.DENSE)].gene.tolist()
@@ -45,7 +47,7 @@ def load_section(data, formal):
     n = shape[0] * shape[1]
     truth = np.bincount((r[ok] * shape[1] + c[ok]) * len(genes) + remap[gene[keep]][ok],
                         minlength=n * len(genes)).reshape(shape + (len(genes),)).astype(np.float32)
-    pred = np.stack([np.nan_to_num(pickle.load(open(prefix / "cnts-super" / f"{g}.pickle", "rb"))) for g in genes], -1)
+    pred = np.stack([np.nan_to_num(pickle.load(open(data / model / "cnts-super" / f"{g}.pickle", "rb"))) for g in genes], -1)
     tissue = ia.tissue_mask_superpixels(data, shape)
     spots = pd.read_csv(prefix / "spots.csv")[["x_um", "y_um"]].to_numpy()
     rr, cc = np.mgrid[0:shape[0], 0:shape[1]]
