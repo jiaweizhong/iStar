@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Main figures of the audit paper, one per layer, drawn from saved results only:
-fig1 measurement limits (theory + two-grid design), fig2 prediction bias (per-ROI floor and Poisson retraining),
+fig1 measurement limits (theory + two-grid design), fig2 prediction bias (per-ROI error of every method),
 fig3 calibration representativeness (number vs match, H&E occupancy diagnostic),
 fig4 exchangeable calibration restores FDR (our iStar tile experiment; original UTOPIA ROI vs test-half calibration)."""
 from pathlib import Path
@@ -78,38 +78,48 @@ def fig1():
 
 
 def fig2():
-    rescale = pd.read_csv(ROOT / "results/phase1/rescale/rescale_test_rois.csv")
-    poisson = pd.read_csv(ROOT / "results/phase1/poisson/poisson_test_rois.csv")
-    d = rescale[rescale.res_um == 8].merge(poisson[poisson.res_um == 8][["section", "roi", "gene", "poisson"]],
-                                           on=["section", "roi", "gene"])
-    d["istar_r"], d["poisson_r"] = d.istar / d.interp, d.poisson / d.interp
-    m = d.groupby(["section", "roi"], sort=False)[["istar_r", "poisson_r"]].median().reset_index()
-    order = ["breast_r1", "breast_r2", "mouse_r1", "mouse_r2", "colon"]
+    """Per test ROI, gene-median 8 um error / interpolation (sigma = 50 um) for every method. iStar: all five sections
+    (rescale run); scstGCN (median and range over its three encoders) and FineST (first seed): crossmethod audit;
+    XFuse: scored on its own support (it does not predict under the blank Breast Rep2 image)."""
+    ist = pd.read_csv(ROOT / "results/phase1/rescale/rescale_test_rois.csv")
+    ist = ist[ist.res_um == 8].assign(r=lambda d: d.istar / d.interp).groupby(["section", "roi"]).r.median()
+    cm = pd.read_csv(ROOT / "results/phase1/crossmethod/test_rois.csv")
+    cm["section"] = cm.section.replace({"breast_rep1": "breast_r1", "breast_rep2": "breast_r2"})
+    cm = cm.pivot_table(index=["section", "roi"], columns="model", values="ratio_to_interp50")
+    xf = pd.read_csv(ROOT / "results/phase1/xfuse/xfuse_roi_ratio_8um.csv").set_index(["section", "roi"]).xfuse
+    enc = ["scstgcn_hipt", "scstgcn_dinov3", "scstgcn_phikon"]
+    m = pd.DataFrame({"istar": ist}).join(cm[enc + ["finest"]]).join(xf.rename("xfuse")).reset_index()
+    m["sc_med"], m["sc_lo"], m["sc_hi"] = m[enc].median(1), m[enc].min(1), m[enc].max(1)
+    order = ["breast_r1", "breast_r2", "colon", "mouse_r1", "mouse_r2"]
     m["section"] = pd.Categorical(m.section, order)
-    m = m.sort_values(["section", "istar_r"]).reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(3.5, 2.3), layout="constrained")
+    m = m.sort_values(["section", "istar"]).reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(3.5, 2.5), layout="constrained")
     x = np.arange(len(m)) + m.section.cat.codes.to_numpy() * 0.8
-    ax.vlines(x, m[["istar_r", "poisson_r"]].min(axis=1), m[["istar_r", "poisson_r"]].max(axis=1), color=GRID, linewidth=2)
-    ax.scatter(x, m.istar_r, s=14, color=BLUE, zorder=3, label="iStar", edgecolors="white", linewidths=1)
-    ax.scatter(x, m.poisson_r, s=14, color=ORANGE, zorder=3, label="iStar, Poisson loss",
-               edgecolors="white", linewidths=1)
-    ax.axhline(1, color=MUTED, linewidth=1, linestyle="--")
-    ax.text(x[0] - 0.6, 1.04, "interpolation", color=MUTED, fontsize=6, va="bottom")
-    for s in order:
-        xs = x[(m.section == s).to_numpy()]
-        ax.text(xs.mean(), 0.66, {"breast_r1": "Breast\nRep1", "breast_r2": "Breast\nRep2", "mouse_r1": "Mouse\nRep1", "mouse_r2": "Mouse\nRep2", "colon": "Colon"}[s], ha="center", va="top", color=MUTED, fontsize=6)
-    ax.set(yscale="log", ylim=(0.68, 5), xticks=[], ylabel="Error ÷ interpolation",
-           title="")
-    for (sec, roi), note in {("colon", "test_homogeneous"): "muscle",
-                             ("breast_r2", "test_boundary"): "blank H&E"}.items():
+    cols = ["istar", "sc_med", "finest", "xfuse"]
+    ax.vlines(x, m[cols].min(axis=1), m[cols].max(axis=1), color=GRID, linewidth=2)
+    ax.vlines(x + 0.12, m.sc_lo, m.sc_hi, color=ORANGE, linewidth=1, alpha=0.7)
+    for col, color, marker, lab, dx in (("xfuse", YELLOW, "D", "XFuse", -0.12), ("finest", AQUA, "s", "FineST", -0.12),
+                                        ("sc_med", ORANGE, "o", "scstGCN (3 encoders)", 0.12),
+                                        ("istar", BLUE, "o", "iStar", 0)):
+        ax.scatter(x + dx, m[col], s=13, color=color, marker=marker, zorder=3, label=lab, edgecolors="white",
+                   linewidths=0.8)
+    ax.axhline(1, color=MUTED, linewidth=1, linestyle="--", label="Interpolation")
+    names = {"breast_r1": "Breast\nRep1", "breast_r2": "Breast\nRep2", "colon": "Colon", "mouse_r1": "Mouse\nRep1",
+             "mouse_r2": "Mouse\nRep2"}
+    for s_ in order:
+        xs = x[(m.section == s_).to_numpy()]
+        ax.text(xs.mean(), 0.66, names[s_], ha="center", va="top", color=MUTED, fontsize=6)
+    ax.set(yscale="log", ylim=(0.68, 11), xticks=[], ylabel="Error ÷ interpolation")
+    for (sec, roi), note in {("colon", "test_homogeneous"): "muscle", ("breast_r2", "test_boundary"): "blank H&E"}.items():
         i = m.index[(m.section == sec) & (m.roi == roi)][0]
-        ax.annotate(note, (x[i], m.istar_r[i]), xytext=(-8, 0), textcoords="offset points", ha="right",
+        ax.annotate(note, (x[i], m.istar[i]), xytext=(-9, 0), textcoords="offset points", ha="right",
                     va="center", fontsize=6, color=MUTED)
     ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
-    ax.set_yticks([0.7, 1, 2, 4])
+    ax.set_yticks([0.7, 1, 2, 4, 8])
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper left", fontsize=6, handletextpad=0.2)
+    h, l = ax.get_legend_handles_labels()
+    ax.legend(h[::-1], l[::-1], loc="upper left", fontsize=6, handletextpad=0.2, ncol=2, columnspacing=0.6)
     save(fig, "fig2_prediction")
 
 
