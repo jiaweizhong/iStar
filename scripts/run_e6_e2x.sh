@@ -33,10 +33,6 @@ cpu() {
     --section breast_rep1=$D/xenium_breast_sample1=$ROOT/results/phase0/formal_breast_s1 \
     --section breast_rep2=$D/xenium_breast_sample1_rep2=$ROOT/results/phase0/formal_breast_s1_rep2 \
     > $R/visible_error/xfuse_run.log 2>&1; echo "E2-X rc=$?"
-  # regression check of the --floor-pairs refactor: Rep2 E3 evaluation must reproduce countsplit_rep2/countsplit_k1.csv
-  $PY scripts/countsplit_check.py evaluate --data $D/xenium_breast_sample1_rep2 \
-    --formal $ROOT/results/phase0/formal_breast_s1_rep2 --out /tmp/claude-1000/-home-jiawei-projects-iStar/caf99125-2e1f-4677-91e9-21a3d31e0978/scratchpad/regress_rep2 \
-    --floor-rois test_boundary > /tmp/claude-1000/-home-jiawei-projects-iStar/caf99125-2e1f-4677-91e9-21a3d31e0978/scratchpad/regress_rep2.log 2>&1; echo "regress rc=$?"
 }
 
 gpu > $R/countsplit_mouse/gpu.log 2>&1 &

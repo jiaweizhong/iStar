@@ -4,7 +4,8 @@ scripts/phase1_visible_error.py, but only where XFuse predicts. XFuse drops spot
 limitation 19) and filters a few genes (Colon RPS4Y1), so every region is intersected with XFuse's support: tissue
 superpixels with a finite prediction, and spots whose whole disc has one. iStar and the sigma = 25 um interpolation are
 scored on the same support and genes for reference; xfuse_scaled (per-gene rescaling to the training-spot totals) is
-descriptive. Output: results/phase1/visible_error/xfuse_visible_error.csv (+ per-gene .csv.gz)."""
+descriptive. R2 (review): also the aggregate share A / T, A = sum_i |S_i (p - g)|.
+Output: results/phase1/visible_error/xfuse_visible_error.csv (+ per-gene .csv.gz)."""
 import argparse
 import pickle
 import sys
@@ -78,20 +79,24 @@ def main():
                 continue
             res = parts(load(), s, regions, inside, keep)
             for reg, (sp_m, px_m) in regions.items():
-                T, I, V, Vo = res[reg]
+                T, I, V, Vo, A = res[reg]
                 V0 = res0[reg][2]
                 ok = T > 0
                 v = np.where(ok, V / np.maximum(T, 1e-12), np.nan)
                 ub = np.where(ok, (V + V0) / np.maximum(T, 1e-12), np.nan)
                 vb = np.nanmedian(v[boot], 1)
+                ag = np.where(ok, A / np.maximum(T, 1e-12), np.nan)
+                ab = np.nanmedian(ag[boot], 1)
                 rows.append({"section": name, "region": reg, "model": m, "n_genes": int(ok.sum()),
                              "n_spots": int(sp_m.sum()), "visible_share": float(np.nanmedian(v)),
                              "vis_lo": float(np.quantile(vb, 0.025)), "vis_hi": float(np.quantile(vb, 0.975)),
                              "upper_bound": float(np.nanmedian(ub)),
+                             "aggregate_share": float(np.nanmedian(ag)),
+                             "agg_lo": float(np.quantile(ab, 0.025)), "agg_hi": float(np.quantile(ab, 0.975)),
                              "gap_share": float(np.nanmedian(np.where(ok, 1 - I / np.maximum(T, 1e-12), np.nan))),
                              "over_share_of_V": float(Vo.sum() / max(V.sum(), 1e-12))})
                 genes_rows += [{"section": name, "region": reg, "model": m, "gene": s.genes[keep[j]], "T": T[j],
-                                "I": I[j], "V": V[j], "V0": V0[j]} for j in range(len(keep))]
+                                "I": I[j], "V": V[j], "V0": V0[j], "A": A[j]} for j in range(len(keep))]
             print(name, m, "done", flush=True)
         del s, xf
     args.out.mkdir(parents=True, exist_ok=True)

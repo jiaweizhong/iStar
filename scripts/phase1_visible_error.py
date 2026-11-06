@@ -5,7 +5,9 @@ see only S p, and the smallest L1 change that makes p agree with the observed co
 (with S the binary disc mask used everywhere else). Per gene: total error T = sum_tissue |p - g|, its in-spot part
 I = sum_inside |p - g|, the spot-visible part V = sum_i |S_i p - Y_i| and the reference V0 = sum_i |S_i g - Y_i|
 (disc-edge mismatch of the truth itself). Reported: v = V / T, gap share = 1 - I / T, the over-prediction share of V,
-whole slide and in the test ROIs (floor ROIs separately); gene medians with gene-bootstrap CIs."""
+whole slide and in the test ROIs (floor ROIs separately); gene medians with gene-bootstrap CIs.
+R2 (review): also A = sum_i |S_i (p - g)|, the net error that survives aggregation onto the discs ("aggregate_share"
+A / T); |V - A| <= V0 by the triangle inequality."""
 import argparse
 import json
 import sys
@@ -30,21 +32,24 @@ FLOOR = {"colon": ("test_boundary", "test_homogeneous"), "breast_rep2": ("test_b
 
 
 def parts(p, s, regions, inside, keep, chunk=24):
-    """Per region: per-gene T, I, V and the over-prediction part of V; computed in gene chunks (float32 maps)."""
-    out = {reg: [np.zeros(len(keep)) for _ in range(4)] for reg in regions}
+    """Per region: per-gene T, I, V, the over-prediction part of V and A; in gene chunks (float32 maps)."""
+    out = {reg: [np.zeros(len(keep)) for _ in range(5)] for reg in regions}
     for a in range(0, len(keep), chunk):
         k = keep[a:a + chunk]
         pk = np.nan_to_num(p[:, k]).astype(np.float64)
         e = np.abs(pk - s.truth[:, k])
-        r = np.asarray(s.S @ pk) - s.Y[:, k]
-        del pk
+        sp_pred = np.asarray(s.S @ pk)
+        r = sp_pred - s.Y[:, k]
+        ra = sp_pred - np.asarray(s.S @ s.truth[:, k].astype(np.float64))
+        del pk, sp_pred
         for reg, (sp_m, px_m) in regions.items():
-            T, I, V, Vo = out[reg]
+            T, I, V, Vo, A = out[reg]
             T[a:a + len(k)] = e[px_m].sum(0)
             I[a:a + len(k)] = e[px_m & inside].sum(0)
             V[a:a + len(k)] = np.abs(r[sp_m]).sum(0)
             Vo[a:a + len(k)] = np.clip(r[sp_m], 0, None).sum(0)
-        del e, r
+            A[a:a + len(k)] = np.abs(ra[sp_m]).sum(0)
+        del e, r, ra
     return out
 
 
@@ -85,7 +90,7 @@ def main():
         res0 = parts(s.truth, s, regions, inside, keep)
         for m, load in {"truth": None, **loaders}.items():
             if m == "truth":
-                res = {reg: (T, I, V, np.zeros_like(V)) for reg, (T, I, V, _) in res0.items()}
+                res = {reg: (T, I, V, np.zeros_like(V), np.zeros_like(V)) for reg, (T, I, V, _, _) in res0.items()}
             else:
                 p = load()
                 res = parts(p, s, regions, inside, keep)
@@ -93,23 +98,27 @@ def main():
                 if m == "istar":
                     s.istar = None
             for reg, (sp_m, px_m) in regions.items():
-                T, I, V, Vo = res[reg]
+                T, I, V, Vo, A = res[reg]
                 V0 = res0[reg][2]
                 ok = T > 0
                 v = np.where(ok, V / np.maximum(T, 1e-12), np.nan)
                 gap = np.where(ok, 1 - I / np.maximum(T, 1e-12), np.nan)
                 vb = np.nanmedian(v[boot], 1) if ok.any() else np.full(B, np.nan)
+                ag = np.where(ok, A / np.maximum(T, 1e-12), np.nan)
+                ab = np.nanmedian(ag[boot], 1) if ok.any() else np.full(B, np.nan)
                 tsum = s.truth[px_m][:, keep].sum(0)
                 rows.append({"section": name, "region": reg, "model": m, "n_genes": int(ok.sum()),
                              "n_spots": int(sp_m.sum()),
                              "visible_share": float(np.nanmedian(v)) if ok.any() else np.nan,
                              "vis_lo": float(np.quantile(vb, 0.025)), "vis_hi": float(np.quantile(vb, 0.975)),
                              "visible_share_pooled": float(V.sum() / max(T.sum(), 1e-12)),
+                             "aggregate_share": float(np.nanmedian(ag)) if ok.any() else np.nan,
+                             "agg_lo": float(np.quantile(ab, 0.025)), "agg_hi": float(np.quantile(ab, 0.975)),
                              "gap_share": float(np.nanmedian(gap)) if ok.any() else np.nan,
                              "over_share_of_V": float(Vo.sum() / max(V.sum(), 1e-12)) if m != "truth" else np.nan,
                              "rel_l1": float(np.median(T / np.maximum(tsum, 1e-12)))})
                 genes_rows += [{"section": name, "region": reg, "model": m, "gene": s.genes[keep[j]], "T": T[j],
-                                "I": I[j], "V": V[j], "V0": V0[j]} for j in range(len(keep))]
+                                "I": I[j], "V": V[j], "V0": V0[j], "A": A[j]} for j in range(len(keep))]
             print(name, m, "done", flush=True)
         print(pd.DataFrame([r for r in rows if r["section"] == name]).round(3).to_string(index=False), flush=True)
         del s
