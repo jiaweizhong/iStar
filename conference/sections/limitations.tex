@@ -1,6 +1,22 @@
-\section{Limitations}\label{sec:limits}
-\emph{Data and Scope:} Pseudo-Visium spots aggregated from Xenium data evaluate a targeted gene panel without probe capture loss or mRNA diffusion, representing an idealized benchmark. Sections are adjacent physical cuts (technical replicates), and the reference counts are themselves Poisson-thinned samples of underlying expression.
+\section{Discussion and Practical Implications}\label{sec:limits}
 
-\emph{Models and Generalization:} Models were evaluated with default hyperparameters, and XFuse had not fully converged. While a Poisson likelihood removed expression floors on colon and mouse brain, testing this across broader clinical datasets and detecting local failures without prior spatial ROI knowledge remain open challenges.
+\subsection{Implications for Spatial Biology and Computational Pathology}
+In spatial biology and translational pathology, super-resolution models are increasingly explored to profile tumor microenvironments and identify cellular transitions. However, our mathematical and empirical findings reveal that current validation practices rest on a fundamental non-identifiability that creates an illusion of verification:
 
-\emph{Identifiability and Calibration:} Feasible set bounds rely on empirical smoothness estimates from calibration ROIs. For calibration, our experiments evaluate within-slide FDR under randomized contiguous placements, isolating spatial contiguity as the primary driver of FDR inflation without addressing cross-patient variation.
+\noindent\textbf{Inadequacy of Spot-Level Quality Control:} Super-resolution pipelines routinely rely on spot-level consistency (checking whether aggregated superpixel predictions match observed spot counts) as evidence of fine-scale accuracy. Proposition~\ref{prop:minimal_correction} establishes that this metric is structurally blind: 84--91\% of sub-spot reconstruction error is mathematically concealed from spot measurements through unmeasured gaps (73\%) and internal cancellation. Furthermore, projecting predictions onto the spot-consistent set leaves sub-spot error unchanged. Spot-level quality control cannot certify fine-scale reliability.
+
+\noindent\textbf{Risk of Spurious Expression Floors:} The persistent expression floors documented across all evaluated deep architectures (Section~\ref{sec:pred}) represent an acute practical risk. Predicting low-level expression in biologically silent regions (such as epithelial markers in smooth muscle) can be easily misinterpreted in diagnostic studies as micro-invasive carcinoma or diffuse infiltration. Because these errors reside inside the measurement null space, spot-level metrics and count splitting fail to penalize them.
+
+\subsection{Actionable Guidelines for Model Development and Validation}
+To establish reliable evaluation in spot-based spatial transcriptomics, our findings suggest three practical requirements:
+
+\noindent\textbf{1. Orthogonal Fine-Scale Benchmarking:} Spot-consistency metrics (such as spot-level Pearson $r$ or normalized RMSE) must not be reported as evidence of sub-spot resolution. Clinically deployed models must be benchmarked against orthogonal single-cell modalities (e.g., Xenium, CosMx, or MERSCOPE) and compared against image-free smoothing baselines.
+
+\noindent\textbf{2. Objective Function Reform:} Super-resolution architectures must abandon mean squared error on min-max scaled spot averages. Models should adopt discrete count likelihoods (such as Poisson or negative binomial loss) to prevent asymmetric penalties that induce artificial expression floors in negative tissue regions.
+
+\noindent\textbf{3. Mandatory Comparison to Physical Noise Limits:} Sub-spot predictions must be contextualized against physical Poisson sampling noise (Equation~\eqref{eq:skellam_decay}). Reconstructions whose deviations from ground truth exceed intrinsic measurement noise cannot claim true biological resolution.
+
+\subsection{Methodological Limitations}
+\noindent\textbf{Idealized Measurement Model:} Our pseudo-Visium spots were aggregated from exact 10x Xenium transcripts without probe capture inefficiency, non-specific binding, or lateral mRNA diffusion. In physical 10x Visium assays, capture efficiency is typically 5--15\%, and enzymatic permeabilization induces physical mRNA diffusion across spot boundaries. Consequently, physical Visium measurements possess an even broader measurement null space and greater indeterminacy than our mathematical lower bounds indicate.
+
+\noindent\textbf{Panel Size and Tissue Generalization:} Our evaluation utilized targeted gene panels (248--325 genes) rather than whole-transcriptome sequencing. While our six tissue sections encompass diverse clinical pathologies (invasive breast carcinoma, non-diseased human colon, and mouse brain), evaluating these limits across whole-transcriptome Visium and broader multi-patient clinical cohorts remains an important direction for future work.

@@ -1,56 +1,46 @@
 This is BibTeX, Version 0.99d (TeX Live 2025)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
-The style file: IEEEtran.bst
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
+The style file: plainnat.bst
 Database file #1: refs.bib
--- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
--- http://www.michaelshell.org/tex/ieeetran/bibtex/
--- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
-
-Done.
-You've used 32 entries,
-            4087 wiz_defined-function locations,
-            989 strings with 14283 characters,
-and the built_in function-call counts, 22832 in all, are:
-= -- 1810
-> -- 729
-< -- 127
-+ -- 371
-- -- 154
-* -- 1099
-:= -- 3459
-add.period$ -- 65
-call.type$ -- 32
-change.case$ -- 36
-chr.to.int$ -- 255
-cite$ -- 32
-duplicate$ -- 1736
-empty$ -- 1790
-format.name$ -- 185
-if$ -- 5297
-int.to.chr$ -- 0
-int.to.str$ -- 32
-missing$ -- 339
-newline$ -- 119
-num.names$ -- 32
-pop$ -- 824
+You've used 21 entries,
+            2773 wiz_defined-function locations,
+            701 strings with 9828 characters,
+and the built_in function-call counts, 12148 in all, are:
+= -- 973
+> -- 1075
+< -- 6
++ -- 361
+- -- 339
+* -- 1091
+:= -- 1961
+add.period$ -- 67
+call.type$ -- 21
+change.case$ -- 173
+chr.to.int$ -- 20
+cite$ -- 42
+duplicate$ -- 459
+empty$ -- 771
+format.name$ -- 364
+if$ -- 2458
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 21
+newline$ -- 116
+num.names$ -- 84
+pop$ -- 345
 preamble$ -- 1
-purify$ -- 0
-quote$ -- 2
-skip$ -- 1763
+purify$ -- 152
+quote$ -- 0
+skip$ -- 390
 stack$ -- 0
-substring$ -- 695
-swap$ -- 1329
-text.length$ -- 42
+substring$ -- 223
+swap$ -- 45
+text.length$ -- 2
 text.prefix$ -- 0
-top$ -- 5
-type$ -- 32
+top$ -- 0
+type$ -- 231
 warning$ -- 0
-while$ -- 82
-width$ -- 34
-write$ -- 324
+while$ -- 78
+width$ -- 0
+write$ -- 276

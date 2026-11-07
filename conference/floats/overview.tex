@@ -1,6 +1,7 @@
 % Overview figure (Fig. 1); the tikzpicture below is the source.
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[font=\sffamily,
   box/.style={draw=black, line width=1pt, rounded corners=4pt, align=center, minimum height=0.95cm,
               text width=3.7cm, font=\sffamily\footnotesize},
@@ -13,37 +14,38 @@
   eval/.style={-{Latex[length=2.2mm]}, line width=1pt, densely dashed, black!70},
   link/.style={line width=1pt, densely dotted, dioRedLine},
 ]
-\node[stage1] (obs) {\textbf{Spot Measurements}\\ 55\um\ counts + H\&E image};
-\node[blockarrow, right=0.15cm of obs] (a1) {predict};
-\node[stage2, right=0.15cm of a1] (map) {\textbf{Super-Resolved Map}\\ 8--32\um\ predicted profiles};
-\node[blockarrow, right=0.15cm of map] (a2) {calibrate};
-\node[stage3, right=0.15cm of a2] (conf) {\textbf{Statistical Selection}\\ Conformal FDR discovery};
-\node[truth, above=0.45cm of map] (truth) {\textbf{Xenium Ground Truth} (exact transcript counts per superpixel)};
+\node[stage1] (obs) {\textbf{Coarse Measurement}\\ $y \sim \mathrm{Poisson}(Ax)$ (73\% gaps)};
+\node[blockarrow, right=0.15cm of obs] (a1) {inverts};
+\node[stage2, right=0.15cm of a1] (map) {\textbf{Feasible Null Space}\\ $\mathcal F = \{x' \ge 0: Ax' \approx y\}$};
+\node[blockarrow, right=0.15cm of map] (a2) {predicts};
+\node[stage3, right=0.15cm of a2] (conf) {\textbf{Deep Prior Models}\\ iStar, scstGCN, FineST};
+\node[truth, above=0.45cm of map] (truth) {\textbf{Single-Cell Ground Truth Reference} (exact transcript counts per superpixel)};
 \draw[eval] (truth.west) -| (obs.north);
 \draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {benchmark} (map.north);
 \draw[eval] (truth.east) -| (conf.north);
 
-\node[fail, below=0.3cm of obs] (f1) {\textbf{1. Non-Identifiable}\\[1mm]
+\node[fail, below=0.3cm of obs] (f1) {\textbf{1. Statistical Invariance}\\[1mm]
+$\bullet$ Proposition~\ref{prop:invariance}: identical sampling\\
 $\bullet$ Broad spot-consistent null space\\
-$\bullet$ Ambiguity exceeds noise limit\\
-$\bullet$ Invariant to depth \& spot checks};
+$\bullet$ No spot test can separate $Ax = Ax'$};
 
-\node[fail, below=0.3cm of map] (f2) {\textbf{2. Marginal Gain \& Bias}\\[1mm]
-$\bullet$ Little gain over spatial smoothing\\
-$\bullet$ Widespread expression floors\\
-$\bullet$ 84--91\% error hidden from spots};
+\node[fail, below=0.3cm of map] (f2) {\textbf{2. Scaling \& Grid Limits}\\[1mm]
+$\bullet$ Noise decays $O(\lambda^{-1/2})$ vs $O(1)$\\
+$\bullet$ Depth cannot resolve ambiguity\\
+$\bullet$ Dual grids leave interiors blind};
 
-\node[fail, below=0.3cm of conf] (f3) {\textbf{3. Broken FDR Control}\\[1mm]
-$\bullet$ FDP inflates to 0.19--0.44 ($q=0.1$)\\
-$\bullet$ Driven by contiguous sampling\\
-$\bullet$ Dispersed calibration restores level};
+\node[fail, below=0.3cm of conf] (f3) {\textbf{3. Invisible Error Masking}\\[1mm]
+$\bullet$ Proposition~\ref{prop:minimal_correction}: minimal correction\\
+$\bullet$ 84--91\% error hidden from spots\\
+$\bullet$ Spot QC cannot verify accuracy};
 
 \draw[link] (obs) -- (f1);
 \draw[link] (map) -- (f2);
 \draw[link] (conf) -- (f3);
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \vspace{-2mm}
 \caption{Overview of multimodal super-resolution evaluation framework and inferential chain findings.}
 \label{fig:overview}
 \vspace{-3mm}
-\end{figure*}
+\end{figure}

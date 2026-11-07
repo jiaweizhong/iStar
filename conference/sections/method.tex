@@ -1,5 +1,5 @@
-\section{Evaluation Framework}\label{sec:method}
-We evaluate the complete inference pipeline across three sequential stages: (i) the geometric identifiability of sub-spot expression from spot data alone (Section~\ref{sec:m-ident}); (ii) the predictive accuracy and failure modes of histology-guided models (Section~\ref{sec:m-pred}); and (iii) the statistical validity of downstream conformal discoveries (Section~\ref{sec:m-calib}).
+\section{Mathematical and Empirical Framework}\label{sec:method}
+We formalize the mathematical and physical limits of spot-based spatial transcriptomics across three interconnected components: (i) formulation of the spot aggregation inverse problem and physical reference scales (Section~\ref{sec:m-notation}); (ii) characterization of the spot-consistent null space, scaling divergence, and invariance (Section~\ref{sec:m-ident}); and (iii) mathematical error decomposition and evaluation of deep learning priors (Section~\ref{sec:m-pred}).
 
 \subsection{Formulation and Reference Baselines}\label{sec:m-notation}
 For a single gene, let $x \in \mathbb R_{\ge0}^{n}$ denote the true expression across $n$ superpixels (8, 16, or 32\um\ resolution) within a tissue region, and $y \in \mathbb R_{\ge0}^{m}$ the measured counts across $m$ Visium spots. We define two aggregation operators:
@@ -16,87 +16,51 @@ To contextualize performance, we establish two reference scales:
 \item \emph{Split-half measurement ceiling:} For a true profile $x$, transcripts are randomly partitioned via binomial thinning into independent halves $h_1, h_2 \sim \mathrm{Binomial}(x, 1/2)$. The relative $L_1$ distance $\|h_1 - h_2\|_1 / \|h_2\|_1$ quantifies the intrinsic Poisson sampling noise at the measured sequencing depth.
 \end{itemize}
 
-\subsection{Identifiability of Sub-Spot Expression}\label{sec:m-ident}
-\subsubsection{The Feasible Reconstruction Set}
-To determine how tightly spot counts constrain fine-scale expression, we define the spot-consistent feasible set:
+\subsection{Mathematical Limits of Identifiability}\label{sec:m-ident}
+\noindent\textbf{The Feasible Reconstruction Set:} To determine how tightly spot counts constrain fine-scale expression, we define the spot-consistent feasible set:
 \begin{equation}
 \mathcal F = \{x' \ge 0 : |Ax' - y| \le \varepsilon,\; x' \le u,\; \mathrm{TV}(x') \le \tau\},
 \label{eq:feasible_set}
 \end{equation}
 where tolerance $\varepsilon$, upper bound $u$, and total-variation budget $\tau$ are estimated on separate calibration ROIs, with $\varepsilon$ set to the 95th percentile of spot residuals. The maximal ambiguity is $D = \max_{x' \in \mathcal F} \|x' - x\|_1 / \|x\|_1$.
 
-Because maximizing an $L_1$ norm over a convex set is non-convex, we obtain a constructive lower bound $\tilde D \le D$ via a linear program: within each spot, we transfer mass from superpixels above the spot's mean truth toward those below it, while fixing gap superpixels to their true values ($x'_j = x_j$). The resulting profile $\tilde x \in \mathcal F$ provides an explicit alternative whose distance $\tilde D = \|\tilde x - x\|_1 / \|x\|_1$ lower-bounds the ambiguity. To eliminate dependence on calibration coverage, we also define the relaxed set $\mathcal F^+$ by setting $\varepsilon$, $u$, and $\tau$ to the truth's own values whenever they exceed calibrated thresholds, ensuring $x \in \mathcal F^+$ and $\tilde x \in \mathcal F^+$ simultaneously.
+Because maximizing an $L_1$ norm over a convex set is non-convex, we obtain a constructive lower bound $\tilde D \le D$ via a linear program (detailed in Appendix~\ref{app:lp_formulation}): within each spot, we transfer mass from superpixels above the spot's mean truth toward those below it, while fixing gap superpixels to their true values ($x'_j = x_j$). The resulting profile $\tilde x \in \mathcal F$ provides an explicit alternative whose distance $\tilde D = \|\tilde x - x\|_1 / \|x\|_1$ lower-bounds the ambiguity. To eliminate dependence on calibration coverage, we also define the relaxed set $\mathcal F^+$ by setting $\varepsilon$, $u$, and $\tau$ to the truth's own values whenever they exceed calibrated thresholds, ensuring $x \in \mathcal F^+$ and $\tilde x \in \mathcal F^+$ simultaneously.
 
-\subsubsection{Depth Scaling vs. Ambiguity}
-Sequencing deeper reduces measurement noise, but does not resolve structural ambiguity. For a spot containing $k$ superpixels with total count $Y$ and mean density $\lambda = Y/k$, scaling the true expression scales constraints $u$ and $\tau$ proportionally, leaving $D$ scale-invariant up to an $O(Y^{-1/2})$ tolerance slack. For uniform expression without smoothness bounds, $D = 2(1 - 1/k)$. In contrast, under Poisson thinning, the expected relative split-half discrepancy is:
+\noindent\textbf{Depth Scaling vs.\ Ambiguity:} Sequencing deeper reduces measurement noise, but does not resolve structural ambiguity. For a spot containing $k$ superpixels with total count $Y$ and mean density $\lambda = Y/k$, scaling the true expression scales constraints $u$ and $\tau$ proportionally, leaving $D$ scale-invariant up to an $O(Y^{-1/2})$ tolerance slack. For uniform expression without smoothness bounds, $D = 2(1 - 1/k)$. In contrast, under Poisson thinning, the expected relative split-half discrepancy is:
 \begin{equation}
 N(\lambda) = \frac{\mathbb E[\|h_1 - h_2\|_1]}{\mathbb E[\|h_2\|_1]} = 2e^{-\lambda}[I_0(\lambda) + I_1(\lambda)] \sim 2\sqrt{\frac{2}{\pi\lambda}},
 \label{eq:skellam_decay}
 \end{equation}
-which decays as $O(\lambda^{-1/2})$. We test this scaling divergence by regressing $\log \tilde D$ and the log split-half reference against $\log \lambda$.
+which decays as $O(\lambda^{-1/2})$ (see Appendix~\ref{app:skellam_derivation}). We test this scaling divergence by regressing $\log \tilde D$ and the log split-half reference against $\log \lambda$.
 
-\subsubsection{The Null Space of Spot-Based Validation}
-A direct consequence of spatial aggregation is that spot counts cannot validate sub-spot distributions.
+\noindent\textbf{The Null Space of Spot-Based Validation:} A direct consequence of spatial aggregation is that spot counts cannot validate sub-spot distributions.
 
-\vspace{1mm}
-\noindent\textbf{Proposition 1 (Invariance of Spot Statistics).} \textit{Let spot counts $Y \sim P_{\theta}$ follow a distribution parameterized solely through the aggregated field $\theta = Ax$. If $Ax = Ax'$, then $Y$ has identical distributions under $x$ and $x'$. Consequently, for any statistic $T(Y, \omega)$ computed from $Y$ and auxiliary randomization $\omega$ (including count-splitting partitions $Y^{\mathrm{tr}}, Y^{\mathrm{val}}$), the sampling distribution is identical under $x$ and $x'$. Thus, no spot-based test can distinguish $x$ from $x'$ with power exceeding its size.}
-\vspace{1mm}
+\begin{proposition}[Invariance of Spot Statistics]\label{prop:invariance}
+Let spot counts $Y \sim P_{\theta}$ follow a distribution parameterized solely through the aggregated field $\theta = Ax$. If $Ax = Ax'$, then $Y$ has identical distributions under $x$ and $x'$. Consequently, for any statistic $T(Y, \omega)$ computed from $Y$ and auxiliary randomization $\omega$ (including count-splitting partitions $Y^{\mathrm{tr}}, Y^{\mathrm{val}}$), the sampling distribution is identical under $x$ and $x'$. Thus, no spot-based test can distinguish $x$ from $x'$ with power exceeding its size (see Appendix~\ref{app:proof_prop1} for the formal proof).
+\end{proposition}
 
-While $\tilde x$ satisfies $Ax \approx Ax'$ to within $\varepsilon$, an exact test is provided by the binary disc mask $S$. Rotating the true expression $x$ by 180\textdegree\ within each spot disc leaves spot sums, within-spot values, and total variation strictly unchanged ($Sx' = Sx$). Under Proposition~1, no spot-only metric can separate this rotated map from the ground truth.
+While $\tilde x$ satisfies $Ax \approx Ax'$ to within $\varepsilon$, an exact test is provided by the binary disc mask $S$. Rotating the true expression $x$ by 180\textdegree\ within each spot disc leaves spot sums, within-spot values, and total variation strictly unchanged ($Sx' = Sx$). Under Proposition~\ref{prop:invariance}, no spot-only metric can separate this rotated map from the ground truth.
 
-\subsubsection{Error Decomposition and Spot Masking}
-Next, we quantify how much prediction error is visible to spot-level checks.
+\noindent\textbf{Error Decomposition and Spot Masking:} Next, we quantify how much prediction error is visible to spot-level checks.
 
-\vspace{1mm}
-\noindent\textbf{Proposition 2 (Minimal Count Correction).} \textit{For any non-negative prediction $p \ge 0$ and observed spot counts $y \ge 0$ under the binary mask $S$, the minimum $L_1$ modification required to match all spot totals is:}
+\begin{proposition}[Minimal Count Correction]\label{prop:minimal_correction}
+For any non-negative prediction $p \ge 0$ and observed spot counts $y \ge 0$ under the binary mask $S$, the minimum $L_1$ modification required to match all spot totals is:
 \begin{equation}
 \min_{x' \ge 0,\, Sx' = y} \|p - x'\|_1 = \|Sp - y\|_1.
 \label{eq:prop2}
 \end{equation}
+\end{proposition}
 
-\noindent\textit{Proof Sketch.} Because spots are disjoint, superpixels partition into spot regions $\{C_1, \dots, C_m\}$ and gaps $G$. In gaps, setting $x'_j = p_j$ incurs zero difference. For each spot $i$, by the reverse triangle inequality, $\sum_{j \in C_i} |p_j - x'_j| \ge |\sum_{j \in C_i} p_j - \sum_{j \in C_i} x'_j| = |(Sp)_i - y_i|$. This lower bound is achieved by scaling down $x'_j = p_j \frac{y_i}{(Sp)_i}$ when $(Sp)_i \ge y_i$, or adding the shortfall to any superpixel when $(Sp)_i < y_i$. Summing over all spots gives $\|Sp - y\|_1$. \hfill $\blacksquare$
-\vspace{1mm}
+\noindent\textit{Proof Sketch.} Because spots are disjoint, superpixels partition into spot regions $\{C_1, \dots, C_m\}$ and gaps $G$. In gaps, setting $x'_j = p_j$ incurs zero difference. For each spot $i$, by the reverse triangle inequality, $\sum_{j \in C_i} |p_j - x'_j| \ge |\sum_{j \in C_i} p_j - \sum_{j \in C_i} x'_j| = |(Sp)_i - y_i|$. This lower bound is achieved by scaling down $x'_j = p_j \frac{y_i}{(Sp)_i}$ when $(Sp)_i \ge y_i$, or adding the shortfall to any superpixel when $(Sp)_i < y_i$. Summing over all spots gives $\|Sp - y\|_1$ (see Appendix~\ref{app:proof_prop2} for the full formal proof).
 
-Proposition~2 implies that the prediction error $\|p - x\|_1$ decomposes as:
+Proposition~\ref{prop:minimal_correction} implies that the prediction error $\|p - x\|_1$ decomposes as:
 \begin{equation}
 \|p - x\|_1 = \|S(p - x)\|_1 + \Delta_{\mathrm{cancel}} + \|(p - x)_G\|_1,
 \label{eq:error_decomp}
 \end{equation}
 where $\|S(p - x)\|_1$ is the \emph{surviving error} visible at the spot level, $\|(p - x)_G\|_1$ is error in unmeasured gaps ($\approx 73\%$ of tissue area), and $\Delta_{\mathrm{cancel}}$ represents internal error cancellation within spot boundaries.
 
-\subsection{Predictive Accuracy and Failure Modes}\label{sec:m-pred}
-\subsubsection{Evaluation Across Scales}
-At 8\um, single-transcript sparsity causes raw relative $L_1$ distances to exceed 1.0 (the score of an all-zero map), biasing unnormalized metrics toward models that systematically under-predict. We therefore evaluate accuracy under three complementary metrics: (i) raw relative $L_1$; (ii) \emph{scale-matched} relative $L_1$, obtained by scaling predictions to match observed training spot totals; and (iii) scale-invariant Pearson correlation.
+\subsection{Probing the Null Space with Deep Learning Priors}\label{sec:m-pred}
+\noindent\textbf{Evaluation Across Scales:} At 8\um, single-transcript sparsity causes raw relative $L_1$ distances to exceed 1.0 (the score of an all-zero map), biasing unnormalized metrics toward models that systematically under-predict. We therefore evaluate accuracy under three complementary metrics: (i) raw relative $L_1$; (ii) \emph{scale-matched} relative $L_1$, obtained by scaling predictions to match observed training spot totals; and (iii) scale-invariant Pearson correlation.
 
-\subsubsection{Local Failure Modes: The Expression Floor}
-To assess spatial reliability, we compute errors over localized 1\,mm test ROIs. In regions where a gene is biologically silent (e.g., epithelial markers in smooth muscle), models often predict a persistent, non-zero \emph{expression floor}. To determine whether this artifact originates from model architecture or training objective, we perform a $2 \times 2$ factorial ablation on iStar crossing the loss (MSE on min-max scaled spot means vs. Poisson likelihood on raw spot counts) with the output layer (ELU$(\cdot)+0.01$ vs. exponential).
-
-\subsubsection{Detectability via Count Splitting}
-To test whether local hallucinations can be detected without ground truth, we implement binomial count splitting~\cite{li2026spenhance}: each spot count is partitioned into $Y^{\mathrm{tr}} \sim \mathrm{Binomial}(Y, 1/2)$ and $Y^{\mathrm{val}} = Y - Y^{\mathrm{tr}}$. Models trained on $Y^{\mathrm{tr}}$ are scored on $Y^{\mathrm{val}}$ using Poisson deviance and squared error, both globally and restricted to affected ROIs. Consistency with ground-truth rankings is evaluated via Kendall's $\tau$.
-
-\subsection{Validity of Calibrated Discoveries}\label{sec:m-calib}
-\subsubsection{Conformal Selection Formulations}
-We first evaluate marginal split-conformal prediction intervals at nominal 90\% coverage. For spatial discovery, we test whether local expression exceeds the 90th percentile of spot density ($\tau_g$) via per-gene conformal p-values~\cite{bates2023outliers} with Benjamini--Hochberg (BH) selection at $q = 0.1$ (termed U0)~\cite{jin2023selection}. We report the false discovery proportion:
-\begin{equation}
-\mathrm{FDP} = \frac{V}{\max(R, 1)},
-\label{eq:fdp_def}
-\end{equation}
-where $R$ is the number of declared discoveries and $V$ is the number of false discoveries relative to Xenium truth. Calibration units are drawn across 512\um\ tiles under three designs: (i) randomly sampled locations (exchangeable); (ii) whole random tiles (spatially grouped); and (iii) tiles whose histology cluster composition differs from test tiles (histology-mismatched).
-
-\subsubsection{UTOPIA and the Pooled FDP Decomposition}
-UTOPIA~\cite{jin2026utopia} trains a neural surrogate on high-resolution truth within two calibration ROIs, computing conformal p-values within each histology cluster $c \in \{1, \dots, C\}$ for the null of near-zero expression ($\le 0.05$). UTOPIA applies BH at level $q$ within each cluster, but pools all discoveries slide-wide. The slide-wide pooled FDP is:
-\begin{equation}
-\mathrm{FDP}_{g,r,p} = \frac{\sum_c V_c}{\max\left(\sum_c R_c,\, 1\right)} = \sum_{c=1}^{C} w_c \, \mathrm{FDP}_c,
-\label{eq:utopia_fdp}
-\end{equation}
-where $w_c = R_c / \sum_{c'} R_{c'}$ is cluster $c$'s share of discoveries and $\mathrm{FDP}_c = V_c / \max(R_c, 1)$.
-
-Taking expectations across random calibration ROI placements $p$, the expected slide-wide FDP decomposes exactly as:
-\begin{equation}
-\mathbb E[\mathrm{FDP}] = \sum_{c=1}^{C} \mathbb E[w_c] \, \mathbb E[\mathrm{FDP}_c] + \sum_{c=1}^{C} \mathrm{Cov}(w_c, \, \mathrm{FDP}_c).
-\label{eq:cov_decomp}
-\end{equation}
-Equation~\eqref{eq:cov_decomp} reveals why cluster-wise FDR control ($\mathbb E[\mathrm{FDP}_c] \le q$) fails to guarantee slide-wide FDR control ($\mathbb E[\mathrm{FDP}] \le q$). When an ROI poorly represents cluster $c$, the surrogate model over-predicts significance, simultaneously inflating both discovery volume ($w_c \uparrow$) and error rate ($\mathrm{FDP}_c \uparrow$), inducing a large positive covariance $\mathrm{Cov}(w_c, \mathrm{FDP}_c) > 0$.
-
-\subsubsection{Isolating Contiguity via Recalibration}
-To isolate the cause of miscalibration, we recalibrate UTOPIA using test-region predictions generated identically to the evaluated units. We compare two matched-size designs: (i) contiguous ROI-sized windows; and (ii) randomly dispersed locations sampled uniformly across the slide.
+\noindent\textbf{Detectability of Null-Space Errors via Count Splitting:} To test whether local prediction errors inside the null space can be detected without ground truth, we implement binomial count splitting~\citep{li2026spenhance}: each spot count is partitioned into $Y^{\mathrm{tr}} \sim \mathrm{Binomial}(Y, 1/2)$ and $Y^{\mathrm{val}} = Y - Y^{\mathrm{tr}}$. Models trained on $Y^{\mathrm{tr}}$ are scored on $Y^{\mathrm{val}}$ using Poisson deviance and squared error. Consistency with ground-truth rankings is evaluated via Kendall's $\tau$.

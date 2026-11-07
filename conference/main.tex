@@ -1,31 +1,31 @@
-\documentclass[conference]{IEEEtran}
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{graphicx}
-\usepackage{textcomp}
-\usepackage{xcolor}
+\documentclass{midl} % Use \documentclass[anon]{midl} for anonymous submission
+
+% Packages automatically loaded by jmlr/midl:
+% amsmath, amssymb, natbib, graphicx, url, algorithm2e, hyperref
+
 \usepackage{booktabs}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.arrows}
-\usepackage[scaled=0.92]{helvet}
 \definecolor{dioYellow}{HTML}{FFF2CC}\definecolor{dioBlue}{HTML}{DAE8FC}\definecolor{dioGreen}{HTML}{D5E8D4}
 \definecolor{dioPurple}{HTML}{E1D5E7}\definecolor{dioRed}{HTML}{F8CECC}\definecolor{dioRedLine}{HTML}{B85450}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
 \setlist{nosep,leftmargin=1.2em}
 \graphicspath{{../results/figures/}{figures/}{./figures/}}
 \newcommand{\um}{\,\textmu m}
 
-\begin{document}
+\jmlrvolume{-- Under Review}
+\jmlryear{2027}
+\jmlrworkshop{Full Paper -- MIDL 2027 submission}
+\editors{Under Review for MIDL 2027}
 
-\title{On the Identifiability and Reliability of Histology-Guided Super-Resolved Spatial Gene Expression}
+\title[Identifiability of Super-Resolved Spatial Gene Expression]{On the Identifiability of Histology-Guided Super-Resolved Spatial Gene Expression}
 
-\author{\IEEEauthorblockN{Jiawei Zhong}
-\IEEEauthorblockA{\textit{Department (TODO)} \\
-\textit{Organization (TODO)}\\
-City, Country \\
-email (TODO)}
+\midlauthor{\Name{Jiawei Zhong} \Email{oracleinscience@gmail.com}\\
+\addr Department (TODO) \\
+Organization (TODO), City, Country
 }
+
+\begin{document}
 
 \maketitle
 
@@ -38,6 +38,12 @@ email (TODO)}
 \input{sections/limitations}
 \input{sections/conclusion}
 
-\bibliographystyle{IEEEtran}
+\clearpage
+\midlacknowledgments{This work was supported by (TODO).}
+
 \bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
 \end{document}
