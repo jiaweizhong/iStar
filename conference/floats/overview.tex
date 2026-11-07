@@ -13,24 +13,37 @@
   eval/.style={-{Latex[length=2.2mm]}, line width=1pt, densely dashed, black!70},
   link/.style={line width=1pt, densely dotted, dioRedLine},
 ]
-\node[stage1] (obs) {\textbf{Spot data}\\ 55\um\ spot counts\\ + H\&E image};
+\node[stage1] (obs) {\textbf{Spot Measurements}\\ 55\um\ counts + H\&E image};
 \node[blockarrow, right=0.15cm of obs] (a1) {predict};
-\node[stage2, right=0.15cm of a1] (map) {\textbf{Super-resolved map}\\ 8 / 16 / 32\um\ expression\\ iStar, XFuse, scstGCN, FineST};
+\node[stage2, right=0.15cm of a1] (map) {\textbf{Super-Resolved Map}\\ 8--32\um\ predicted profiles};
 \node[blockarrow, right=0.15cm of map] (a2) {calibrate};
-\node[stage3, right=0.15cm of a2] (conf) {\textbf{Calibrated discoveries}\\ conformal p-values + BH\\ UTOPIA};
-\node[truth, above=0.45cm of map] (truth) {\textbf{Xenium reference} \,|\, observed transcripts in every superpixel; spots are pooled from the same transcripts};
+\node[stage3, right=0.15cm of a2] (conf) {\textbf{Statistical Selection}\\ Conformal FDR discovery};
+\node[truth, above=0.45cm of map] (truth) {\textbf{Xenium Ground Truth} (exact transcript counts per superpixel)};
 \draw[eval] (truth.west) -| (obs.north);
-\draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {evaluate} (map.north);
+\draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {benchmark} (map.north);
 \draw[eval] (truth.east) -| (conf.north);
 
-\node[fail, below=0.3cm of obs] (f1) {\textbf{Not identified} (Sec.~\ref{sec:meas})\\ Spot-consistent alternatives exceed measurement variability; depth, a second grid and spot-only validation cannot resolve them.};
-\node[fail, below=0.3cm of map] (f2) {\textbf{Small gain, local failure} (Sec.~\ref{sec:pred})\\ Small gain at matched scale. Where a gene is absent, all four methods predict a floor (iStar: mainly the objective); it is mostly invisible in the spots and missed by slide-wide validation.};
-\node[fail, below=0.3cm of conf] (f3) {\textbf{FDP inflated} (Sec.~\ref{sec:calib})\\ Mild per-cluster inflation; slide-level FDP at 8\um\ is 0.19--0.44 at \textit{q}\,=\,0.1, driven by contiguous calibration.};
+\node[fail, below=0.3cm of obs] (f1) {\textbf{1. Non-Identifiable}\\[1mm]
+$\bullet$ Broad spot-consistent null space\\
+$\bullet$ Ambiguity exceeds noise limit\\
+$\bullet$ Invariant to depth \& spot checks};
+
+\node[fail, below=0.3cm of map] (f2) {\textbf{2. Marginal Gain \& Bias}\\[1mm]
+$\bullet$ Little gain over spatial smoothing\\
+$\bullet$ Widespread expression floors\\
+$\bullet$ 84--91\% error hidden from spots};
+
+\node[fail, below=0.3cm of conf] (f3) {\textbf{3. Broken FDR Control}\\[1mm]
+$\bullet$ FDP inflates to 0.19--0.44 ($q=0.1$)\\
+$\bullet$ Driven by contiguous sampling\\
+$\bullet$ Dispersed calibration restores level};
+
 \draw[link] (obs) -- (f1);
 \draw[link] (map) -- (f2);
 \draw[link] (conf) -- (f3);
 \end{tikzpicture}
-\caption{Overview of the multimodal super-resolution evaluation framework and summary of findings across the inferential chain.}
+\vspace{-2mm}
+\caption{Overview of multimodal super-resolution evaluation framework and inferential chain findings.}
 \label{fig:overview}
 \vspace{-3mm}
 \end{figure*}
