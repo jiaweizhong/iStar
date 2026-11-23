@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Spot-indistinguishable alternatives that differ substantially from the reference}
+\caption{Alternatives that differ substantially from the reference: spot-indistinguishable ($\mathcal F_=$) and spot-consistent up to noise ($\mathcal F^+$)}
 \label{tab:alt}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -17,6 +17,6 @@ $\mathcal F^+$ & 8 & 0.52 & 0.78 & 0.73 & 0.83 & 0.77 & 0.72--0.99 & 1.00\\
  & 32 & 0.98 & 0.89 & 0.99 & 1.00 & 1.00 & 1.00 & 1.00\\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\linewidth}{\scriptsize Fraction of dense gene and test-ROI pairs, pooled over six sections ($n=480$ per resolution); \emph{Per section}: range of \emph{Any} over sections. A pair counts under SSIM or Top-10\% if the alternative's value inside the spots is at least 0.2 below that of the two split halves, and under NRMSE if it is at least 1.2 times theirs; \emph{Any} is the criterion used in the text. Top-10\%: overlap of the $k$ largest superpixels, $k$ the smaller of 10\% of superpixels and the number of nonzero reference superpixels; ties are broken by index, which is arbitrary in sparse maps, so we also report \emph{Any} without it. Under the calibrated $\mathcal F$ the construction is infeasible for 0--28\% of pairs (6--28\%, 2--24\% and 0--10\% of each section's pairs at 8, 16 and 32\um) and differs substantially for 78--100\% of the rest.}
+\parbox{\linewidth}{\scriptsize Fraction of gene--ROI pairs, pooled over six sections ($n=480$ per resolution: 16 dense genes $\times$ 5 test ROIs $\times$ 6 sections); \emph{Per section}: range of \emph{Any} over sections. A pair counts under SSIM or Top-10\% if the alternative's value inside the spots is at least 0.2 below that of the two split halves, and under NRMSE if it is at least 1.2 times theirs; \emph{Any} is the criterion used in the text. Top-10\%: overlap of the $k$ largest superpixels, $k$ the smaller of 10\% of superpixels and the number of nonzero reference superpixels; ties are broken by index, which is arbitrary in sparse maps, so we also report \emph{Any} without it. A component whose split-half reference is undefined (one pair, with no transcripts in one half) does not count towards \emph{Any}. Under the calibrated $\mathcal F$ the construction is infeasible for 0--28\% of pairs (6--28\%, 2--24\% and 0--10\% of each section's pairs at 8, 16 and 32\um) and differs substantially for 78--100\% of the rest.}
 \vspace{-3mm}
 \end{table}
