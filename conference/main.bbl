@@ -7,19 +7,23 @@
 
 \bibitem[Batique et~al.(2026)Batique, Nonchev, Koelzer, and
   R{\"a}tsch]{batique2026uncertainty}
-Thomas Batique, Kalin Nonchev, Viktor~H. Koelzer, and Gunnar R{\"a}tsch.
+Thomas Batique, Kalin Nonchev, Viktor~H Koelzer, and Gunnar R{\"a}tsch.
 \newblock Probabilistic uncertainty in virtual spatial transcriptomics from
   histology is largely redundant with the predicted mean.
-\newblock In \emph{NeurIPS Workshop on Failure Modes of AI in Biology
-  (ICBINB)}, 2026.
+\newblock \emph{bioRxiv}, 2026.
+\newblock \doi{10.64898/2026.10.23.760875}.
 
 \bibitem[Bergenstr{\aa}hle et~al.(2022)Bergenstr{\aa}hle, He,
-  Bergenstr{\aa}hle, Andersson, Lundeberg, Zou, and
+  Bergenstr{\aa}hle, Abalo, Mirzazadeh, Thrane, Ji, Andersson, Larsson,
+  Stakenborg, Boeckxstaens, Khavari, Zou, Lundeberg, and
   Maaskola]{bergenstrahle2022xfuse}
-Ludvig Bergenstr{\aa}hle, Bryan He, Joseph Bergenstr{\aa}hle, Alma Andersson,
-  Joakim Lundeberg, James Zou, and Jonas Maaskola.
+Ludvig Bergenstr{\aa}hle, Bryan He, Joseph Bergenstr{\aa}hle, Xes{\'u}s Abalo,
+  Reza Mirzazadeh, Kim Thrane, Andrew~L. Ji, Alma Andersson, Ludvig Larsson,
+  Nathalie Stakenborg, Guy Boeckxstaens, Paul Khavari, James Zou, Joakim
+  Lundeberg, and Jonas Maaskola.
 \newblock Super-resolved spatial transcriptomics by deep data fusion.
-\newblock \emph{Nature Biotechnology}, 40:\penalty0 476--479, 2022.
+\newblock \emph{Nature Biotechnology}, 40\penalty0 (4):\penalty0 476--479,
+  2022.
 
 \bibitem[Bhadra et~al.(2021)Bhadra, Kelkar, Brooks, and
   Anastasio]{bhadra2021hallucinations}
@@ -34,19 +38,25 @@ Richard~J. Chen, Chengkuan Chen, Yicong Li, Tiffany~Y. Chen, Andrew~D. Trister,
   Rahul~G. Krishnan, and Faisal Mahmood.
 \newblock Scaling vision transformers to gigapixel images via hierarchical
   self-supervised learning.
-\newblock In \emph{CVPR}, 2022.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 16123--16134, 2022.
 
-\bibitem[Chen et~al.(2024)Chen, others, and Mahmood]{chen2024uni}
-Richard~J. Chen, others, and Faisal Mahmood.
+\bibitem[Chen et~al.(2024)Chen, Ding, Lu, Williamson, Jaume, Song, Chen, Zhang,
+  Shao, Shaban, Williams, Oldenburg, Weishaupt, Wang, Vaidya, Le, Gerber,
+  Sahai, Williams, and Mahmood]{chen2024uni}
+Richard~J. Chen, Tong Ding, Ming~Y. Lu, Drew F.~K. Williamson, Guillaume Jaume,
+  Andrew~H. Song, Bowen Chen, Andrew Zhang, Daniel Shao, Muhammad Shaban, Mane
+  Williams, Lukas Oldenburg, Luca~L. Weishaupt, Judy~J. Wang, Anurag Vaidya,
+  Long~Phi Le, Georg Gerber, Sharifa Sahai, Walt Williams, and Faisal Mahmood.
 \newblock Towards a general-purpose foundation model for computational
   pathology.
-\newblock \emph{Nature Medicine}, 30:\penalty0 850--862, 2024.
+\newblock \emph{Nature Medicine}, 30\penalty0 (3):\penalty0 850--862, 2024.
 
 \bibitem[Elbialy(2026)]{elbialy2026spatialcell}
 Abdalla Elbialy.
 \newblock {SpatialCell AI} achieves reference-free single-cell resolution from
   spot-based spatial transcriptomics through morphology-guided enhancement.
-\newblock \emph{Scientific Reports}, 16:\penalty0 27636, 2026.
+\newblock \emph{Scientific Reports}, 16\penalty0 (1):\penalty0 27636, 2026.
 
 \bibitem[Filiot et~al.(2024)Filiot, Jacob, Mac~Kain, and
   Saillard]{filiot2024phikonv2}
@@ -55,11 +65,17 @@ Alexandre Filiot, Paul Jacob, Alice Mac~Kain, and Charlie Saillard.
   prediction.
 \newblock \emph{arXiv preprint arXiv:2409.09173}, 2024.
 
-\bibitem[Janesick et~al.(2023)]{janesick2023xenium}
-Amanda Janesick et~al.
+\bibitem[Janesick et~al.(2023)Janesick, Shelansky, Gottscho, Wagner, Williams,
+  Rouault, Beliakoff, Morrison, Oliveira, Sicherman, Kohlway, Abousoud,
+  Drennon, Mohabbat, {10x Development Teams}, and Taylor]{janesick2023xenium}
+Amanda Janesick, Robert Shelansky, Andrew~D. Gottscho, Florian Wagner,
+  Stephen~R. Williams, Morgane Rouault, Ghezal Beliakoff, Carolyn~A. Morrison,
+  Michelli~F. Oliveira, Jordan~T. Sicherman, Andrew Kohlway, Jawad Abousoud,
+  Tingsheng~Yu Drennon, Seayar~H. Mohabbat, {10x Development Teams}, and Sarah
+  E.~B. Taylor.
 \newblock High resolution mapping of the tumor microenvironment using
   integrated single-cell, spatial and in situ analysis.
-\newblock \emph{Nature Communications}, 14:\penalty0 8353, 2023.
+\newblock \emph{Nature Communications}, 14\penalty0 (1):\penalty0 8353, 2023.
 
 \bibitem[Li et~al.(2026{\natexlab{a}})Li, Wang, Liang, Yu, Ma, Yu, and
   Huang]{li2026finest}
@@ -77,7 +93,7 @@ Menghan Li, Xutao Wang, Su~Xu, Yuxin Yin, Dong Chen, Xingche Guo, and Dongyuan
 \newblock Trustworthy super-resolution reconstruction across spatial omics
   modalities.
 \newblock \emph{bioRxiv}, 2026{\natexlab{b}}.
-\newblock doi:10.64898/2026.09.25.754471.
+\newblock \doi{10.64898/2026.09.25.754471}.
 
 \bibitem[Neufeld et~al.(2024)Neufeld, Dharamshi, Gao, and
   Witten]{neufeld2024datathinning}
@@ -88,14 +104,15 @@ Anna Neufeld, Ameer Dharamshi, Lucy~L. Gao, and Daniela Witten.
 
 \bibitem[Ruiz et~al.(2025)Ruiz, C{\'a}rdenas, Manrique, Vega, Mejia, and
   Arbel{\'a}ez]{ruiz2025spared}
-Daniela Ruiz, Paula C{\'a}rdenas, Leonardo Manrique, Daniela Vega, Gabriel
+Daniela Ruiz, Paula C{\'a}rdenas, Leonardo Manrique, Daniela Vega, Gabriel~M.
   Mejia, and Pablo Arbel{\'a}ez.
 \newblock Completing spatial transcriptomics data for gene expression
   prediction benchmarking.
-\newblock \emph{Medical Image Analysis}, page 103754, 2025.
+\newblock \emph{Medical Image Analysis}, 106:\penalty0 103754, 2025.
 
-\bibitem[Sim{\'e}oni et~al.(2025)]{simeoni2025dinov3}
-Oriane Sim{\'e}oni et~al.
+\bibitem[Sim{\'e}oni et~al.(2025)Sim{\'e}oni, Vo, Seitzer, Baldassarre,
+  et~al.]{simeoni2025dinov3}
+Oriane Sim{\'e}oni, Huy~V. Vo, Maximilian Seitzer, Federico Baldassarre, et~al.
 \newblock {DINOv3}.
 \newblock \emph{arXiv preprint arXiv:2508.10104}, 2025.
 
@@ -104,19 +121,21 @@ Oriane Sim{\'e}oni et~al.
 Amritpal Singh, Dharini Raghavan, Bhakti Baheti, and Anant Madabhushi.
 \newblock Seeing is not knowing: Current limits of virtual staining for spatial
   transcriptomics from histology.
-\newblock In \emph{NeurIPS Workshop on GenAI for Health}, 2026.
+\newblock In \emph{NeurIPS 2026 Workshop on GenAI for Health: Agentic Systems,
+  Clinical Trust, and Future Potential}, 2026.
+\newblock URL \url{https://openreview.net/forum?id=BcCGzwGK9R}.
 
 \bibitem[Testa et~al.(2026)Testa, Lei, and Roeder]{testa2026tidest}
 Lorenzo Testa, Jing Lei, and Kathryn Roeder.
 \newblock Accurate prediction in reconstructed spatial transcriptomes does not
   ensure valid biological discovery.
 \newblock \emph{bioRxiv}, 2026.
-\newblock doi:10.64898/2026.06.19.733432.
+\newblock \doi{10.64898/2026.06.19.733432}.
 
 \bibitem[Wang et~al.(2025)Wang, Chan, Fu, Ghazanfar, Kim, Patrick, and
   Yang]{wang2025benchmark}
-Chuhan Wang, Adam~S Chan, Xiaohang Fu, Shila Ghazanfar, Jinman Kim, Ellis
-  Patrick, and Jean~YH Yang.
+Chuhan Wang, Adam~S. Chan, Xiaohang Fu, Shila Ghazanfar, Jinman Kim, Ellis
+  Patrick, and Jean Y.~H. Yang.
 \newblock Benchmarking the translational potential of spatial gene expression
   prediction from histology.
 \newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 1544, 2025.
@@ -140,7 +159,7 @@ Jiachen Ye and Qinghua Cui.
 \newblock {ASTRA} enables zero-shot super-resolution of spatial transcriptomics
   across capture geometries.
 \newblock \emph{bioRxiv}, 2026.
-\newblock doi:10.64898/2026.09.30.755663.
+\newblock \doi{10.64898/2026.09.30.755663}.
 
 \bibitem[Zhang et~al.(2024)Zhang, Schroeder, Yan, Yang, Hu, Lee, Cho, Susztak,
   Xu, Feldman, Lee, Furth, Wang, and Li]{zhang2024istar}
@@ -161,10 +180,8 @@ Edward Zhao, Matthew~R. Stone, Xing Ren, Jamie Guenthoer, Kimberly~S. Smythe,
 \newblock \emph{Nature Biotechnology}, 39\penalty0 (11):\penalty0 1375--1384,
   2021.
 
-\bibitem[Zhu et~al.(2025)Zhu, Deng, Yao, Xiong, Qu, Guo, Lu, Tang, Xu, Yin,
-  et~al.]{zhu2025magnet}
-Junchao Zhu, Ruining Deng, Tianyuan Yao, Juming Xiong, Chongyu Qu, Junlin Guo,
-  Siqi Lu, Yucheng Tang, Daguang Xu, Mengmeng Yin, et~al.
+\bibitem[Zhu et~al.(2025)Zhu, Deng, Yao, Xiong, et~al.]{zhu2025magnet}
+Junchao Zhu, Ruining Deng, Tianyuan Yao, Juming Xiong, et~al.
 \newblock {MagNet}: Multi-level attention graph network for predicting
   high-resolution spatial transcriptomics.
 \newblock \emph{arXiv preprint arXiv:2502.21011}, 2025.

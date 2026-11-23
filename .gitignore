@@ -219,3 +219,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LaTeX build artifacts (main.pdf and main.bbl stay tracked)
+conference/*.aux
+conference/*.blg
+conference/*.fdb_latexmk
+conference/*.fls
+conference/*.out
+conference/*.log
+texput.log
