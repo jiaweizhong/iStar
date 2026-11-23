@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Model selection by count splitting among the four iStar ablation cells (three splits each)}
+\label{tab:cs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & iStar's local & \multicolumn{2}{c}{Slide-wide selection} & Restricted\\
+\cmidrule(lr){4-5}
+Section & Local failure & error ratio & Squared error & Deviance & deviance $\tau$\\
+\midrule
+Colon & epithelial floor & 3.0--3.4 & iStar (worst) & Poisson--exp (best) & 1, 1, 1\\
+Mouse Rep1 & neuronal floor & 2.0--2.2 & iStar (worst) & Poisson--ELU (best) & 0.67, 0.67, 0.67\\
+Breast Rep2 & blank H\&E & 2.1--2.2 & iStar (worst) & iStar (worst) & 1, 0.67, 1\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize Local error ratio: error relative to interpolation in the affected region, for iStar's configuration (MSE--ELU) trained on half the counts. Best and worst refer to the local error among the four cells; each slide-wide selection was the same in all three splits. Restricted deviance: validation deviance computed only on the affected region (the two colon muscle ROIs, seven mouse gene--ROI pairs, the Breast Rep2 boundary ROI), compared with the ranking by local error (Kendall's $\tau$ per split). The region was identified with the reference.}
+\vspace{-3mm}
+\end{table}

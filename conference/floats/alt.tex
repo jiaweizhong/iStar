@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Spot-indistinguishable alternatives that differ substantially from the reference}
+\label{tab:alt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccc}
+\toprule
+Set & \textmu m & SSIM & Top-10\% & NRMSE & Any & Any w/o top-10\% & Per section & $L_1>$ split-half\\
+\midrule
+$\mathcal F_=$ & 8 & 0.44 & 0.77 & 0.68 & 0.78 & 0.69 & 0.59--0.99 & 0.96\\
+ & 16 & 0.61 & 0.88 & 0.86 & 0.90 & 0.86 & 0.73--1.00 & 0.97\\
+ & 32 & 0.73 & 0.81 & 0.90 & 0.93 & 0.91 & 0.74--1.00 & 0.98\\
+\addlinespace[1pt]
+$\mathcal F^+$ & 8 & 0.52 & 0.78 & 0.73 & 0.83 & 0.77 & 0.72--0.99 & 1.00\\
+ & 16 & 0.86 & 0.88 & 0.95 & 0.99 & 0.99 & 0.96--1.00 & 1.00\\
+ & 32 & 0.98 & 0.89 & 0.99 & 1.00 & 1.00 & 1.00 & 1.00\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize Fraction of dense gene and test-ROI pairs, pooled over six sections ($n=480$ per resolution); \emph{Per section}: range of \emph{Any} over sections. A pair counts under SSIM or Top-10\% if the alternative's value inside the spots is at least 0.2 below that of the two split halves, and under NRMSE if it is at least 1.2 times theirs; \emph{Any} is the criterion used in the text. Top-10\%: overlap of the $k$ largest superpixels, $k$ the smaller of 10\% of superpixels and the number of nonzero reference superpixels; ties are broken by index, which is arbitrary in sparse maps, so we also report \emph{Any} without it. Under the calibrated $\mathcal F$ the construction is infeasible for 0--28\% of pairs (6--28\%, 2--24\% and 0--10\% of each section's pairs at 8, 16 and 32\um) and differs substantially for 78--100\% of the rest.}
+\vspace{-3mm}
+\end{table}
