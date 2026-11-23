@@ -25,11 +25,13 @@
 \node[pred] (p) at (13.6,-0.8) {\textbf{Super-resolved map} $p$\\ 8--32\um\ superpixels};
 \node[ref] (x) at (4.8,-3.35) {\textbf{Reference} $x$\\ Xenium counts per\\ 8--32\um\ superpixel};
 \draw[flow] (xen) -- node[above, lab] {pool} (spot);
-\draw[flow] (xen) |- node[pos=0.25, left, lab, align=right] {bin into\\ superpixels} (x);
+\draw[flow] (xen.south) |- node[pos=0.25, left, lab, align=right] {bin into\\ superpixels} (x.west);
 \draw[flow] (spot.east) -- ++(0.5,0) |- ([yshift=2mm]net.west);
 \draw[flow] (he.east) -- ++(0.5,0) |- ([yshift=-2mm]net.west);
 \draw[flow] (net) -- (p);
-\draw[check] (p.north) |- node[pos=0.75, above, lab] {training and spot-based validation: $Ap \approx y$} (spot.north);
+\draw[check] (p.north) -- (p.north |- 0, 1.05)
+  -- node[pos=0.3, above, lab] {training and spot-based validation: $Ap \approx y$} (spot.north |- 0, 1.05)
+  -- (spot.north);
 \draw[evalarr] (p.south) |- node[pos=0.75, below, lab, text=dioRedLine] {our evaluation only} (x.east);
 % ---------------- (b) findings
 \node[panel] at (-2.15, -4.65) {b\;\; Spot consistency is not sub-spot accuracy};
