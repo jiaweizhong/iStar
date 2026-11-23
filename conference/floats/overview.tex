@@ -1,49 +1,51 @@
-% Overview figure (Fig. 1); the tikzpicture below is the source.
+% Overview figure (Fig. 1): (a) the task and our benchmark, (b) the main findings. TikZ source.
 \begin{figure}[t]
 \centering
+\newcommand{\fb}[1]{{\hangindent=0.8em\hangafter=1\noindent\textbullet~#1\par}}
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[font=\sffamily,
-  box/.style={draw=black, line width=1pt, rounded corners=4pt, align=center, minimum height=0.95cm,
-              text width=3.7cm, font=\sffamily\footnotesize},
-  stage1/.style={box, fill=dioYellow}, stage2/.style={box, fill=dioBlue}, stage3/.style={box, fill=dioGreen},
-  truth/.style={box, fill=dioPurple, text width=7.4cm, minimum height=0.6cm},
-  fail/.style={draw=dioRedLine, line width=1pt, rounded corners=4pt, fill=dioRed, align=left, text width=3.7cm,
-               font=\sffamily\scriptsize, inner sep=4pt},
-  blockarrow/.style={single arrow, draw=black, line width=1pt, fill=white, minimum height=0.95cm,
-                     single arrow head extend=3pt, inner sep=1.5pt, font=\sffamily\scriptsize},
-  eval/.style={-{Latex[length=2.2mm]}, line width=1pt, densely dashed, black!70},
-  link/.style={line width=1pt, densely dotted, dioRedLine},
+  box/.style={draw=black, line width=0.9pt, rounded corners=4pt, align=center, minimum height=1.0cm,
+              text width=3.2cm, font=\sffamily\footnotesize},
+  inp/.style={box, fill=dioYellow}, model/.style={box, fill=dioBlue, text width=3.4cm},
+  pred/.style={box, fill=dioGreen}, ref/.style={box, fill=dioPurple},
+  fail/.style={draw=dioRedLine, line width=0.9pt, rounded corners=4pt, fill=dioRed, align=left, text width=5.3cm,
+               font=\sffamily\scriptsize, inner sep=4pt, minimum height=1.75cm, anchor=north west},
+  flow/.style={-{Latex[length=2.2mm]}, line width=0.9pt},
+  check/.style={-{Latex[length=2.2mm]}, line width=0.9pt, densely dashed, black!65},
+  evalarr/.style={-{Latex[length=2.2mm]}, line width=0.9pt, densely dotted, dioRedLine},
+  lab/.style={font=\sffamily\scriptsize, black!70},
+  panel/.style={font=\sffamily\small\bfseries, anchor=west},
 ]
-\node[stage1] (obs) {\textbf{Spot measurement}\\ $y \sim \mathrm{Poisson}(Ax)$, 73\% of area in gaps};
-\node[blockarrow, right=0.15cm of obs] (a1) {constrains};
-\node[stage2, right=0.15cm of a1] (map) {\textbf{Spot-consistent maps}\\ $\mathcal F = \{x' \ge 0: Ax' \approx y\}$};
-\node[blockarrow, right=0.15cm of map] (a2) {+ image};
-\node[stage3, right=0.15cm of a2] (conf) {\textbf{Super-resolved prediction}\\ iStar, scstGCN, FineST, XFuse};
-\node[truth, above=0.45cm of map] (truth) {\textbf{Xenium reference} (observed transcript counts per 8--32\um\ superpixel)};
-\draw[eval] (truth.west) -| (obs.north);
-\draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {evaluate} (map.north);
-\draw[eval] (truth.east) -| (conf.north);
-
-\node[fail, below=0.3cm of obs] (f1) {\textbf{1. Equal sums, equal data}\\[1mm]
-$\bullet$ Prop.~\ref{prop:invariance}: no spot test separates $Ax=Ax'$\\
-$\bullet$ Even a within-spot rotation exceeds\\ \phantom{$\bullet$} measurement variability};
-
-\node[fail, below=0.3cm of map] (f2) {\textbf{2. A large ambiguity}\\[1mm]
-$\bullet$ 78--93\% of dense gene--ROI pairs\\
-$\bullet$ Nearly unchanged by depth\\
-$\bullet$ A 2nd grid narrows the gaps only};
-
-\node[fail, below=0.3cm of conf] (f3) {\textbf{3. Errors the spots miss}\\[1mm]
-$\bullet$ 9--16\% of 8\um\ error reaches spots\\
-$\bullet$ Count-split selection depends\\ \phantom{$\bullet$} on score and failure type};
-
-\draw[link] (obs) -- (f1);
-\draw[link] (map) -- (f2);
-\draw[link] (conf) -- (f3);
+% ---------------- (a) task and benchmark
+\node[panel] at (-2.15, 1.55) {a\;\; Histology-guided super-resolution and our benchmark};
+\node[inp] (xen) at (0,0) {\textbf{Xenium transcripts}\\ observed in tissue};
+\node[inp] (spot) at (4.8,0) {\textbf{Pseudo-Visium spots}\\ counts $y$, 55\um\ discs,\\ 73\% of area in gaps};
+\node[inp] (he) at (4.8,-1.6) {\textbf{Paired H\&E image}\\ image features};
+\node[model] (net) at (9.2,-0.8) {\textbf{Deep neural network}\\ iStar, scstGCN,\\ FineST, XFuse};
+\node[pred] (p) at (13.6,-0.8) {\textbf{Super-resolved map} $p$\\ 8--32\um\ superpixels};
+\node[ref] (x) at (4.8,-3.35) {\textbf{Reference} $x$\\ Xenium counts per\\ 8--32\um\ superpixel};
+\draw[flow] (xen) -- node[above, lab] {pool} (spot);
+\draw[flow] (xen) |- node[pos=0.25, left, lab, align=right] {bin into\\ superpixels} (x);
+\draw[flow] (spot.east) -- ++(0.5,0) |- ([yshift=2mm]net.west);
+\draw[flow] (he.east) -- ++(0.5,0) |- ([yshift=-2mm]net.west);
+\draw[flow] (net) -- (p);
+\draw[check] (p.north) |- node[pos=0.75, above, lab] {training and spot-based validation: $Ap \approx y$} (spot.north);
+\draw[evalarr] (p.south) |- node[pos=0.75, below, lab, text=dioRedLine] {our evaluation only} (x.east);
+% ---------------- (b) findings
+\node[panel] at (-2.15, -4.65) {b\;\; Spot consistency is not sub-spot accuracy};
+\node[fail] (f1) at (-2.15,-5.05) {\textbf{1. Equal counts, equal data}\par\smallskip
+\fb{Maps with identical expected spot counts are indistinguishable by any spot-based test}
+\fb{Even a within-spot rotation of the reference exceeds measurement variability}};
+\node[fail] (f2) at ([xshift=0.3cm]f1.north east) {\textbf{2. A large, persistent ambiguity}\par\smallskip
+\fb{Spot-indistinguishable maps deviate beyond measurement variability in 78--93\% of gene--region pairs}
+\fb{Nearly unchanged by sequencing depth; a second grid narrows mainly the gaps}};
+\node[fail] (f3) at ([xshift=0.3cm]f2.north east) {\textbf{3. Errors the spots miss}\par\smallskip
+\fb{Only 9--16\% of the 8\um\ error reaches the spot level}
+\fb{All four methods over-predict in colon muscle; held-out spot scores select the better model only for some scores and failure modes}};
 \end{tikzpicture}%
 }
 \vspace{-2mm}
-\caption{The question and the main findings.}
+\caption{Overview: (a) task and benchmark; (b) main findings.}
 \label{fig:overview}
 \vspace{-3mm}
 \end{figure}
