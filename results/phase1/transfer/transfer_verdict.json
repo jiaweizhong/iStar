@@ -1,0 +1,17 @@
+{
+  "loto_to_breast": {
+    "coverage": 0.8945383361678004,
+    "coverage_in_0.85_0.95": true,
+    "sharpness_le_0.5": true
+  },
+  "loto_to_mouse": {
+    "coverage": 0.9197836947278911,
+    "coverage_in_0.85_0.95": true,
+    "sharpness_le_0.5": true
+  },
+  "loto_to_colon": {
+    "coverage": 0.9190431901927437,
+    "coverage_in_0.85_0.95": true,
+    "sharpness_le_0.5": true
+  }
+}

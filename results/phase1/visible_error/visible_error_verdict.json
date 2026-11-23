@@ -1,0 +1,16 @@
+{
+  "P1_istar_family_vis_hi_le_0.25": true,
+  "P1_max_vis_hi": 0.10885422152637055,
+  "P2_colon_istar_floor_vis_lo_gt_whole_vis_hi": true,
+  "P2_colon_abl_mse_elu_floor_vis_lo_gt_whole_vis_hi": true,
+  "P3_colon_scstgcn_hipt_vis_lo_gt_istar_vis_hi": true,
+  "P3_colon_scstgcn_dinov3_vis_lo_gt_istar_vis_hi": true,
+  "P3_colon_scstgcn_phikon_vis_lo_gt_istar_vis_hi": true,
+  "P3_breast_rep1_scstgcn_hipt_vis_lo_gt_istar_vis_hi": true,
+  "P3_breast_rep1_scstgcn_dinov3_vis_lo_gt_istar_vis_hi": true,
+  "P3_breast_rep1_scstgcn_phikon_vis_lo_gt_istar_vis_hi": true,
+  "P2_breast_rep2_istar_floor_vis_lo_gt_whole_vis_hi": true,
+  "P3_breast_rep2_scstgcn_hipt_vis_lo_gt_istar_vis_hi": true,
+  "P3_breast_rep2_scstgcn_dinov3_vis_lo_gt_istar_vis_hi": true,
+  "P3_breast_rep2_scstgcn_phikon_vis_lo_gt_istar_vis_hi": true
+}

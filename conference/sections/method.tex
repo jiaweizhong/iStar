@@ -1,66 +1,35 @@
-\section{Mathematical and Empirical Framework}\label{sec:method}
-We formalize the mathematical and physical limits of spot-based spatial transcriptomics across three interconnected components: (i) formulation of the spot aggregation inverse problem and physical reference scales (Section~\ref{sec:m-notation}); (ii) characterization of the spot-consistent null space, scaling divergence, and invariance (Section~\ref{sec:m-ident}); and (iii) mathematical error decomposition and evaluation of deep learning priors (Section~\ref{sec:m-pred}).
+\section{Method}\label{sec:method}
 
-\subsection{Formulation and Reference Baselines}\label{sec:m-notation}
-For a single gene, let $x \in \mathbb R_{\ge0}^{n}$ denote the true expression across $n$ superpixels (8, 16, or 32\um\ resolution) within a tissue region, and $y \in \mathbb R_{\ge0}^{m}$ the measured counts across $m$ Visium spots. We define two aggregation operators:
-\begin{enumerate}
-\item The \emph{area-weighted operator} $A \in \mathbb R_{\ge0}^{m \times n}$ assigns weights $A_{ij}$ based on the fraction of superpixel $j$ intersected by spot disc $i$.
-\item The \emph{binary disc operator} $S \in \{0,1\}^{m \times n}$ sets $S_{ij} = 1$ if superpixel $j$'s centroid falls inside spot disc $i$, and $0$ otherwise. Because spot discs (55\um\ diameter) are separated by 45\um\ gaps on a 100\um\ grid, each superpixel belongs to at most one spot ($\sum_{i} S_{ij} \le 1$). Superpixels with $\sum_{i} S_{ij} = 0$ constitute the unmeasured inter-spot gaps.
-\end{enumerate}
+\subsection{Measurement Model}\label{sec:m-notation}
+For one gene, let $x \in \mathbb R_{\ge0}^{n}$ be the expression in the $n$ superpixels (8, 16 or 32\um) of a region and $y \in \mathbb R_{\ge0}^{m}$ the counts of its $m$ spots, with $y\sim\mathrm{Poisson}(Ax)$. The operator $A$ weights each superpixel by the fraction of it covered by a spot disc. We also use the binary disc mask $S$ with which iStar trains: $S_{ij}=1$ if the centre of superpixel $j$ lies in disc $i$. Since discs are 45\um\ apart and superpixels at most 32\um\ wide, each superpixel belongs to at most one spot, and the remaining superpixels form the gaps $G$. The reference $x$ is the Xenium-observed transcript count per superpixel, itself a measurement rather than noise-free expression. A super-resolution model returns a prediction $p\ge0$ from $y$ and the image, and errors are relative $L_1$ distances $\|p-x\|_1/\|x\|_1$.
 
-The reference truth $x$ consists of exact 10x Xenium transcript counts in each superpixel. A super-resolution model maps the coarse counts $y$ and the histology image to a predicted fine-scale profile $p \in \mathbb R_{\ge0}^{n}$. Error is measured via the gene-wise relative $L_1$ norm, $\|p - x\|_1 / \|x\|_1$.
+Two references give these distances a scale. An \emph{image-free interpolation} smooths spot densities with a Gaussian kernel and preserves the spot totals; we use $\sigma=25$\um, the narrowest width that reaches every gap, as the strongest such baseline, and $\sigma=50$\um\ for per-region ratios. The \emph{split-half reference} $\|h_1-h_2\|_1/\|h_2\|_1$ compares two random halves of the observed transcripts and measures the sampling variability of the counts at the observed depth.
 
-To contextualize performance, we establish two reference scales:
-\begin{itemize}
-\item \emph{Image-free interpolation:} A 2D Gaussian kernel of bandwidth $\sigma$ smooths spot densities across the tissue while preserving observed spot totals. Any gain beyond this baseline must come from the histology image.
-\item \emph{Split-half measurement ceiling:} For a true profile $x$, transcripts are randomly partitioned via binomial thinning into independent halves $h_1, h_2 \sim \mathrm{Binomial}(x, 1/2)$. The relative $L_1$ distance $\|h_1 - h_2\|_1 / \|h_2\|_1$ quantifies the intrinsic Poisson sampling noise at the measured sequencing depth.
-\end{itemize}
-
-\subsection{Mathematical Limits of Identifiability}\label{sec:m-ident}
-\noindent\textbf{The Feasible Reconstruction Set:} To determine how tightly spot counts constrain fine-scale expression, we define the spot-consistent feasible set:
+\subsection{Ambiguity of Spot-Consistent Expression}\label{sec:m-ident}
+\noindent\textbf{Spot-consistent alternatives.} Maps that agree with the spots up to calibrated noise and plausible smoothness form the feasible set
 \begin{equation}
 \mathcal F = \{x' \ge 0 : |Ax' - y| \le \varepsilon,\; x' \le u,\; \mathrm{TV}(x') \le \tau\},
 \label{eq:feasible_set}
 \end{equation}
-where tolerance $\varepsilon$, upper bound $u$, and total-variation budget $\tau$ are estimated on separate calibration ROIs, with $\varepsilon$ set to the 95th percentile of spot residuals. The maximal ambiguity is $D = \max_{x' \in \mathcal F} \|x' - x\|_1 / \|x\|_1$.
+where TV is the anisotropic total variation over the 4-neighbour grid of the region. The constraints are estimated per gene on separate calibration regions: $\varepsilon_i=\kappa\sqrt{y_i+1}$ with $\kappa$ the 95th percentile of $|Ax-y|/\sqrt{y+1}$ there, $u$ the largest superpixel count there, and $\tau$ the largest total variation per transcript there times the mass implied by $y$. The ambiguity of the spots is $D=\max_{x'\in\mathcal F}\|x'-x\|_1/\|x\|_1$. As this maximization is not convex, we construct one alternative $\tilde x\in\mathcal F$ with a single linear program per region and gene. It keeps all constraints of $\mathcal F$ on the full map, holds the gaps at the reference, and maximizes $\sum_j s_j c_j x'_j$, where $c_j$ is the fraction of superpixel $j$ covered by spots and $s_j=+1$ if $x_j$ is at most its spot's mean and $-1$ otherwise, so that mass moves within spots from high toward low superpixels. Its distance $\tilde D\le D$ is a lower bound on the ambiguity. We call $\tilde x$ substantially different from $x$ if, inside the spots, its SSIM or top-10\% overlap with $x$ is at least 0.2 lower than that between the two split halves, or its normalized RMSE at least 1.2 times theirs; the planned criterion was a lower confidence bound of at least 0.5 on the fraction of dense gene and region pairs meeting this, at every resolution. The calibrated constraints need not contain the reference itself; where they do not, for example because its total variation exceeds $\tau$, the program can be infeasible. Our main analysis therefore uses the truth-compatible set $\mathcal F^+$, obtained by raising $\varepsilon$, $u$ and $\tau$ to the reference's own spot residuals, maximum and total variation wherever these exceed the calibrated values. The reference lies in $\mathcal F^+$, so the program is always feasible and every comparison is between two members of one set; we also report results under the stricter calibrated $\mathcal F$, which the depth and second-grid analyses use.
 
-Because maximizing an $L_1$ norm over a convex set is non-convex, we obtain a constructive lower bound $\tilde D \le D$ via a linear program (detailed in Appendix~\ref{app:lp_formulation}): within each spot, we transfer mass from superpixels above the spot's mean truth toward those below it, while fixing gap superpixels to their true values ($x'_j = x_j$). The resulting profile $\tilde x \in \mathcal F$ provides an explicit alternative whose distance $\tilde D = \|\tilde x - x\|_1 / \|x\|_1$ lower-bounds the ambiguity. To eliminate dependence on calibration coverage, we also define the relaxed set $\mathcal F^+$ by setting $\varepsilon$, $u$, and $\tau$ to the truth's own values whenever they exceed calibrated thresholds, ensuring $x \in \mathcal F^+$ and $\tilde x \in \mathcal F^+$ simultaneously.
-
-\noindent\textbf{Depth Scaling vs.\ Ambiguity:} Sequencing deeper reduces measurement noise, but does not resolve structural ambiguity. For a spot containing $k$ superpixels with total count $Y$ and mean density $\lambda = Y/k$, scaling the true expression scales constraints $u$ and $\tau$ proportionally, leaving $D$ scale-invariant up to an $O(Y^{-1/2})$ tolerance slack. For uniform expression without smoothness bounds, $D = 2(1 - 1/k)$. In contrast, under Poisson thinning, the expected relative split-half discrepancy is:
+\noindent\textbf{Depth and a second measurement.} If $u$ and $\tau$ scale with expression, scaling $x$ scales $\mathcal F$ up to the slowly varying tolerance, so $D$ is nearly independent of depth. The split-half discrepancy at mean count $\lambda$ per superpixel, in contrast, is the mean absolute value of a Skellam variable,
 \begin{equation}
-N(\lambda) = \frac{\mathbb E[\|h_1 - h_2\|_1]}{\mathbb E[\|h_2\|_1]} = 2e^{-\lambda}[I_0(\lambda) + I_1(\lambda)] \sim 2\sqrt{\frac{2}{\pi\lambda}},
+N(\lambda) = 2e^{-\lambda}[I_0(\lambda) + I_1(\lambda)] \sim 2\sqrt{2/(\pi\lambda)},
 \label{eq:skellam_decay}
 \end{equation}
-which decays as $O(\lambda^{-1/2})$ (see Appendix~\ref{app:skellam_derivation}). We test this scaling divergence by regressing $\log \tilde D$ and the log split-half reference against $\log \lambda$.
+which vanishes with depth. We compare both empirically against $\lambda$. To test whether denser sampling helps, we add an idealized second grid that counts the same transcripts and is centred on the gaps of the first, and compare the range of values each superpixel can take in $\mathcal F$ with one grid and with both.
 
-\noindent\textbf{The Null Space of Spot-Based Validation:} A direct consequence of spatial aggregation is that spot counts cannot validate sub-spot distributions.
-
-\begin{proposition}[Invariance of Spot Statistics]\label{prop:invariance}
-Let spot counts $Y \sim P_{\theta}$ follow a distribution parameterized solely through the aggregated field $\theta = Ax$. If $Ax = Ax'$, then $Y$ has identical distributions under $x$ and $x'$. Consequently, for any statistic $T(Y, \omega)$ computed from $Y$ and auxiliary randomization $\omega$ (including count-splitting partitions $Y^{\mathrm{tr}}, Y^{\mathrm{val}}$), the sampling distribution is identical under $x$ and $x'$. Thus, no spot-based test can distinguish $x$ from $x'$ with power exceeding its size (see Appendix~\ref{app:proof_prop1} for the formal proof).
+\noindent\textbf{Limits of spot-based validation.}
+\begin{proposition}[Invariance]\label{prop:invariance}
+If the distribution of the spot counts depends on $x$ only through $Ax$, and $Ax=Ax'$, then the counts, and any statistic of them and of independent randomization (including a count split into training and validation halves), have the same distribution under $x$ and $x'$. No test based only on spot counts can separate $x$ from $x'$ with power above its size.
 \end{proposition}
+This is immediate, since every such statistic is a function of the counts and the randomization. It concerns the spots alone: it does not limit what a method using the image can recover, only whether that can be checked against the spots. Because $\tilde x$ fits the spots only up to $\varepsilon$, we also use an exact case: rotating the reference by 180\textdegree\ within every disc leaves each $(Sx)_i$, the values in each disc and their total variation unchanged, so the proposition applies exactly to counts generated through $S$.
 
-While $\tilde x$ satisfies $Ax \approx Ax'$ to within $\varepsilon$, an exact test is provided by the binary disc mask $S$. Rotating the true expression $x$ by 180\textdegree\ within each spot disc leaves spot sums, within-spot values, and total variation strictly unchanged ($Sx' = Sx$). Under Proposition~\ref{prop:invariance}, no spot-only metric can separate this rotated map from the ground truth.
-
-\noindent\textbf{Error Decomposition and Spot Masking:} Next, we quantify how much prediction error is visible to spot-level checks.
-
-\begin{proposition}[Minimal Count Correction]\label{prop:minimal_correction}
-For any non-negative prediction $p \ge 0$ and observed spot counts $y \ge 0$ under the binary mask $S$, the minimum $L_1$ modification required to match all spot totals is:
-\begin{equation}
-\min_{x' \ge 0,\, Sx' = y} \|p - x'\|_1 = \|Sp - y\|_1.
-\label{eq:prop2}
-\end{equation}
+\begin{proposition}[Minimal correction]\label{prop:minimal_correction}
+For $p\ge0$ and $y\ge0$, the smallest $L_1$ change that makes $p$ reproduce every spot is $\min\{\|p-x'\|_1: x'\ge0,\ Sx'=y\}=\|Sp-y\|_1$.
 \end{proposition}
+Since the spots are disjoint, the problem separates by spot; in spot $i$ every unit of change moves $(Sp)_i$ by at most one unit, and scaling the spot's values, or adding the shortfall to one of them, attains this bound. The spot residual thus measures the smallest correction, not the error. Of the error itself, only the part $\|S(p-x)\|_1$ that survives aggregation reaches the spots; the rest cancels within spots or lies in the gaps. The two coincide when the reference reproduces the spots and otherwise differ by at most $\|Sx-y\|_1$, and we report both as shares of $\|p-x\|_1$.
 
-\noindent\textit{Proof Sketch.} Because spots are disjoint, superpixels partition into spot regions $\{C_1, \dots, C_m\}$ and gaps $G$. In gaps, setting $x'_j = p_j$ incurs zero difference. For each spot $i$, by the reverse triangle inequality, $\sum_{j \in C_i} |p_j - x'_j| \ge |\sum_{j \in C_i} p_j - \sum_{j \in C_i} x'_j| = |(Sp)_i - y_i|$. This lower bound is achieved by scaling down $x'_j = p_j \frac{y_i}{(Sp)_i}$ when $(Sp)_i \ge y_i$, or adding the shortfall to any superpixel when $(Sp)_i < y_i$. Summing over all spots gives $\|Sp - y\|_1$ (see Appendix~\ref{app:proof_prop2} for the full formal proof).
-
-Proposition~\ref{prop:minimal_correction} implies that the prediction error $\|p - x\|_1$ decomposes as:
-\begin{equation}
-\|p - x\|_1 = \|S(p - x)\|_1 + \Delta_{\mathrm{cancel}} + \|(p - x)_G\|_1,
-\label{eq:error_decomp}
-\end{equation}
-where $\|S(p - x)\|_1$ is the \emph{surviving error} visible at the spot level, $\|(p - x)_G\|_1$ is error in unmeasured gaps ($\approx 73\%$ of tissue area), and $\Delta_{\mathrm{cancel}}$ represents internal error cancellation within spot boundaries.
-
-\subsection{Probing the Null Space with Deep Learning Priors}\label{sec:m-pred}
-\noindent\textbf{Evaluation Across Scales:} At 8\um, single-transcript sparsity causes raw relative $L_1$ distances to exceed 1.0 (the score of an all-zero map), biasing unnormalized metrics toward models that systematically under-predict. We therefore evaluate accuracy under three complementary metrics: (i) raw relative $L_1$; (ii) \emph{scale-matched} relative $L_1$, obtained by scaling predictions to match observed training spot totals; and (iii) scale-invariant Pearson correlation.
-
-\noindent\textbf{Detectability of Null-Space Errors via Count Splitting:} To test whether local prediction errors inside the null space can be detected without ground truth, we implement binomial count splitting~\citep{li2026spenhance}: each spot count is partitioned into $Y^{\mathrm{tr}} \sim \mathrm{Binomial}(Y, 1/2)$ and $Y^{\mathrm{val}} = Y - Y^{\mathrm{tr}}$. Models trained on $Y^{\mathrm{tr}}$ are scored on $Y^{\mathrm{val}}$ using Poisson deviance and squared error. Consistency with ground-truth rankings is evaluated via Kendall's $\tau$.
+\subsection{Evaluation of Super-Resolution Methods}\label{sec:m-pred}
+We evaluate published methods by their relative $L_1$ error, both raw and after rescaling each gene to the observed spot totals, since at 8\um\ most superpixels hold zero or one transcript and raw errors favour under-prediction, and by the surviving share above. We look for local failures per test region, relative to interpolation, and test whether they could be found without a reference by count splitting~\citep{li2026spenhance}: each spot count is split binomially into a training and a validation half, models are trained on one and scored on the other by Poisson deviance or squared error, over the whole slide or restricted to the affected spots, and the resulting ranking is compared with the ranking by local error.

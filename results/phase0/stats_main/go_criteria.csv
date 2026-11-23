@@ -1,0 +1,3 @@
+run,c1_all_spots_within_eps,c3_dense_substantial_lo_ge_0.5,c5_high_delta_8_32_lo_gt_0,lp_rows
+breast,True,True,True,706
+mouse,True,True,True,653

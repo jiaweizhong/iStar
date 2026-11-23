@@ -1,0 +1,63 @@
+{
+  "a": 20.0,
+  "breast_r1_8um": {
+    "better": false,
+    "worse": true
+  },
+  "breast_r1_16um": {
+    "better": true,
+    "worse": false
+  },
+  "breast_r1_32um": {
+    "better": true,
+    "worse": false
+  },
+  "breast_r2_8um": {
+    "better": true,
+    "worse": false
+  },
+  "breast_r2_16um": {
+    "better": true,
+    "worse": false
+  },
+  "breast_r2_32um": {
+    "better": true,
+    "worse": false
+  },
+  "mouse_r1_8um": {
+    "better": true,
+    "worse": false
+  },
+  "mouse_r1_16um": {
+    "better": true,
+    "worse": false
+  },
+  "mouse_r1_32um": {
+    "better": true,
+    "worse": false
+  },
+  "mouse_r2_8um": {
+    "better": true,
+    "worse": false
+  },
+  "mouse_r2_16um": {
+    "better": true,
+    "worse": false
+  },
+  "mouse_r2_32um": {
+    "better": true,
+    "worse": false
+  },
+  "colon_8um": {
+    "better": false,
+    "worse": true
+  },
+  "colon_16um": {
+    "better": true,
+    "worse": false
+  },
+  "colon_32um": {
+    "better": true,
+    "worse": false
+  }
+}

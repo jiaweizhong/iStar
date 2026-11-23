@@ -1,0 +1,25 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/jiawei/projects/iStar/.venv-gpu, got /home/jiawei/projects/iStar/utopia/../.venv-gpu
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/jiawei/projects/iStar/.venv-gpu, got /home/jiawei/projects/iStar/utopia/../.venv-gpu
+Pickle loaded from /data/datasets/10Xgenomics/xenium_colon_nondiseased/utopia_runs/p1/transcripts/idx_to_gene.pickle
+Pickle loaded from /data/datasets/10Xgenomics/xenium_colon_nondiseased/utopia_runs/p1/calibration/gene/gene_thresholds.pickle
+CEACAM5          8um pct99.99 roi0 22 roi1 2 | orig 0.10/42951 fixed 0.10/42951 || 16um pct99.99 roi0 67 roi1 3 | orig 0.11/19109 fixed 0.11/19109 || 32um pct99.99 roi0 221 roi1 3 | orig 0.10/6016 fixed 0.10/6016
+CLCA1            8um pct99.99 roi0 30 roi1 2 | orig 0.00/0 fixed 0.00/0 || 16um pct99.99 roi0 86 roi1 2 | orig 0.19/10693 fixed 0.19/10693 || 32um pct99.99 roi0 207 roi1 2 | orig 0.11/5296 fixed 0.11/5296
+CD3E             8um pct99.99 roi0 8 roi1 3 | orig 0.58/230 fixed 0.58/230 || 16um pct99.99 roi0 21 roi1 5 | orig 0.00/0 fixed 0.00/0 || 32um pct99.99 roi0 64 roi1 8 | orig 0.22/703 fixed 0.22/703
+MS4A1            8um pct99.99 roi0 15 roi1 1 | orig 0.37/313 fixed 0.37/313 || 16um pct99.99 roi0 41 roi1 2 | orig 0.16/2115 fixed 0.16/2115 || 32um pct99.99 roi0 141 roi1 2 | orig 0.18/589 fixed 0.18/589
+C1QA             8um pct99.99 roi0 6 roi1 6 | orig 0.88/124 fixed 0.88/124 || 16um pct99.99 roi0 12 roi1 13 | orig 0.00/0 fixed 0.00/0 || 32um pct99.99 roi0 36 roi1 21 | orig 0.00/0 fixed 0.00/0
+CD24             8um pct99.99 roi0 33 roi1 5 | orig 0.09/101753 fixed 0.09/101753 || 16um pct99.99 roi0 102 roi1 12 | orig 0.06/35877 fixed 0.06/35877 || 32um pct99.99 roi0 311 roi1 26 | orig 0.01/9132 fixed 0.01/9132
+SLC26A3          8um pct99.99 roi0 21 roi1 1 | orig 0.09/24195 fixed 0.09/24195 || 16um pct99.99 roi0 66 roi1 2 | orig 0.12/12057 fixed 0.12/12057 || 32um pct99.99 roi0 184 roi1 3 | orig 0.07/2955 fixed 0.07/2955
+MUC12            8um pct99.99 roi0 24 roi1 2 | orig 0.12/35296 fixed 0.12/35296 || 16um pct99.99 roi0 76 roi1 2 | orig 0.09/27546 fixed 0.09/27546 || 32um pct99.99 roi0 221 roi1 2 | orig 0.05/8221 fixed 0.05/8221
+SLC26A2          8um pct99.99 roi0 23 roi1 2 | orig 0.00/0 fixed 0.00/0 || 16um pct99.99 roi0 64 roi1 4 | orig 0.08/15642 fixed 0.08/15642 || 32um pct99.99 roi0 166 roi1 5 | orig 0.03/4896 fixed 0.03/4896
+CEACAM7          8um pct99.99 roi0 25 roi1 1 | orig 0.12/23314 fixed 0.12/23314 || 16um pct99.99 roi0 78 roi1 2 | orig 0.16/10090 fixed 0.16/10090 || 32um pct99.99 roi0 217 roi1 3 | orig 0.11/2094 fixed 0.11/2094
+CA1              8um pct99.99 roi0 23 roi1 1 | orig 0.00/0 fixed 0.00/0 || 16um pct99.99 roi0 66 roi1 2 | orig 0.02/1603 fixed 0.02/1603 || 32um pct99.99 roi0 191 roi1 3 | orig 0.07/3148 fixed 0.07/3148
+CA2              8um pct99.99 roi0 18 roi1 2 | orig 0.14/29021 fixed 0.14/29021 || 16um pct99.99 roi0 49 roi1 4 | orig 0.06/18717 fixed 0.06/18717 || 32um pct99.99 roi0 131 roi1 6 | orig 0.02/5221 fixed 0.02/5221
+CLCA4            8um pct99.99 roi0 14 roi1 1 | orig 0.05/116 fixed 0.05/116 || 16um pct99.99 roi0 42 roi1 2 | orig 0.00/0 fixed 0.00/0 || 32um pct99.99 roi0 105 roi1 3 | orig 0.00/0 fixed 0.00/0
+C1QBP            8um pct99.99 roi0 11 roi1 4 | orig 0.81/515 fixed 0.81/515 || 16um pct99.99 roi0 26 roi1 7 | orig 0.21/15035 fixed 0.21/15035 || 32um pct99.99 roi0 67 roi1 13 | orig 0.13/8036 fixed 0.13/8036
+ADH1C            8um pct99.99 roi0 10 roi1 4 | orig 0.31/6423 fixed 0.31/6423 || 16um pct99.99 roi0 22 roi1 7 | orig 0.18/12534 fixed 0.18/12534 || 32um pct99.99 roi0 47 roi1 10 | orig 0.10/5438 fixed 0.10/5438
+IMPDH2           8um pct99.99 roi0 12 roi1 4 | orig 0.14/2752 fixed 0.14/2752 || 16um pct99.99 roi0 29 roi1 8 | orig 0.28/14326 fixed 0.28/14326 || 32um pct99.99 roi0 73 roi1 12 | orig 0.19/7891 fixed 0.19/7891
+PPP1R1B          8um pct99.99 roi0 11 roi1 2 | orig 0.04/54 fixed 0.04/54 || 16um pct99.99 roi0 26 roi1 2 | orig 0.22/14357 fixed 0.22/14357 || 32um pct99.99 roi0 66 roi1 3 | orig 0.22/6369 fixed 0.22/6369
+CEACAM1          8um pct99.99 roi0 13 roi1 2 | orig 0.15/30021 fixed 0.15/30021 || 16um pct99.99 roi0 35 roi1 2 | orig 0.14/13801 fixed 0.14/13801 || 32um pct99.99 roi0 98 roi1 3 | orig 0.08/2883 fixed 0.08/2883
+TUBA1A           8um pct99.99 roi0 22 roi1 16 | orig 0.65/234 fixed 0.65/234 || 16um pct99.99 roi0 76 roi1 53 | orig 0.26/28462 fixed 0.26/28462 || 32um pct99.99 roi0 216 roi1 166 | orig 0.17/14879 fixed 0.17/14879
+SELENBP1         8um pct99.99 roi0 17 roi1 3 | orig 0.13/27393 fixed 0.13/27393 || 16um pct99.99 roi0 47 roi1 4 | orig 0.14/18927 fixed 0.14/18927 || 32um pct99.99 roi0 104 roi1 6 | orig 0.07/8536 fixed 0.07/8536
+SLC12A2          8um pct99.99 roi0 19 roi1 10 | orig 0.22/19032 fixed 0.22/19032 || 16um pct99.99 roi0 57 roi1 16 | orig 0.23/9039 fixed 0.23/9039 || 32um pct99.99 roi0 173 roi1 25 | orig 0.32/3995 fixed 0.32/3995

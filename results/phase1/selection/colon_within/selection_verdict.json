@@ -1,0 +1,8 @@
+{
+  "conformal_bh_q0.1_8um_fdr_le_q": false,
+  "conformal_bh_q0.1_16um_fdr_le_q": true,
+  "conformal_bh_q0.1_32um_fdr_le_q": true,
+  "conformal_bh_q0.2_8um_fdr_le_q": true,
+  "conformal_bh_q0.2_16um_fdr_le_q": true,
+  "conformal_bh_q0.2_32um_fdr_le_q": true
+}

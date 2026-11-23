@@ -1,0 +1,6 @@
+roi 0 scale 1: shape (46276, 200) vs (46276, 200), max |diff| 8.28e-02
+roi 0 scale 2: shape (13234, 200) vs (13234, 200), max |diff| 6.04e-02
+roi 0 scale 4: shape (3502, 200) vs (3502, 200), max |diff| 4.15e-02
+roi 1 scale 1: shape (34898, 200) vs (34898, 200), max |diff| 8.75e-02
+roi 1 scale 2: shape (10988, 200) vs (10988, 200), max |diff| 6.09e-02
+roi 1 scale 4: shape (3131, 200) vs (3131, 200), max |diff| 5.38e-02

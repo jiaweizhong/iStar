@@ -1,0 +1,27 @@
+{
+  "8um": {
+    "paper_metric_istar_better": true,
+    "rel_l1_istar_better": true,
+    "masked": false
+  },
+  "16um": {
+    "paper_metric_istar_better": true,
+    "rel_l1_istar_better": true,
+    "masked": false
+  },
+  "32um": {
+    "paper_metric_istar_better": true,
+    "rel_l1_istar_better": true,
+    "masked": false
+  },
+  "support": {
+    "xfuse": {
+      "genes_missing": [],
+      "tissue_superpixels_without_prediction": 101806
+    },
+    "xfuse_scaled": {
+      "genes_missing": [],
+      "tissue_superpixels_without_prediction": 0
+    }
+  }
+}

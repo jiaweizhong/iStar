@@ -1,4 +1,4 @@
-\begin{thebibliography}{21}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -21,6 +21,13 @@ Ludvig Bergenstr{\aa}hle, Bryan He, Joseph Bergenstr{\aa}hle, Alma Andersson,
 \newblock Super-resolved spatial transcriptomics by deep data fusion.
 \newblock \emph{Nature Biotechnology}, 40:\penalty0 476--479, 2022.
 
+\bibitem[Bhadra et~al.(2021)Bhadra, Kelkar, Brooks, and
+  Anastasio]{bhadra2021hallucinations}
+Sayantan Bhadra, Varun~A. Kelkar, Frank~J. Brooks, and Mark~A. Anastasio.
+\newblock On hallucinations in tomographic image reconstruction.
+\newblock \emph{IEEE Transactions on Medical Imaging}, 40\penalty0
+  (11):\penalty0 3249--3260, 2021.
+
 \bibitem[Chen et~al.(2022)Chen, Chen, Li, Chen, Trister, Krishnan, and
   Mahmood]{chen2022hipt}
 Richard~J. Chen, Chengkuan Chen, Yicong Li, Tiffany~Y. Chen, Andrew~D. Trister,
@@ -34,22 +41,6 @@ Richard~J. Chen, others, and Faisal Mahmood.
 \newblock Towards a general-purpose foundation model for computational
   pathology.
 \newblock \emph{Nature Medicine}, 30:\penalty0 850--862, 2024.
-
-\bibitem[Chen et~al.(2025)Chen, Han, Zhang, Ma, Liu, Wei, and
-  Zhang]{chen2025vgat}
-Zizhi Chen, Minghao Han, Xukun Zhang, Shuwei Ma, Tao Liu, Xing Wei, and Lihua
-  Zhang.
-\newblock {VGAT}: A cancer survival analysis framework transitioning from
-  generative visual question answering to genomic reconstruction.
-\newblock In \emph{2025 IEEE International Conference on Multimedia and Expo
-  (ICME)}, pages 1--6. IEEE, 2025.
-
-\bibitem[Dai et~al.(2026)Dai, Wu, Wu, Zhang, Wu, Zhang, and Xu]{dai2026hgp}
-Jing Dai, Chen Wu, Ming Wu, Qibin Zhang, Zexi Wu, Jingdong Zhang, and Hongming
-  Xu.
-\newblock {HGP-Mamba}: Integrating histology and generated protein features for
-  {Mamba}-based multimodal survival risk prediction.
-\newblock \emph{arXiv preprint arXiv:2603.16421}, 2026.
 
 \bibitem[Elbialy(2026)]{elbialy2026spatialcell}
 Abdalla Elbialy.
@@ -87,6 +78,13 @@ Menghan Li, Xutao Wang, Su~Xu, Yuxin Yin, Dong Chen, Xingche Guo, and Dongyuan
   modalities.
 \newblock \emph{bioRxiv}, 2026{\natexlab{b}}.
 \newblock doi:10.64898/2026.09.25.754471.
+
+\bibitem[Neufeld et~al.(2024)Neufeld, Dharamshi, Gao, and
+  Witten]{neufeld2024datathinning}
+Anna Neufeld, Ameer Dharamshi, Lucy~L. Gao, and Daniela Witten.
+\newblock Data thinning for convolution-closed distributions.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0
+  (57):\penalty0 1--35, 2024.
 
 \bibitem[Ruiz et~al.(2025)Ruiz, C{\'a}rdenas, Manrique, Vega, Mejia, and
   Arbel{\'a}ez]{ruiz2025spared}
@@ -153,6 +151,15 @@ Daiwei Zhang, Amelia Schroeder, Hanying Yan, Haochen Yang, Jian Hu, Michelle
   transcriptomics with histology.
 \newblock \emph{Nature Biotechnology}, 42\penalty0 (9):\penalty0 1372--1377,
   2024.
+
+\bibitem[Zhao et~al.(2021)Zhao, Stone, Ren, Guenthoer, Smythe, Pulliam,
+  Williams, Uytingco, Taylor, Nghiem, Bielas, and Gottardo]{zhao2021bayesspace}
+Edward Zhao, Matthew~R. Stone, Xing Ren, Jamie Guenthoer, Kimberly~S. Smythe,
+  Thomas Pulliam, Stephen~R. Williams, Cedric~R. Uytingco, Sarah E.~B. Taylor,
+  Paul Nghiem, Jason~H. Bielas, and Raphael Gottardo.
+\newblock Spatial transcriptomics at subspot resolution with {BayesSpace}.
+\newblock \emph{Nature Biotechnology}, 39\penalty0 (11):\penalty0 1375--1384,
+  2021.
 
 \bibitem[Zhu et~al.(2025)Zhu, Deng, Yao, Xiong, Qu, Guo, Lu, Tang, Xu, Yin,
   et~al.]{zhu2025magnet}

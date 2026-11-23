@@ -1,0 +1,14 @@
+{
+  "calibration_better_than_istar_seed_range_8um": true,
+  "calibration_better_than_istar_seed_mean_sd_8um": true,
+  "calibration_better_than_poisson_around_istar_8um": false,
+  "fdr_better_than_istar_8um": false,
+  "calibration_better_than_istar_seed_range_16um": true,
+  "calibration_better_than_istar_seed_mean_sd_16um": true,
+  "calibration_better_than_poisson_around_istar_16um": false,
+  "fdr_better_than_istar_16um": false,
+  "calibration_better_than_istar_seed_range_32um": true,
+  "calibration_better_than_istar_seed_mean_sd_32um": true,
+  "calibration_better_than_poisson_around_istar_32um": false,
+  "fdr_better_than_istar_32um": true
+}

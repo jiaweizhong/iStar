@@ -1,0 +1,7 @@
+{
+  "projection_helps_8um": false,
+  "lp_solved": 312,
+  "lp_total": 315,
+  "istar_median_spot_rel_err": 0.2837164059663461,
+  "istar_mean_within_eps": 0.5302494331065759
+}

@@ -14,30 +14,28 @@
   eval/.style={-{Latex[length=2.2mm]}, line width=1pt, densely dashed, black!70},
   link/.style={line width=1pt, densely dotted, dioRedLine},
 ]
-\node[stage1] (obs) {\textbf{Coarse Measurement}\\ $y \sim \mathrm{Poisson}(Ax)$ (73\% gaps)};
-\node[blockarrow, right=0.15cm of obs] (a1) {inverts};
-\node[stage2, right=0.15cm of a1] (map) {\textbf{Feasible Null Space}\\ $\mathcal F = \{x' \ge 0: Ax' \approx y\}$};
-\node[blockarrow, right=0.15cm of map] (a2) {predicts};
-\node[stage3, right=0.15cm of a2] (conf) {\textbf{Deep Prior Models}\\ iStar, scstGCN, FineST};
-\node[truth, above=0.45cm of map] (truth) {\textbf{Single-Cell Ground Truth Reference} (exact transcript counts per superpixel)};
+\node[stage1] (obs) {\textbf{Spot measurement}\\ $y \sim \mathrm{Poisson}(Ax)$, 73\% of area in gaps};
+\node[blockarrow, right=0.15cm of obs] (a1) {constrains};
+\node[stage2, right=0.15cm of a1] (map) {\textbf{Spot-consistent maps}\\ $\mathcal F = \{x' \ge 0: Ax' \approx y\}$};
+\node[blockarrow, right=0.15cm of map] (a2) {+ image};
+\node[stage3, right=0.15cm of a2] (conf) {\textbf{Super-resolved prediction}\\ iStar, scstGCN, FineST, XFuse};
+\node[truth, above=0.45cm of map] (truth) {\textbf{Xenium reference} (observed transcript counts per 8--32\um\ superpixel)};
 \draw[eval] (truth.west) -| (obs.north);
-\draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {benchmark} (map.north);
+\draw[eval] (truth.south) -- node[right, font=\sffamily\scriptsize, black!70] {evaluate} (map.north);
 \draw[eval] (truth.east) -| (conf.north);
 
-\node[fail, below=0.3cm of obs] (f1) {\textbf{1. Statistical Invariance}\\[1mm]
-$\bullet$ Proposition~\ref{prop:invariance}: identical sampling\\
-$\bullet$ Broad spot-consistent null space\\
-$\bullet$ No spot test can separate $Ax = Ax'$};
+\node[fail, below=0.3cm of obs] (f1) {\textbf{1. Equal sums, equal data}\\[1mm]
+$\bullet$ Prop.~\ref{prop:invariance}: no spot test separates $Ax=Ax'$\\
+$\bullet$ Even a within-spot rotation exceeds\\ \phantom{$\bullet$} measurement variability};
 
-\node[fail, below=0.3cm of map] (f2) {\textbf{2. Scaling \& Grid Limits}\\[1mm]
-$\bullet$ Noise decays $O(\lambda^{-1/2})$ vs $O(1)$\\
-$\bullet$ Depth cannot resolve ambiguity\\
-$\bullet$ Dual grids leave interiors blind};
+\node[fail, below=0.3cm of map] (f2) {\textbf{2. A large ambiguity}\\[1mm]
+$\bullet$ 72--100\% of dense genes\\
+$\bullet$ Nearly unchanged by depth\\
+$\bullet$ A 2nd grid narrows the gaps only};
 
-\node[fail, below=0.3cm of conf] (f3) {\textbf{3. Invisible Error Masking}\\[1mm]
-$\bullet$ Proposition~\ref{prop:minimal_correction}: minimal correction\\
-$\bullet$ 84--91\% error hidden from spots\\
-$\bullet$ Spot QC cannot verify accuracy};
+\node[fail, below=0.3cm of conf] (f3) {\textbf{3. Errors the spots miss}\\[1mm]
+$\bullet$ 9--16\% of 8\um\ error reaches spots\\
+$\bullet$ Local floor not singled out\\ \phantom{$\bullet$} by count-split validation};
 
 \draw[link] (obs) -- (f1);
 \draw[link] (map) -- (f2);
@@ -45,7 +43,7 @@ $\bullet$ Spot QC cannot verify accuracy};
 \end{tikzpicture}%
 }
 \vspace{-2mm}
-\caption{Overview of multimodal super-resolution evaluation framework and inferential chain findings.}
+\caption{The question and the main findings.}
 \label{fig:overview}
 \vspace{-3mm}
 \end{figure}

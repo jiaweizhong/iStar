@@ -1,0 +1,17 @@
+{
+  "breast": {
+    "coverage": 0.9561441503684808,
+    "valid": false,
+    "better": false
+  },
+  "mouse": {
+    "coverage": 0.9506718572845805,
+    "valid": false,
+    "better": false
+  },
+  "colon": {
+    "coverage": 0.959561897675737,
+    "valid": false,
+    "better": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "runs": {
+    "breast_r1": {
+      "T2_depth_invariant": true,
+      "T3_increases_with_k": true
+    },
+    "breast_r2": {
+      "T2_depth_invariant": true,
+      "T3_increases_with_k": true
+    },
+    "mouse_r1": {
+      "T2_depth_invariant": true,
+      "T3_increases_with_k": true
+    },
+    "mouse_r2": {
+      "T2_depth_invariant": true,
+      "T3_increases_with_k": true
+    },
+    "mouse_r3": {
+      "T2_depth_invariant": true,
+      "T3_increases_with_k": true
+    },
+    "colon": {
+      "T2_depth_invariant": true,
+      "T3_increases_with_k": true
+    }
+  },
+  "collapse": {
+    "slope_log_ratio_on_log_lam": 0.15962032801879347,
+    "res8_vs_32": -0.023493436187193684,
+    "res16_vs_32": 0.000999634187906745
+  }
+}

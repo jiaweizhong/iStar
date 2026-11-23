@@ -1,0 +1,7 @@
+{
+  "moran_dense_lo_ge_0.5": true,
+  "h4_coverage_ge_0.9": true,
+  "h4_inside_median_u_le_0.5": "False",
+  "h4_spearman_lo_gt_0": "True",
+  "runtime_s": 2343.7
+}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Sections and the analyses that use them}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllcccc}
+\toprule
+Section & 10x Xenium dataset & Image & Genes & $\mathcal F$, depth & Grid & Rotation & Models\\
+\midrule
+Breast Rep1 & FFPE Human Breast Cancer Rep1 & H\&E & 313 & \checkmark & \checkmark & \checkmark & all four\\
+Breast Rep2 & FFPE Human Breast Cancer Rep2 & H\&E & 313 & \checkmark & & \checkmark & all four$^a$\\
+Colon & hColon Non-diseased Base FFPE & H\&E & 325 & \checkmark & \checkmark & \checkmark & all four\\
+Mouse Rep1 & FF Mouse Brain MultiSection 1 & DAPI & 248 & \checkmark & \checkmark & \checkmark & iStar\\
+Mouse Rep2 & FF Mouse Brain MultiSection 2 & DAPI & 248 & \checkmark & & \checkmark & iStar\\
+Mouse Rep3 & FF Mouse Brain MultiSection 3 & DAPI & 248 & \checkmark & & & --\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize Breast Rep1 and Rep2 are adjacent sections of one tumour block~\citep{janesick2023xenium}, the data on which iStar was originally evaluated; the three mouse sections were released together as replicates by 10x and are treated as technical replicates. Grid: second, offset spot grid. Rotation: exact count-preserving alternatives (needs iStar's disc geometry). Models: iStar, scstGCN, FineST, XFuse; the iStar ablation was run on colon and, in count splitting, on Mouse Rep1 and Breast Rep2. $^a$XFuse predicts 82\% of the tissue of Breast Rep2, leaving out the region under a blank part of the H\&E image, and over 99\% of the other two H\&E sections.}
+\vspace{-3mm}
+\end{table}

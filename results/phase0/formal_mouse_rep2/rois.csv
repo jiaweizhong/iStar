@@ -1,0 +1,9 @@
+roi,x0,y0,tissue_frac,n_tx,n_cells,entropy,role,roi_type
+test_high_density,7488.0,5120.0,1.0,1408643.0,4124.0,2.5324842015922515,test,high_density
+test_low_density,6464.0,3008.0,1.0,821218.0,2984.0,2.3557676080118237,test,low_density
+test_boundary,512.0,4672.0,0.6640625,706226.0,1934.0,2.6064616209535414,test,boundary
+test_homogeneous,4416.0,960.0,1.0,982035.0,3364.0,1.5119535604858065,test,homogeneous
+test_heterogeneous,256.0,2560.0,1.0,983117.0,2336.0,3.0093054263016725,test,heterogeneous
+calibration_cal_q25,2176.0,3840.0,1.0,879814.0,2970.0,2.5908413433698922,calibration,cal_q25
+calibration_cal_q50,640.0,1536.0,1.0,952239.0,2400.0,2.251135365183071,calibration,cal_q50
+calibration_cal_q75,8320.0,1920.0,1.0,1053735.0,2987.0,2.5963508333929743,calibration,cal_q75

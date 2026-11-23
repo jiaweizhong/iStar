@@ -1,0 +1,16 @@
+{
+  "data": "/data/datasets/10Xgenomics/xenium_breast_sample1_rep2",
+  "markers": "ERBB2,ESR1,EPCAM,PTPRC,PECAM1",
+  "exclude_roi": [],
+  "layout": "standard",
+  "assign": "area",
+  "n_spots": 105,
+  "spot_area_fraction": 0.23793184757232666,
+  "filter_counts": {
+    "total": 31997227,
+    "qv_ge_20": 25463933,
+    "kept": 25444036
+  },
+  "n_genes": 37,
+  "runtime_s": 80.0
+}

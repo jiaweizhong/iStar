@@ -1,0 +1,17 @@
+{
+  "D0crop_8um": "超标",
+  "D0crop_16um": "超标",
+  "D0crop_32um": "达标",
+  "D1_8um": "超标",
+  "D1_16um": "超标",
+  "D1_32um": "超标",
+  "S1_breast_r1_8um": "超标",
+  "S1_breast_r1_16um": "不确定",
+  "S1_breast_r1_32um": "达标",
+  "S1_breast_r2_8um": "超标",
+  "S1_breast_r2_16um": "超标",
+  "S1_breast_r2_32um": "不确定",
+  "S1_colon_8um": "超标",
+  "S1_colon_16um": "超标",
+  "S1_colon_32um": "不确定"
+}

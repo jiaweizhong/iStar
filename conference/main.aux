@@ -7,6 +7,8 @@
 \citation{zhang2024istar}
 \citation{xue2025inferring}
 \citation{li2026finest}
+\citation{li2026spenhance,neufeld2024datathinning}
+\citation{zhao2021bayesspace}
 \providecommand \oddpage@label [2]{}
 \jmlr@workshop{Full Paper -- MIDL 2027 submission}
 \jmlr@title{Identifiability of Super-Resolved Spatial Gene Expression}{On the Identifiability of Histology-Guided Super-Resolved Spatial Gene Expression}
@@ -14,8 +16,14 @@
 \newlabel{jmlrstart}{{}{1}{}{Doc-Start}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.0.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section.0.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of multimodal super-resolution evaluation framework and inferential chain findings.}}{2}{figure.1}\protected@file@percent }
-\newlabel{fig:overview}{{1}{2}{Overview of multimodal super-resolution evaluation framework and inferential chain findings}{figure.1}{}}
+\citation{wang2025benchmark,ye2026astra}
+\citation{singh2026seeing}
+\citation{batique2026uncertainty}
+\citation{bhadra2021hallucinations}
+\citation{xue2025inferring,elbialy2026spatialcell}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The question and the main findings.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:overview}{{1}{2}{The question and the main findings}{figure.1}{}}
+\citation{zhao2021bayesspace}
 \citation{bergenstrahle2022xfuse}
 \citation{zhang2024istar}
 \citation{chen2022hipt}
@@ -24,84 +32,79 @@
 \citation{li2026finest}
 \citation{zhu2025magnet}
 \citation{li2026spenhance}
-\citation{chen2025vgat,dai2026hgp}
-\citation{xue2025inferring,elbialy2026spatialcell}
-\citation{wang2025benchmark,ruiz2025spared}
-\citation{ye2026astra}
+\citation{zhang2024istar,xue2025inferring}
+\citation{wang2025benchmark,ruiz2025spared,ye2026astra}
 \citation{singh2026seeing}
 \citation{batique2026uncertainty}
 \citation{testa2026tidest}
-\citation{wohlrapp2026evaluating}
+\citation{xue2025inferring,elbialy2026spatialcell}
 \citation{li2026spenhance}
+\citation{neufeld2024datathinning}
+\citation{bhadra2021hallucinations}
 \citation{wohlrapp2026evaluating}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.0.2}\protected@file@percent }
 \newlabel{sec:related}{{2}{3}{Related Work}{section.0.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Histology-Guided Super-Resolution and Spot Consistency}{3}{subsection.0.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Identifiability and Inverse Problems in Computational Pathology}{3}{subsection.0.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Validation Pitfalls and Inverse Problem Verification}{4}{subsection.0.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Mathematical and Empirical Framework}{4}{section.0.3}\protected@file@percent }
-\newlabel{sec:method}{{3}{4}{Mathematical and Empirical Framework}{section.0.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Formulation and Reference Baselines}{4}{subsection.0.3.1}\protected@file@percent }
-\newlabel{sec:m-notation}{{3.1}{4}{Formulation and Reference Baselines}{subsection.0.3.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Mathematical Limits of Identifiability}{5}{subsection.0.3.2}\protected@file@percent }
-\newlabel{sec:m-ident}{{3.2}{5}{Mathematical Limits of Identifiability}{subsection.0.3.2}{}}
-\newlabel{eq:feasible_set}{{1}{5}{Mathematical Limits of Identifiability}{equation.1}{}}
-\newlabel{eq:skellam_decay}{{2}{5}{Mathematical Limits of Identifiability}{equation.2}{}}
-\newlabel{prop:invariance}{{1}{5}{Invariance of Spot Statistics}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Sub-Spot Inference in Spatial Transcriptomics}{3}{subsection.0.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Evaluation of Super-Resolved Expression}{3}{subsection.0.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Validation Without a High-Resolution Reference}{4}{subsection.0.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{4}{section.0.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{4}{Method}{section.0.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Measurement Model}{4}{subsection.0.3.1}\protected@file@percent }
+\newlabel{sec:m-notation}{{3.1}{4}{Measurement Model}{subsection.0.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Ambiguity of Spot-Consistent Expression}{4}{subsection.0.3.2}\protected@file@percent }
+\newlabel{sec:m-ident}{{3.2}{4}{Ambiguity of Spot-Consistent Expression}{subsection.0.3.2}{}}
+\newlabel{eq:feasible_set}{{1}{4}{Ambiguity of Spot-Consistent Expression}{equation.1}{}}
+\newlabel{eq:skellam_decay}{{2}{5}{Ambiguity of Spot-Consistent Expression}{equation.2}{}}
+\newlabel{prop:invariance}{{1}{5}{Invariance}{equation.2}{}}
+\newlabel{prop:minimal_correction}{{2}{5}{Minimal correction}{equation.2}{}}
 \citation{li2026spenhance}
 \citation{janesick2023xenium}
 \citation{zhang2024istar}
-\citation{chen2022hipt}
 \citation{xue2025inferring}
-\citation{simeoni2025dinov3}
-\citation{filiot2024phikonv2}
 \citation{li2026finest}
 \citation{bergenstrahle2022xfuse}
-\newlabel{prop:minimal_correction}{{2}{6}{Minimal Count Correction}{equation.2}{}}
-\newlabel{eq:prop2}{{3}{6}{Minimal Count Correction}{equation.3}{}}
-\newlabel{eq:error_decomp}{{4}{6}{Mathematical Limits of Identifiability}{equation.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Probing the Null Space with Deep Learning Priors}{6}{subsection.0.3.3}\protected@file@percent }
-\newlabel{sec:m-pred}{{3.3}{6}{Probing the Null Space with Deep Learning Priors}{subsection.0.3.3}{}}
+\citation{chen2024uni}
+\citation{chen2022hipt}
+\citation{simeoni2025dinov3}
+\citation{filiot2024phikonv2}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Sections and the analyses that use them}}{6}{table.1}\protected@file@percent }
+\newlabel{tab:data}{{1}{6}{Sections and the analyses that use them}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Evaluation of Super-Resolution Methods}{6}{subsection.0.3.3}\protected@file@percent }
+\newlabel{sec:m-pred}{{3.3}{6}{Evaluation of Super-Resolution Methods}{subsection.0.3.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{6}{section.0.4}\protected@file@percent }
 \newlabel{sec:setup}{{4}{6}{Experimental Setup}{section.0.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Geometric identifiability limits and noise scaling of spot measurements: (a) sub-spot ambiguity versus depth; (b) dual-grid bounds.}}{7}{figure.2}\protected@file@percent }
 \newlabel{fig:meas}{{2}{7}{Geometric identifiability limits and noise scaling of spot measurements: (a) sub-spot ambiguity versus depth; (b) dual-grid bounds}{figure.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Results}{7}{section.0.5}\protected@file@percent }
 \newlabel{sec:results}{{5}{7}{Results}{section.0.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Physical and Mathematical Limits of Spot Identifiability}{7}{subsection.0.5.1}\protected@file@percent }
-\newlabel{sec:meas}{{5.1}{7}{Physical and Mathematical Limits of Spot Identifiability}{subsection.0.5.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}The Cost in Deep Priors: Unchecked Hallucination and Error Masking}{8}{subsection.0.5.2}\protected@file@percent }
-\newlabel{sec:pred}{{5.2}{8}{The Cost in Deep Priors: Unchecked Hallucination and Error Masking}{subsection.0.5.2}{}}
-\citation{bergenstrahle2022xfuse}
-\citation{xue2025inferring}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Super-resolved \textit  {CEACAM5} expression maps across colon epithelium and smooth muscle ROIs at 8\,\textmu m.}}{9}{figure.3}\protected@file@percent }
-\newlabel{fig:maps}{{3}{9}{Super-resolved \textit {CEACAM5} expression maps across colon epithelium and smooth muscle ROIs at 8\um }{figure.3}{}}
-\citation{li2026finest}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Cross-method benchmark on paired Xenium histology sections (8\,\textmu m)}}{10}{table.1}\protected@file@percent }
-\newlabel{tab:xm}{{1}{10}{Cross-method benchmark on paired Xenium histology sections (8\um )}{table.1}{}}
-\newlabel{sec:pred-fail}{{5.2}{10}{The Cost in Deep Priors: Unchecked Hallucination and Error Masking}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Reconstruction error relative to image-free interpolation across test ROIs (8\,\textmu m, gene medians).}}{11}{figure.4}\protected@file@percent }
-\newlabel{fig:pred}{{4}{11}{Reconstruction error relative to image-free interpolation across test ROIs (8\um , gene medians)}{figure.4}{}}
-\newlabel{sec:pred-detect}{{5.2}{11}{The Cost in Deep Priors: Unchecked Hallucination and Error Masking}{figure.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Practical Implications}{12}{section.0.6}\protected@file@percent }
-\newlabel{sec:limits}{{6}{12}{Discussion and Practical Implications}{section.0.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Implications for Spatial Biology and Computational Pathology}{12}{subsection.0.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Actionable Guidelines for Model Development and Validation}{12}{subsection.0.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Methodological Limitations}{13}{subsection.0.6.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{13}{section.0.7}\protected@file@percent }
-\newlabel{sec:concl}{{7}{13}{Conclusion}{section.0.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}The Spots Leave Sub-Spot Expression Open}{7}{subsection.0.5.1}\protected@file@percent }
+\newlabel{sec:meas}{{5.1}{7}{The Spots Leave Sub-Spot Expression Open}{subsection.0.5.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Super-resolved \textit  {CEACAM5} expression maps across colon epithelium and smooth muscle ROIs at 8\,\textmu m.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:maps}{{3}{8}{Super-resolved \textit {CEACAM5} expression maps across colon epithelium and smooth muscle ROIs at 8\um }{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Prediction Errors Largely Escape the Spots}{8}{subsection.0.5.2}\protected@file@percent }
+\newlabel{sec:pred}{{5.2}{8}{Prediction Errors Largely Escape the Spots}{subsection.0.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Four methods on the three H\&E sections (8\,\textmu m)}}{9}{table.2}\protected@file@percent }
+\newlabel{tab:xm}{{2}{9}{Four methods on the three H\&E sections (8\um )}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces 8\,\textmu m\ error relative to interpolation ($\sigma =50$\,\textmu m) per test ROI (gene median). scstGCN: median and range over three encoders; FineST: first seed; XFuse: where it predicts. Only iStar was run on mouse brain.}}{10}{figure.4}\protected@file@percent }
+\newlabel{fig:pred}{{4}{10}{8\um \ error relative to interpolation ($\sigma =50$\um ) per test ROI (gene median). scstGCN: median and range over three encoders; FineST: first seed; XFuse: where it predicts. Only iStar was run on mouse brain}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Objective and output-layer ablation of iStar (colon, 8\,\textmu m)}}{10}{table.3}\protected@file@percent }
+\newlabel{tab:abl}{{3}{10}{Objective and output-layer ablation of iStar (colon, 8\um )}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Limitations}{10}{section.0.6}\protected@file@percent }
+\newlabel{sec:limits}{{6}{10}{Limitations}{section.0.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{11}{section.0.7}\protected@file@percent }
+\newlabel{sec:concl}{{7}{11}{Conclusion}{section.0.7}{}}
 \bibdata{refs}
 \bibcite{batique2026uncertainty}{{1}{2026}{{Batique et~al.}}{{Batique, Nonchev, Koelzer, and R{\"a}tsch}}}
 \bibcite{bergenstrahle2022xfuse}{{2}{2022}{{Bergenstr{\r a}hle et~al.}}{{Bergenstr{\r a}hle, He, Bergenstr{\r a}hle, Andersson, Lundeberg, Zou, and Maaskola}}}
-\bibcite{chen2022hipt}{{3}{2022}{{Chen et~al.}}{{Chen, Chen, Li, Chen, Trister, Krishnan, and Mahmood}}}
-\bibcite{chen2024uni}{{4}{2024}{{Chen et~al.}}{{Chen, others, and Mahmood}}}
-\bibcite{chen2025vgat}{{5}{2025}{{Chen et~al.}}{{Chen, Han, Zhang, Ma, Liu, Wei, and Zhang}}}
-\bibcite{dai2026hgp}{{6}{2026}{{Dai et~al.}}{{Dai, Wu, Wu, Zhang, Wu, Zhang, and Xu}}}
-\bibcite{elbialy2026spatialcell}{{7}{2026}{{Elbialy}}{{}}}
-\bibcite{filiot2024phikonv2}{{8}{2024}{{Filiot et~al.}}{{Filiot, Jacob, Mac~Kain, and Saillard}}}
-\bibcite{janesick2023xenium}{{9}{2023}{{Janesick et~al.}}{{}}}
-\bibcite{li2026finest}{{10}{2026{a}}{{Li et~al.}}{{Li, Wang, Liang, Yu, Ma, Yu, and Huang}}}
-\bibcite{li2026spenhance}{{11}{2026{b}}{{Li et~al.}}{{Li, Wang, Xu, Yin, Chen, Guo, and Song}}}
+\bibcite{bhadra2021hallucinations}{{3}{2021}{{Bhadra et~al.}}{{Bhadra, Kelkar, Brooks, and Anastasio}}}
+\bibcite{chen2022hipt}{{4}{2022}{{Chen et~al.}}{{Chen, Chen, Li, Chen, Trister, Krishnan, and Mahmood}}}
+\bibcite{chen2024uni}{{5}{2024}{{Chen et~al.}}{{Chen, others, and Mahmood}}}
+\bibcite{elbialy2026spatialcell}{{6}{2026}{{Elbialy}}{{}}}
+\bibcite{filiot2024phikonv2}{{7}{2024}{{Filiot et~al.}}{{Filiot, Jacob, Mac~Kain, and Saillard}}}
+\bibcite{janesick2023xenium}{{8}{2023}{{Janesick et~al.}}{{}}}
+\bibcite{li2026finest}{{9}{2026{a}}{{Li et~al.}}{{Li, Wang, Liang, Yu, Ma, Yu, and Huang}}}
+\bibcite{li2026spenhance}{{10}{2026{b}}{{Li et~al.}}{{Li, Wang, Xu, Yin, Chen, Guo, and Song}}}
+\bibcite{neufeld2024datathinning}{{11}{2024}{{Neufeld et~al.}}{{Neufeld, Dharamshi, Gao, and Witten}}}
 \bibcite{ruiz2025spared}{{12}{2025}{{Ruiz et~al.}}{{Ruiz, C{\'a}rdenas, Manrique, Vega, Mejia, and Arbel{\'a}ez}}}
 \bibcite{simeoni2025dinov3}{{13}{2025}{{Sim{\'e}oni et~al.}}{{}}}
 \bibcite{singh2026seeing}{{14}{2026}{{Singh et~al.}}{{Singh, Raghavan, Baheti, and Madabhushi}}}
@@ -111,30 +114,7 @@
 \bibcite{xue2025inferring}{{18}{2025}{{Xue et~al.}}{{Xue, Zhu, Chen, and Min}}}
 \bibcite{ye2026astra}{{19}{2026}{{Ye and Cui}}{{}}}
 \bibcite{zhang2024istar}{{20}{2024}{{Zhang et~al.}}{{Zhang, Schroeder, Yan, Yang, Hu, Lee, Cho, Susztak, Xu, Feldman, Lee, Furth, Wang, and Li}}}
-\bibcite{zhu2025magnet}{{21}{2025}{{Zhu et~al.}}{{Zhu, Deng, Yao, Xiong, Qu, Guo, Lu, Tang, Xu, Yin, et~al.}}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Proof of Proposition 1: Invariance of Spot Statistics}{15}{section.0.A}\protected@file@percent }
-\newlabel{app:proof_prop1}{{A}{15}{Proof of Proposition 1: Invariance of Spot Statistics}{section.0.A}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Proof of Proposition 2: Minimal $L_1$ Correction Norm}{16}{section.0.B}\protected@file@percent }
-\newlabel{app:proof_prop2}{{B}{16}{Proof of Proposition 2: Minimal $L_1$ Correction Norm}{section.0.B}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Derivation of Poisson Thinning and Skellam Scaling}{18}{section.0.C}\protected@file@percent }
-\newlabel{app:skellam_derivation}{{C}{18}{Derivation of Poisson Thinning and Skellam Scaling}{section.0.C}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {D}Linear Program Formulation for the Constructive Ambiguity Bound}{18}{section.0.D}\protected@file@percent }
-\newlabel{app:lp_formulation}{{D}{18}{Linear Program Formulation for the Constructive Ambiguity Bound}{section.0.D}{}}
-\citation{zhang2024istar}
-\citation{bergenstrahle2022xfuse}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Whole-slide reconstruction error on original benchmarks}}{19}{table.2}\protected@file@percent }
-\newlabel{tab:acc}{{2}{19}{Whole-slide reconstruction error on original benchmarks}{table.2}{}}
-\newlabel{eq:lp_nonneg}{{6}{19}{Linear Program Formulation for the Constructive Ambiguity Bound}{equation.6}{}}
-\newlabel{eq:lp_upper}{{7}{19}{Linear Program Formulation for the Constructive Ambiguity Bound}{equation.7}{}}
-\newlabel{eq:lp_residual}{{8}{19}{Linear Program Formulation for the Constructive Ambiguity Bound}{equation.8}{}}
-\newlabel{eq:lp_tv}{{9}{19}{Linear Program Formulation for the Constructive Ambiguity Bound}{equation.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {E}Extended Benchmark on Original Published Datasets}{19}{section.0.E}\protected@file@percent }
-\newlabel{app:orig_acc}{{E}{19}{Extended Benchmark on Original Published Datasets}{section.0.E}{}}
-\citation{zhang2024istar}
-\citation{xue2025inferring}
-\@writefile{toc}{\contentsline {section}{\numberline {F}Factorial Ablation of Training Objectives and Architectures}{20}{section.0.F}\protected@file@percent }
-\newlabel{app:ablation}{{F}{20}{Factorial Ablation of Training Objectives and Architectures}{section.0.F}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Factorial ablation of training loss and output layer (colon, 8\,\textmu m)}}{20}{table.3}\protected@file@percent }
-\newlabel{tab:abl}{{3}{20}{Factorial ablation of training loss and output layer (colon, 8\um )}{table.3}{}}
-\newlabel{jmlrend}{{F}{20}{end of Identifiability of Super-Resolved Spatial Gene Expression}{section*.3}{}}
-\gdef \@abspage@last{20}
+\bibcite{zhao2021bayesspace}{{21}{2021}{{Zhao et~al.}}{{Zhao, Stone, Ren, Guenthoer, Smythe, Pulliam, Williams, Uytingco, Taylor, Nghiem, Bielas, and Gottardo}}}
+\bibcite{zhu2025magnet}{{22}{2025}{{Zhu et~al.}}{{Zhu, Deng, Yao, Xiong, Qu, Guo, Lu, Tang, Xu, Yin, et~al.}}}
+\newlabel{jmlrend}{{7}{13}{end of Identifiability of Super-Resolved Spatial Gene Expression}{section*.3}{}}
+\gdef \@abspage@last{13}

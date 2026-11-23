@@ -26,6 +26,7 @@ CAL_QUANTILES = (0.25, 0.50, 0.75)
 LOW_DENSITY_QUANTILE = 0.10
 BOUNDARY_RANGE = (0.5, 0.8)
 N_PER_STRATUM = 8
+FPLUS = False  # R4: relax eps, upper, tau to the truth's own values (truth-compatible set F+), +upper+TV only
 
 
 def window_features(x, y, cell_xy, cell_cluster):
@@ -173,8 +174,14 @@ def run_test_roi(job):
                             pairs, D, A, A @ maps_h2[c], np.zeros(m))[0]
             floor.append({**key, **{k: nf.get(k, np.nan) for k in ("rel_l1", "nrmse", "ssim", "topk_overlap")}})
             s = ps.push_signs(A, g, measured)
-            for level, label in ps.LEVELS.items():
-                res_lp, secs = ps.solve_alternative(A, yv, eps, g, D, s, cover, upper[c], tau, level)
+            u_c, levels = upper[c], ps.LEVELS
+            if FPLUS:
+                eps = np.maximum(eps, gt_err) * (1 + 1e-9) + 1e-12
+                u_c = max(u_c, float(g.max())) * (1 + 1e-9)
+                tau = max(tau, float(np.abs(D @ g).sum())) * (1 + 1e-9)
+                levels = {3: ps.LEVELS[3]}
+            for level, label in levels.items():
+                res_lp, secs = ps.solve_alternative(A, yv, eps, g, D, s, cover, u_c, tau, level)
                 solver.append({**key, "constraints": label, "status": res_lp.status, "seconds": round(secs, 3)})
                 if res_lp.status == 0:
                     for r in ps.compare(res_lp.x[:g.size], g, cover, nb, supports, pairs, D, A, yv, eps):
@@ -190,7 +197,10 @@ def main():
     ap.add_argument("--exclude-roi", action="append", default=[], help="x0,y0 of a development ROI to keep out")
     ap.add_argument("--layout", choices=("standard", "offset"), default="standard")
     ap.add_argument("--assign", choices=("area", "center"), default="area")
+    ap.add_argument("--fplus", action="store_true", help="R4: truth-compatible constraints F+, +upper+TV only")
     args = ap.parse_args()
+    global FPLUS
+    FPLUS = args.fplus
     args.out.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
 
@@ -248,7 +258,7 @@ def main():
     for name, table in tables.items():
         table.to_csv(args.out / f"{name}.csv", index=False)
 
-    meta = {"data": str(args.data), "markers": args.markers, "exclude_roi": exclude, "layout": args.layout,
+    meta = {"data": str(args.data), "markers": args.markers, "fplus": FPLUS, "exclude_roi": exclude, "layout": args.layout,
             "assign": args.assign, "n_spots": m, "spot_area_fraction": spot_frac, "filter_counts": filter_counts,
             "n_genes": len(panel), "runtime_s": round(time.perf_counter() - t_start, 1)}
     (args.out / "run_meta.json").write_text(json.dumps(meta, indent=2, default=str))

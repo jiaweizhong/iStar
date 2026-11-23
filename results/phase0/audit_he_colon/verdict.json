@@ -1,0 +1,6 @@
+{
+  "registration_all_r_gt_0.3": true,
+  "h3_he_vs_shuffled_8um_lo_ge_0.5": "False",
+  "morph_dense_lo_ge_0.5": true,
+  "runtime_s": 241.1
+}

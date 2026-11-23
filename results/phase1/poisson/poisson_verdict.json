@@ -1,0 +1,62 @@
+{
+  "mouse_r1_8um": {
+    "better": false,
+    "worse": true
+  },
+  "mouse_r1_16um": {
+    "better": false,
+    "worse": false
+  },
+  "mouse_r1_32um": {
+    "better": false,
+    "worse": false
+  },
+  "colon_8um": {
+    "better": false,
+    "worse": false
+  },
+  "colon_16um": {
+    "better": false,
+    "worse": false
+  },
+  "colon_32um": {
+    "better": true,
+    "worse": false
+  },
+  "breast_r1_8um": {
+    "better": false,
+    "worse": true
+  },
+  "breast_r1_16um": {
+    "better": false,
+    "worse": true
+  },
+  "breast_r1_32um": {
+    "better": false,
+    "worse": true
+  },
+  "mouse_r2_8um": {
+    "better": false,
+    "worse": true
+  },
+  "mouse_r2_16um": {
+    "better": false,
+    "worse": true
+  },
+  "mouse_r2_32um": {
+    "better": false,
+    "worse": false
+  },
+  "breast_r2_8um": {
+    "better": false,
+    "worse": true
+  },
+  "breast_r2_16um": {
+    "better": false,
+    "worse": false
+  },
+  "breast_r2_32um": {
+    "better": false,
+    "worse": false
+  }
+}

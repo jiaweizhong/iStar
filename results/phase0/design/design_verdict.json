@@ -1,0 +1,11 @@
+{
+  "breast_32um": false,
+  "breast_16um": false,
+  "breast_8um": false,
+  "mouse_32um": false,
+  "mouse_16um": false,
+  "mouse_8um": false,
+  "colon_32um": false,
+  "colon_16um": false,
+  "colon_8um": false
+}

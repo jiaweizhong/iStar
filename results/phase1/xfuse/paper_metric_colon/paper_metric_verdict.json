@@ -1,0 +1,31 @@
+{
+  "8um": {
+    "paper_metric_istar_better": true,
+    "rel_l1_istar_better": true,
+    "masked": false
+  },
+  "16um": {
+    "paper_metric_istar_better": true,
+    "rel_l1_istar_better": true,
+    "masked": false
+  },
+  "32um": {
+    "paper_metric_istar_better": true,
+    "rel_l1_istar_better": true,
+    "masked": false
+  },
+  "support": {
+    "xfuse": {
+      "genes_missing": [
+        "RPS4Y1"
+      ],
+      "tissue_superpixels_without_prediction": 1016
+    },
+    "xfuse_scaled": {
+      "genes_missing": [
+        "RPS4Y1"
+      ],
+      "tissue_superpixels_without_prediction": 0
+    }
+  }
+}

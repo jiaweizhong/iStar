@@ -1,0 +1,9 @@
+roi,pearson_nuclear_vs_cells_32um,frac_outside_he
+test_high_density,0.8872295500862929,0.0
+test_low_density,0.91910074171854,0.0
+test_boundary,0.8423771997523173,0.0
+test_homogeneous,0.6758984723569794,0.0
+test_heterogeneous,0.9449210349517433,0.0
+calibration_cal_q25,0.9180821458502438,0.0
+calibration_cal_q50,0.8771403645204043,0.0
+calibration_cal_q75,0.7135801955281876,0.0

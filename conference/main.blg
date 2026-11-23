@@ -1,46 +1,46 @@
-This is BibTeX, Version 0.99d (TeX Live 2025)
+This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plainnat.bst
 Database file #1: refs.bib
-You've used 21 entries,
+You've used 22 entries,
             2773 wiz_defined-function locations,
-            701 strings with 9828 characters,
-and the built_in function-call counts, 12148 in all, are:
-= -- 973
-> -- 1075
-< -- 6
-+ -- 361
-- -- 339
-* -- 1091
-:= -- 1961
-add.period$ -- 67
-call.type$ -- 21
-change.case$ -- 173
-chr.to.int$ -- 20
-cite$ -- 42
-duplicate$ -- 459
-empty$ -- 771
-format.name$ -- 364
-if$ -- 2458
+            710 strings with 9990 characters,
+and the built_in function-call counts, 12852 in all, are:
+= -- 1034
+> -- 1132
+< -- 5
++ -- 380
+- -- 357
+* -- 1177
+:= -- 2073
+add.period$ -- 69
+call.type$ -- 22
+change.case$ -- 182
+chr.to.int$ -- 21
+cite$ -- 44
+duplicate$ -- 473
+empty$ -- 816
+format.name$ -- 383
+if$ -- 2589
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 21
-newline$ -- 116
-num.names$ -- 84
-pop$ -- 345
+missing$ -- 22
+newline$ -- 121
+num.names$ -- 88
+pop$ -- 354
 preamble$ -- 1
-purify$ -- 152
+purify$ -- 160
 quote$ -- 0
-skip$ -- 390
+skip$ -- 403
 stack$ -- 0
-substring$ -- 223
-swap$ -- 45
-text.length$ -- 2
+substring$ -- 287
+swap$ -- 40
+text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 231
+type$ -- 242
 warning$ -- 0
-while$ -- 78
+while$ -- 84
 width$ -- 0
-write$ -- 276
+write$ -- 289

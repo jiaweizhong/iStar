@@ -12,7 +12,7 @@
 > - §7 Go 标准：第 1–5 条和第 7 条满足；**第 6 条不满足**（换 prior / encoder / 种子不会产生明显不同的高分辨率预测）。
 > - §8 的方向据此调整为：iStar 预测 + 分层 conformal 校准，而不是 uncertainty head 或集成。
 > - 补充：8 μm 下单 gene、单格子的不确定性主要来自测量深度，iStar 已接近理想预测器；但多 gene 聚合读出（组织分割、细胞类型）也只达到两次独立测量间一致性的一半左右。
-> - **定位调整（2026-11-03）**：UTOPIA（[UTOPIA.pdf](./UTOPIA.pdf)，iStar 同组，bioRxiv 2026-03）已覆盖"与模型无关的 conformal 置信度 + 按分辨率控制 FDR"。本工作的创新点改为：spot 级超分辨率的不可识别性（含理论）、对 iStar 评估方式的审计、底色偏差的机制、噪声与模型误差的拆分、不依赖同组织真值的跨组织校准。见 §9 和实验记录第 5 节。
+> - **定位调整（2026-11-03）**：UTOPIA（[UTOPIA.pdf](./UTOPIA.pdf)，iStar 同组，bioRxiv 2026-03）已覆盖"与模型无关的 conformal 置信度 + 按分辨率控制 FDR"。本工作不再开发新方法，改为三个层次的可靠性审计：测量限制、预测偏差、校准的脆弱性。见 §9 和实验记录第 5 节。
 
 > **复核结论（2026-08-14）：总体合理，建议继续 Phase 0。** 该 proposal 准确抓住了 iStar 的核心逆问题，但需区分三层概念：线性聚合算子的结构不可辨识性是数学事实；加入非负、空间和形态约束后的“有效歧义”是待验证的经验问题；模型 posterior 的校准能力则属于预测不确定性问题。
 
@@ -588,18 +588,18 @@ L = L_{\mathrm{spot}} + \lambda_1 L_{\mathrm{morph}} + \lambda_2 L_{\mathrm{unce
 4. 提出 identifiability uncertainty metric；
 5. 提出 uncertainty-aware super-resolution model。
 
-> **修订（2026-11-03）**：第 5 条已被 UTOPIA 覆盖（与模型无关的 conformal 置信度、按分辨率控制 FDR），而且我们改进模型的尝试都没有成功。贡献改为：
-> 1. spot 级超分辨率不可识别性的形式化结论，以及低成本的可行解集审计（原第 1–3 条）；
-> 2. 对现有评估方式的审计：spot 一致性、单一同类基线、min-max 指标；
-> 3. 偏差机制：训练目标与输出层造成不表达区域的系统性高估，以及修正它与表达区域精度之间的此消彼长；
-> 4. 理想预测器对照：区间宽度中测量噪声与模型误差各占多少（替代原第 4 条的 identifiability uncertainty metric）；
-> 5. 不依赖同组织真值的跨组织校准，针对 UTOPIA 的主要局限。
+> **修订（2026-11-03）**：第 5 条已被 UTOPIA 覆盖（与模型无关的 conformal 置信度、按分辨率控制 FDR），我们改进模型和校准的尝试也都没有在全部预注册场景下成功，所以**不再开发新方法**。论文改为一篇三个层次的可靠性审计：
+> 1. **测量**：观测信息足以约束高分辨率表达吗？可行解集审计、理论命题（歧义与深度无关，噪声随深度下降）、理想预测器对照（原第 1–4 条）；
+> 2. **预测**：模型有没有系统性错误？常用指标能否反映？原文评估方式的审计、底色偏差的机制、Poisson 重训练的此消彼长；
+> 3. **推断（重点）**：校准数据有限或不具代表性时，FDR 校准的发现可靠吗？与受 UTOPIA 启发的局部校准对照、边际覆盖率与 FDP 的分离、校准代表性实验。
 >
-> 论文中把 UTOPIA 作为对照方法，并说明我们沿用了它的哪些做法。
+> 三个层次是不同的可靠性风险，不声称它们之间存在已证明的因果链。详见实验记录第 5 节。
 
 ---
 
 # 10. Potential Paper Titles
+
+> **当前首选（2026-11-03）**：*How Reliable Is Histology-Guided Spatial Transcriptomics Super-Resolution? A Systematic Audit of Measurement, Prediction, and Calibration*。如果校准部分最终成为最强的结果，可以改为 *When Calibration Is Not Enough: Evaluating Molecular Discovery Reliability in Super-Resolution Spatial Transcriptomics*。下面的旧标题会让审稿人期待一个新的预测方法，不再使用。
 
 - **Are Super-Resolved Spatial Transcriptomes Identifiable from Spot-Level Measurements?**
 - **Identifiability-Aware Spatial Transcriptomics Super-Resolution**

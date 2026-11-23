@@ -1,0 +1,20 @@
+{
+  "breast_r1_rois_without_xfuse_prediction": [],
+  "breast_r1_8um_V3_models_agree_more_than_truth": true,
+  "breast_r1_16um_V3_models_agree_more_than_truth": false,
+  "breast_r1_32um_V3_models_agree_more_than_truth": false,
+  "breast_r1_V1_xfuse_F8_hi_lt_0.75": false,
+  "breast_r2_rois_without_xfuse_prediction": [
+    "test_boundary"
+  ],
+  "breast_r2_8um_V3_models_agree_more_than_truth": true,
+  "breast_r2_16um_V3_models_agree_more_than_truth": false,
+  "breast_r2_32um_V3_models_agree_more_than_truth": false,
+  "breast_r2_V1_xfuse_F8_hi_lt_0.75": true,
+  "colon_rois_without_xfuse_prediction": [],
+  "colon_8um_V3_models_agree_more_than_truth": true,
+  "colon_16um_V3_models_agree_more_than_truth": false,
+  "colon_32um_V3_models_agree_more_than_truth": false,
+  "colon_V1_xfuse_F8_hi_lt_0.75": false,
+  "colon_V2_muscle_ratio": "XFuse 也有"
+}
