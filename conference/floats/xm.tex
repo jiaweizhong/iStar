@@ -10,15 +10,15 @@
 \cmidrule(lr){2-3}
 Method & raw & matched & total & 8\um & \% & ratio\\
 \midrule
-Interp., 25\um\ & 1.73--1.75 & -- & -- & 0.22--0.25 & 3 & --\\
+Interp., 25\um\ & 1.73--1.75 & $\approx$ raw & $\approx$1 & 0.22--0.25 & 3 & --\\
 iStar & 1.64--1.70 & 1.70--1.72 & 0.95--0.99 & \textbf{0.27--0.30} & 9--10 & 3.4 / 3.0\\
 scstGCN, HIPT & \textbf{1.28--1.33} & 1.64--1.66 & 0.53--0.61 & 0.24--0.27 & 13--14 & 2.0 / 1.8\\
 scstGCN, DINOv3 & 1.36--1.39 & 1.62--1.65 & 0.67--0.70 & 0.26--0.27 & 12 & 2.4 / 2.2\\
 scstGCN, Phikon & 1.33--1.36 & \textbf{1.59--1.62} & 0.65--0.72 & 0.27--0.28 & 11--12 & 2.8 / 2.4\\
 FineST & 1.79--1.81 & 1.79--1.81 & 1.00$^a$ & 0.23--0.26 & 12--13 & 3.1 / 2.3\\
-XFuse$^b$ & 1.75--1.95 & -- & -- & -- & 15--16 & 8.9 / 8.6\\
+XFuse$^b$ & 1.75--1.95 & 1.82--1.83 & 1.01--1.18 & 0.15--0.20 & 15--16 & 8.9 / 8.6\\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\linewidth}{\scriptsize Ranges over the three sections; gene medians. Matched: each gene rescaled so that its predicted total over the training spots equals the observed total. Spot total: that predicted total divided by the observed one. Surv.: share of the 8\um\ error that survives aggregation to the spots, $\|S(p-x)\|_1/\|p-x\|_1$. Interp.: $\sigma=25$\um. Muscle ratio: error relative to interpolation ($\sigma=50$\um) in the two colon muscle ROIs. FineST: first of three seeds (muscle ratio 2.6--3.1 / 2.3 over seeds). $^a$FineST's objective does not fix the scale, so it is set by this rule. $^b$Scored where XFuse predicts (all panel genes for the raw error); rescaling to the spot totals changes its error by less than 0.1.}
+\parbox{\linewidth}{\scriptsize Ranges over the three sections; gene medians. Matched: each gene rescaled so that its predicted total over the training spots equals the observed total. Spot total: that predicted total divided by the observed one. Surv.: share of the 8\um\ error that survives aggregation to the spots, $\|S(p-x)\|_1/\|p-x\|_1$. Interp.: $\sigma=25$\um. Muscle ratio: error relative to interpolation ($\sigma=50$\um) in the two colon muscle ROIs. FineST: first of three seeds (muscle ratio 2.6--3.1 / 2.3 over seeds). $^a$FineST's objective does not fix the scale, so it is set by this rule. $^b$Scored where XFuse predicts (82\% of the Breast Rep2 tissue, over 99\% elsewhere), with the same definitions; on this region iStar's raw error is 1.64--1.67 (1.70 on the whole Breast Rep2 slide) and its other columns change by at most 0.03. Interpolation preserves the spot totals by construction (spot total 0.995--0.996 where XFuse predicts), so matching barely changes its error; interpolation with $\sigma=50$\um\ is the reference for the muscle ratio.}
 \vspace{-3mm}
 \end{table}

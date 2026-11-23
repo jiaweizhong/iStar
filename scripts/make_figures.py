@@ -69,7 +69,7 @@ def fig1():
         b.errorbar(x, d.width_ratio_m1, yerr=[d.width_ratio_m1 - d.width_lo, d.width_hi - d.width_ratio_m1],
                    fmt="o", color=TISSUE[t], markersize=5, capsize=0, elinewidth=2, label=LABEL[t])
     b.axhline(-0.2, color=MUTED, linestyle="--", linewidth=1)
-    b.text(-0.4, -0.205, "pre-registered −20% threshold", color=MUTED, fontsize=6.5, va="top")
+    b.text(-0.4, -0.205, "planned −20% threshold", color=MUTED, fontsize=6.5, va="top")
     b.axhline(0, color=MUTED, linewidth=0.8)
     b.set(xticks=range(3), xticklabels=[f"{r} μm" for r in res], ylabel="Bound width, two grids ÷ one − 1",
           title="b  Offset grid", ylim=(-0.3, 0.02))

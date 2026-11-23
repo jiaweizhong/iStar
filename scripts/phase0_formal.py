@@ -26,6 +26,7 @@ CAL_QUANTILES = (0.25, 0.50, 0.75)
 LOW_DENSITY_QUANTILE = 0.10
 BOUNDARY_RANGE = (0.5, 0.8)
 N_PER_STRATUM = 8
+EQUAL = False  # R5: equal expected spot counts A x' = A x, x' <= max x, TV(x') <= TV(x), +upper+TV only
 FPLUS = False  # R4: relax eps, upper, tau to the truth's own values (truth-compatible set F+), +upper+TV only
 
 
@@ -175,14 +176,26 @@ def run_test_roi(job):
             floor.append({**key, **{k: nf.get(k, np.nan) for k in ("rel_l1", "nrmse", "ssim", "topk_overlap")}})
             s = ps.push_signs(A, g, measured)
             u_c, levels = upper[c], ps.LEVELS
+            if EQUAL:
+                yv_lp, eps = A @ g, 1e-9 * (A @ g + 1)
+                u_c, tau, levels = float(g.max()) * (1 + 1e-9), float(np.abs(D @ g).sum()) * (1 + 1e-9), {3: ps.LEVELS[3]}
+            else:
+                yv_lp = yv
             if FPLUS:
                 eps = np.maximum(eps, gt_err) * (1 + 1e-9) + 1e-12
                 u_c = max(u_c, float(g.max())) * (1 + 1e-9)
                 tau = max(tau, float(np.abs(D @ g).sum())) * (1 + 1e-9)
                 levels = {3: ps.LEVELS[3]}
             for level, label in levels.items():
-                res_lp, secs = ps.solve_alternative(A, yv, eps, g, D, s, cover, u_c, tau, level)
-                solver.append({**key, "constraints": label, "status": res_lp.status, "seconds": round(secs, 3)})
+                res_lp, secs = ps.solve_alternative(A, yv_lp, eps, g, D, s, cover, u_c, tau, level)
+                row = {**key, "constraints": label, "status": res_lp.status, "seconds": round(secs, 3)}
+                if res_lp.status == 0:  # R5 check: residuals of the returned solution on the full map
+                    xs = res_lp.x[:g.size]
+                    row.update(spot_resid_max=float(np.abs(A @ xs - yv_lp).max()),
+                               spot_resid_rel_max=float((np.abs(A @ xs - yv_lp) / (yv_lp + 1)).max()),
+                               tv_over_budget=float(np.abs(D @ xs).sum() / tau) if tau > 0 else np.nan,
+                               upper_viol=float(max(xs.max() - u_c, 0.0)), min_x=float(xs.min()))
+                solver.append(row)
                 if res_lp.status == 0:
                     for r in ps.compare(res_lp.x[:g.size], g, cover, nb, supports, pairs, D, A, yv, eps):
                         metrics.append({**key, "constraints": label, **r})
@@ -198,9 +211,10 @@ def main():
     ap.add_argument("--layout", choices=("standard", "offset"), default="standard")
     ap.add_argument("--assign", choices=("area", "center"), default="area")
     ap.add_argument("--fplus", action="store_true", help="R4: truth-compatible constraints F+, +upper+TV only")
+    ap.add_argument("--equal", action="store_true", help="R5: equal expected spot counts A x' = A x")
     args = ap.parse_args()
-    global FPLUS
-    FPLUS = args.fplus
+    global FPLUS, EQUAL
+    FPLUS, EQUAL = args.fplus, args.equal
     args.out.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
 
@@ -258,7 +272,7 @@ def main():
     for name, table in tables.items():
         table.to_csv(args.out / f"{name}.csv", index=False)
 
-    meta = {"data": str(args.data), "markers": args.markers, "fplus": FPLUS, "exclude_roi": exclude, "layout": args.layout,
+    meta = {"data": str(args.data), "markers": args.markers, "fplus": FPLUS, "equal": EQUAL, "exclude_roi": exclude, "layout": args.layout,
             "assign": args.assign, "n_spots": m, "spot_area_fraction": spot_frac, "filter_counts": filter_counts,
             "n_genes": len(panel), "runtime_s": round(time.perf_counter() - t_start, 1)}
     (args.out / "run_meta.json").write_text(json.dumps(meta, indent=2, default=str))
