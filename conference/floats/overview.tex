@@ -1,53 +1,9 @@
-% Overview figure (Fig. 1): (a) the task and our benchmark, (b) the main findings. TikZ source.
+% Overview figure (Fig. 1): exported from figures/fig0_overview.drawio.
 \begin{figure}[t]
 \centering
-\newcommand{\fb}[1]{{\hangindent=0.8em\hangafter=1\noindent\textbullet~#1\par}}
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[font=\sffamily,
-  box/.style={draw=black, line width=0.9pt, rounded corners=4pt, align=center, minimum height=1.0cm,
-              text width=3.2cm, font=\sffamily\footnotesize},
-  inp/.style={box, fill=dioYellow}, model/.style={box, fill=dioBlue, text width=3.4cm},
-  pred/.style={box, fill=dioGreen}, ref/.style={box, fill=dioPurple},
-  fail/.style={draw=dioRedLine, line width=0.9pt, rounded corners=4pt, fill=dioRed, align=left, text width=5.3cm,
-               font=\sffamily\scriptsize, inner sep=4pt, minimum height=1.75cm, anchor=north west},
-  flow/.style={-{Latex[length=2.2mm]}, line width=0.9pt},
-  check/.style={-{Latex[length=2.2mm]}, line width=0.9pt, densely dashed, black!65},
-  evalarr/.style={-{Latex[length=2.2mm]}, line width=0.9pt, densely dotted, dioRedLine},
-  lab/.style={font=\sffamily\scriptsize, black!70},
-  panel/.style={font=\sffamily\small\bfseries, anchor=west},
-]
-% ---------------- (a) task and benchmark
-\node[panel] at (-2.15, 1.55) {a\;\; Histology-guided super-resolution and our benchmark};
-\node[inp] (xen) at (0,0) {\textbf{Xenium transcripts}\\ observed in tissue};
-\node[inp] (spot) at (4.8,0) {\textbf{Pseudo-Visium spots}\\ counts $y$, 55\um\ discs,\\ 73\% of area in gaps};
-\node[inp] (he) at (4.8,-1.6) {\textbf{Paired H\&E image}\\ image features};
-\node[model] (net) at (9.2,-0.8) {\textbf{Deep neural network}\\ iStar, scstGCN,\\ FineST, XFuse};
-\node[pred] (p) at (13.6,-0.8) {\textbf{Super-resolved map} $p$\\ 8--32\um\ superpixels};
-\node[ref] (x) at (4.8,-3.35) {\textbf{Reference} $x$\\ Xenium counts per\\ 8--32\um\ superpixel};
-\draw[flow] (xen) -- node[above, lab] {pool} (spot);
-\draw[flow] (xen.south) |- node[pos=0.25, left, lab, align=right] {bin into\\ superpixels} (x.west);
-\draw[flow] (spot.east) -- ++(0.5,0) |- ([yshift=2mm]net.west);
-\draw[flow] (he.east) -- ++(0.5,0) |- ([yshift=-2mm]net.west);
-\draw[flow] (net) -- (p);
-\draw[check] (p.north) -- (p.north |- 0, 1.05)
-  -- node[pos=0.3, above, lab] {training and spot-based validation: $Ap \approx y$} (spot.north |- 0, 1.05)
-  -- (spot.north);
-\draw[evalarr] (p.south) |- node[pos=0.75, below, lab, text=dioRedLine] {our evaluation only} (x.east);
-% ---------------- (b) findings
-\node[panel] at (-2.15, -4.65) {b\;\; Spot consistency is not sub-spot accuracy};
-\node[fail] (f1) at (-2.15,-5.05) {\textbf{1. Equal counts, equal data}\par\smallskip
-\fb{Maps with identical expected spot counts are indistinguishable by any spot-based test}
-\fb{Even a within-spot rotation of the reference exceeds measurement variability}};
-\node[fail] (f2) at ([xshift=0.3cm]f1.north east) {\textbf{2. A large, persistent ambiguity}\par\smallskip
-\fb{Spot-indistinguishable maps deviate beyond measurement variability in 78--93\% of gene--region pairs}
-\fb{Nearly unchanged by sequencing depth; a second grid narrows mainly the gaps}};
-\node[fail] (f3) at ([xshift=0.3cm]f2.north east) {\textbf{3. Errors the spots miss}\par\smallskip
-\fb{Only 9--16\% of the 8\um\ error reaches the spot level}
-\fb{All four methods over-predict in colon muscle; held-out spot scores select the better model only for some scores and failure modes}};
-\end{tikzpicture}%
-}
-\vspace{-2mm}
-\caption{Overview: (a) task and benchmark; (b) main findings.}
+\includegraphics[width=\linewidth]{fig0_overview.pdf}
+\vspace{-4mm}
+\caption{Study overview: (a) benchmark design separating spot-level supervision from the visual prior and held-out reference; (b) three core findings on identifiability, validator blindness, and local failures.}
 \label{fig:overview}
 \vspace{-3mm}
 \end{figure}

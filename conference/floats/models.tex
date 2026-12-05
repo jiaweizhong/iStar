@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Unified spot-supervised formulation $\min_\theta \sum_i \ell((Sf_\theta(z))_i, y_i)$ across methods}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Method & Shared predictor $f_\theta(z)$ & Spot-level training objective $\ell$\\
+\midrule
+iStar & HIPT features $\to$ MLP ($\mathrm{ELU}_{\alpha=0.01}+0.01$) & MSE on spot means (min-max scaled)\\
+scstGCN & Patch features$^a$ + coords $\to$ graph conv. & MSE on spot means (min-max scaled)\\
+FineST & Contrastive image--spot alignment & Cosine similarity of spot sums and profiles\\
+XFuse & Deep generative latent expression field & Negative binomial log-likelihood on spot sums\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize $^a$Released with UNI features; evaluated here with HIPT, DINOv3, and Phikon-v2 (Section~\ref{sec:setup}).}
+\vspace{-3mm}
+\end{table}
