@@ -1,4 +1,4 @@
-\begin{thebibliography}{23}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -76,15 +76,6 @@ Amanda Janesick, Robert Shelansky, Andrew~D. Gottscho, Florian Wagner,
 \newblock High resolution mapping of the tumor microenvironment using
   integrated single-cell, spatial and in situ analysis.
 \newblock \emph{Nature Communications}, 14\penalty0 (1):\penalty0 8353, 2023.
-
-\bibitem[Jin et~al.(2026)Jin, Chen, Yu, Yuan, Schroeder, others, Ren, Zhang,
-  and Li]{jin2026utopia}
-Kaitian Jin, Zihao Chen, Xiaokang Yu, Musu Yuan, Amelia Schroeder, others,
-  Zhimei Ren, Nancy~R. Zhang, and Mingyao Li.
-\newblock Multiscale confidence quantification for virtual spatial
-  transcriptomics with {UTOPIA}.
-\newblock \emph{bioRxiv}, 2026.
-\newblock doi:10.64898/2026.03.01.708850.
 
 \bibitem[Li et~al.(2026{\natexlab{a}})Li, Wang, Liang, Yu, Ma, Yu, and
   Huang]{li2026finest}
