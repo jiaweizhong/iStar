@@ -1,0 +1,18 @@
+{
+  "data": "/data/datasets/10Xgenomics/xenium_colon_nondiseased",
+  "markers": "CEACAM5,CLCA1,CD3E,MS4A1,C1QA",
+  "fplus": false,
+  "equal": true,
+  "exclude_roi": [],
+  "layout": "standard",
+  "assign": "area",
+  "n_spots": 105,
+  "spot_area_fraction": 0.23793184757232666,
+  "filter_counts": {
+    "total": 29122611,
+    "qv_ge_20": 23489330,
+    "kept": 23484253
+  },
+  "n_genes": 37,
+  "runtime_s": 29.2
+}

@@ -878,6 +878,56 @@ A 和 B 结论不一致时，两者都报告，并以 B 为准（B 不依赖 Poi
 
 **R4b，cnts_min 核查**：Colon 全部 325 个基因在训练 spot 上的最小计数均为 0，反归一化不加偏移；消融段落不变。
 
+### R5：严格等期望计数的替代解（2026-11-22，运行前冻结）
+
+**缘由**：模拟审稿第二轮第 1 条。F⁺ 只要求每个 spot 落在 max(校准容差, 参照残差) 内，替代解的 spot 残差可以远大于参照（$\tilde x$ 的 spot 相对残差中位数 8/16/32 μm 为 0.16/0.26/0.50），正文"fits the spots as well as the reference"不成立。
+
+**R5，等期望计数集**（`scripts/phase0_formal.py --equal`，输出 `results/phase0/formal_<section>_equal/`）
+- **设置**：与原 formal run 相同的数据、ROI、基因、分辨率和 LP 目标，只跑一档约束：$A x' = A x$（每个 spot 的期望计数与参照严格相等，数值上用 $|Ax'-Ax| \le 10^{-9}(Ax+1)$），$0 \le x' \le \max x$，$\mathrm{TV}(x') \le \mathrm{TV}(x)$，空隙固定为参照。参照可行，LP 必有解。在 $y\sim\mathrm{Poisson}(Ax)$ 下，命题 1 对 $\tilde x$ 严格成立。
+- **主指标**：dense gene 的 substantial_vs_floor 比例（所有 gene × ROI），双向 bootstrap CI；同时报告 SSIM、top-10%、NRMSE 各自达标率，去掉 top-k 后的比例，以及相对 L1 > split-half 的比例。
+- **判定**：每张切片每个分辨率 CI 下限 ≥ 0.5。
+- **论文写法**（运行前决定）：正文主结果改报等期望计数集；F⁺ 与校准 F（含无解比例）作为敏感性分析；无论结果高低都照此报告。旋转对照单独支撑"严格等计数（S 掩膜）"的主张。
+
+### R5 的结果（2026-11-22）
+
+（`results/phase0/formal_*_equal/`，`results/phase0/stats_equal/`，日志 `results/phase0/equal.log`）
+- **可行性**：6 × 740 个 LP 全部有解；TV(x̃)/TV(x) ≤ 1。
+- **dense gene substantial 比例**（估计 [CI 下限]）：
+
+| 切片 | 8 μm | 16 μm | 32 μm |
+|---|---|---|---|
+| Breast Rep1 | 0.99 [0.93] | 1.00 [1.00] | 1.00 [1.00] |
+| Breast Rep2 | 0.71 [0.39] | 0.85 [0.59] | 0.93 [0.78] |
+| Colon | 0.59 [0.24] | 0.73 [0.43] | 0.74 [0.45] |
+| Mouse Rep1 | 0.76 [0.56] | 0.93 [0.79] | 0.96 [0.87] |
+| Mouse Rep2 | 0.78 [0.53] | 0.93 [0.78] | 0.96 [0.85] |
+| Mouse Rep3 | 0.85 [0.68] | 0.96 [0.85] | 0.96 [0.85] |
+
+- **判定**：CI 下限 ≥ 0.5 在 18 格中满足 14 格；不满足的是 Colon 三个分辨率和 Breast Rep2 8 μm。
+- **按指标拆分**（六张切片合并，每个分辨率 n = 480，8 / 16 / 32 μm）：SSIM 0.44 / 0.61 / 0.73，top-10% 0.77 / 0.88 / 0.81，NRMSE 0.68 / 0.86 / 0.90，任一 0.78 / 0.90 / 0.93，去掉 top-k 0.69 / 0.86 / 0.91；相对 L1 > split-half 0.96 / 0.97 / 0.98（各切片 0.88–1.00），相对 L1 / split-half 中位数 1.4–2.4。
+- **F⁺ 同口径拆分**（对照）：SSIM 0.52 / 0.86 / 0.98，top-10% 0.78 / 0.88 / 0.89，NRMSE 0.73 / 0.95 / 0.99，任一 0.83 / 0.99 / 1.00，去掉 top-k 0.77 / 0.99 / 1.00，相对 L1 > split-half 1.00 / 1.00 / 1.00。
+- **解的核验**（第三轮模拟审稿要求，post hoc；`--equal` 现记录每个 LP 解的残差，重跑后 verdict 与首次运行逐项一致）：4440 个解中 $\max|A\tilde x-Ax|$ = 5.9e-7（相对 $Ax+1$ 为 2.1e-9），$\mathrm{TV}(\tilde x)/\mathrm{TV}(x)$ ≤ 1 + 2e-6，上界违例 ≤ 1e-9，最小值 ≥ −9.5e-8（HiGHS 默认容差 1e-7）。
+- **分母为零**：1 个 gene × ROI × 分辨率的 split-half 在 spot 内一半为空，top-k 与 NRMSE 的参照未定义，该组合按"不显著"计。
+- **论文改法**（按预注册）：正文主结果改报等期望计数集，并加一张按指标拆分的表；F⁺ 与校准 F 作为敏感性分析。
+
+### R6：XFuse 在 Table 3 的同口径指标（2026-11-22，运行前冻结）
+
+**缘由**：论文 Table 3 的 XFuse 行缺 matched、spot total、Pearson，raw 也与其他行口径不同（XFuse 支持域 vs 全片）。
+- **脚本**：`scripts/crossmethod_xfuse.py`（只读已有预测，不重训）。输出 `results/phase1/crossmethod/xfuse_same_basis.csv`。
+- **支持域**：XFuse 有有限预测的组织超像素；spot 只取整个圆盘都有预测的 spot。三张 H&E 切片。
+- **模型**：xfuse、istar、interp_25，全部在同一支持域上计算。
+- **指标**（定义与 `crossmethod_eval.py` / `crossmethod_mass_check.py` 相同）：8 μm 相对 L1 的基因中位数（真值在支持域内 > 0 的全部 panel 基因）；matched = 每个基因按"训练 spot 圆盘内观测总量 / 预测总量"缩放后的相对 L1；spot total = 圆盘内预测总量 / 观测总量的基因中位数；8 μm Pearson 的基因中位数。
+- **论文写法**（运行前决定）：Table 3 的 XFuse 行用本次结果填 raw、matched、spot total、Pearson（三张切片的范围），表注写明"在 XFuse 有预测的区域上计算；同一区域上 iStar 为 …"。不论结果如何均照此报告；若 iStar 在支持域上的值与全片值差 > 0.02，在表注中给出。
+
+### R6 的结果（2026-11-22）
+
+（`results/phase1/crossmethod/xfuse_same_basis.csv`）初次运行时 colon 支持域为空（XFuse 过滤了 RPS4Y1，按"所有基因有预测"定义支持域导致全空），改为只看 XFuse 预测了的基因（与 `e2_xfuse.py` 相同）后重跑。
+- **XFuse**（支持域；Breast Rep1 / Rep2 / Colon）：raw 1.95 / 1.82 / 1.75，matched 1.83 / 1.82 / 1.82，spot total 1.18 / 1.01 / 1.06，Pearson 0.15 / 0.17 / 0.20。
+- **iStar 同一支持域**：raw 1.64 / 1.67 / 1.66（全片 1.64 / 1.70 / 1.67；Rep2 差 0.028 > 0.02，按预注册写入表注），matched 1.70 / 1.69 / 1.70，Pearson 0.27 / 0.29 / 0.31。
+- **插值（σ = 25 μm）同一支持域**：spot total 0.995–0.996，matched 与 raw 差 ≤ 0.006。
+- **更正**：原表注"rescaling changes XFuse's error by less than 0.1"不成立（Breast Rep1 1.95 → 1.83，差 0.12），已删除。
+- **论文改法**：Table 3 XFuse 行填入 matched 1.82–1.83、spot total 1.01–1.18、Pearson 0.15–0.20；插值行 matched 记"≈ raw"、spot total 记"≈1"，表注说明。
+
 ### E6、E2-X 的结果（2026-11-05）
 
 `results/phase1/countsplit_mouse/`、`results/phase1/visible_error/xfuse_visible_error.csv`；一次跑完：`scripts/run_e6_e2x.sh`。
