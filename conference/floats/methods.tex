@@ -8,12 +8,12 @@
 \toprule
 Method & Features $z_j$ & Allocation $f_\theta$ & Loss $\ell$ & Output scale\\
 \midrule
-iStar & HIPT & per-superpixel MLP & disc mean, MSE$^d$ & rescaled to counts\\
-scstGCN & UNI + position$^a$ & GCN over neighbours & as iStar & as iStar, low$^b$\\
-FineST & image--spot contrast$^c$ & per-superpixel decoder & cosine similarity & free; rescaled\\
-XFuse & generative latent state & latent state $\to$ pixels & negative binomial & set by model\\
+iStar & HIPT & per-superpixel MLP & spot-sum MSE$^d$ & rescaled to counts\\
+scstGCN & UNI, position, RGB$^a$ & GCN, 4 nearest neighbours & as iStar & as iStar, low$^b$\\
+FineST & Virchow2 or HIPT$^c$ & image-to-expression decoder$^c$ & contrastive + cosine$^e$ & free; rescaled\\
+XFuse & raw image, learned & latent state $\to$ pixels & negative binomial & set by model\\
 \bottomrule
 \end{tabular}\\[1mm]
-\parbox{\linewidth}{\scriptsize $^a$Here HIPT, DINOv3 or Phikon-v2 in place of UNI. $^b$Dropout lowers the predicted totals. $^c$Grid mode on iStar's features. $^d$On min-max-scaled spot counts.}
+\parbox{\linewidth}{\scriptsize $^a$Here HIPT, DINOv3 or Phikon-v2 in place of UNI. $^b$Dropout lowers the predicted totals. $^c$Predicts per geometric sub-spot or per StarDist-segmented nucleus; we used the sub-spot (grid) mode on iStar's HIPT superpixel features. $^d$The paper sums predictions over the spot; the released code compares their mean with min-max-scaled counts. $^e$InfoNCE image--expression contrast, autoencoder reconstruction, and cosine similarity between decoded and observed spot expression.}
 \vspace{-3mm}
 \end{table}
