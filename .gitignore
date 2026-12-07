@@ -228,3 +228,6 @@ conference/*.fls
 conference/*.out
 conference/*.log
 texput.log
+
+# drawio backups
+*.bkp

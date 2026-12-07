@@ -1,0 +1,18 @@
+{
+  "data": "/data/datasets/10Xgenomics/xenium_mouse_brain_rep1",
+  "markers": "Slc17a7,Gad1,Gfap,Opalin,Siglech",
+  "fplus": false,
+  "equal": true,
+  "exclude_roi": [],
+  "layout": "standard",
+  "assign": "area",
+  "n_spots": 105,
+  "spot_area_fraction": 0.23793184757232666,
+  "filter_counts": {
+    "total": 62744602,
+    "qv_ge_20": 49666550,
+    "kept": 49587802
+  },
+  "n_genes": 37,
+  "runtime_s": 24.8
+}

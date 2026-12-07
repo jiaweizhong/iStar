@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{The four methods as instances of Eq.~\eqref{eq:template}}
+\label{tab:methods}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllll}
+\toprule
+Method & Features $z_j$ & Allocation $f_\theta$ & Loss $\ell$ & Output scale\\
+\midrule
+iStar & HIPT & per-superpixel MLP & disc mean, MSE$^d$ & rescaled to counts\\
+scstGCN & UNI + position$^a$ & GCN over neighbours & as iStar & as iStar, low$^b$\\
+FineST & image--spot contrast$^c$ & per-superpixel decoder & cosine similarity & free; rescaled\\
+XFuse & generative latent state & latent state $\to$ pixels & negative binomial & set by model\\
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{\linewidth}{\scriptsize $^a$Here HIPT, DINOv3 or Phikon-v2 in place of UNI. $^b$Dropout lowers the predicted totals. $^c$Grid mode on iStar's features. $^d$On min-max-scaled spot counts.}
+\vspace{-3mm}
+\end{table}

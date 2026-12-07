@@ -1,0 +1,7 @@
+run,c1_all_spots_within_eps,c3_dense_substantial_lo_ge_0.5,c5_high_delta_8_32_lo_gt_0,lp_rows
+breast_s1,False,True,True,740
+breast_s1_rep2,False,False,True,740
+colon,False,False,True,740
+mouse_rep1,False,True,True,740
+mouse_rep2,False,True,True,740
+mouse_rep3,False,True,True,740
