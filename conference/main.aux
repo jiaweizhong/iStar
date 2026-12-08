@@ -10,7 +10,7 @@
 \providecommand \oddpage@label [2]{}
 \jmlr@workshop{Full Paper -- MIDL 2027 submission}
 \jmlr@title{Identifiability of Super-Resolved Spatial Gene Expression}{On the Identifiability of Histology-Guided Super-Resolved Spatial Gene Expression}
-\jmlr@author{\Name {Jiawei Zhong} \Email {deepsota.ai@gmail.com}\\ \addr DeepSOTA AI, San Jose, CA, USA \AND \Name {Sicheng Xu} \Email {}\\ \Name {Hui Zhang}\nametag {\thanks {Corresponding author}} \Email {huiz@shnu.edu.cn}\\ \addr College of Information, Mechanical and Electrical Engineering, Shanghai Normal University, China }{\Name {Jiawei Zhong} \Email {deepsota.ai@gmail.com}\\ \addr DeepSOTA AI, San Jose, CA, USA \AND \Name {Sicheng Xu} \Email {}\\ \Name {Hui Zhang}\nametag {\thanks {Corresponding author}} \Email {huiz@shnu.edu.cn}\\ \addr College of Information, Mechanical and Electrical Engineering, Shanghai Normal University, China }
+\jmlr@author{\Name {Jiawei Zhong} \Email {deepsota.ai@gmail.com}\\ \addr DeepSOTA AI, San Jose, CA, USA \AND \Name {Hui Zhang}\nametag {\thanks {Corresponding author}} \Email {huiz@shnu.edu.cn}\\ \addr College of Information, Mechanical and Electrical Engineering, Shanghai Normal University, China }{\Name {Jiawei Zhong} \Email {deepsota.ai@gmail.com}\\ \addr DeepSOTA AI, San Jose, CA, USA \AND \Name {Hui Zhang}\nametag {\thanks {Corresponding author}} \Email {huiz@shnu.edu.cn}\\ \addr College of Information, Mechanical and Electrical Engineering, Shanghai Normal University, China }
 \newlabel{jmlrstart}{{}{1}{}{mpfootnote.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.0.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction}{section.0.1}{}}
@@ -21,8 +21,8 @@
 \citation{batique2026uncertainty}
 \citation{bhadra2021hallucinations}
 \citation{xue2025inferring,elbialy2026spatialcell}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Study overview: (a) benchmark design separating spot-level supervision from the visual prior and held-out reference; (b) three core findings on identifiability, validator blindness, and local failures.}}{2}{figure.1}\protected@file@percent }
-\newlabel{fig:overview}{{1}{2}{Study overview: (a) benchmark design separating spot-level supervision from the visual prior and held-out reference; (b) three core findings on identifiability, validator blindness, and local failures}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Study overview.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:overview}{{1}{2}{Study overview}{figure.1}{}}
 \citation{zhao2021bayesspace}
 \citation{bergenstrahle2022xfuse}
 \citation{zhang2024istar}
@@ -35,34 +35,32 @@
 \citation{batique2026uncertainty}
 \citation{testa2026tidest}
 \citation{xue2025inferring,elbialy2026spatialcell}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.0.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}{Related Work}{section.0.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Sub-Spot Inference in Spatial Transcriptomics}{3}{subsection.0.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Evaluation of Super-Resolved Expression}{3}{subsection.0.2.2}\protected@file@percent }
 \citation{li2026spenhance}
 \citation{neufeld2024datathinning}
 \citation{bhadra2021hallucinations,wohlrapp2026evaluating}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{4}{section.0.2}\protected@file@percent }
-\newlabel{sec:related}{{2}{4}{Related Work}{section.0.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Sub-Spot Inference in Spatial Transcriptomics}{4}{subsection.0.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Evaluation of Super-Resolved Expression}{4}{subsection.0.2.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Validation Without a High-Resolution Reference}{4}{subsection.0.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{4}{section.0.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{4}{Method}{section.0.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Problem Statement}{4}{subsection.0.3.1}\protected@file@percent }
+\newlabel{sec:m-notation}{{3.1}{4}{Problem Statement}{subsection.0.3.1}{}}
+\newlabel{eq:template}{{1}{4}{Problem Statement}{equation.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The four methods as instances of Eq.~\eqref  {eq:template}}}{5}{table.1}\protected@file@percent }
 \newlabel{tab:methods}{{1}{5}{The four methods as instances of Eq.~\eqref {eq:template}}{table.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{5}{section.0.3}\protected@file@percent }
-\newlabel{sec:method}{{3}{5}{Method}{section.0.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Problem Statement}{5}{subsection.0.3.1}\protected@file@percent }
-\newlabel{sec:m-notation}{{3.1}{5}{Problem Statement}{subsection.0.3.1}{}}
-\newlabel{eq:template}{{1}{5}{Problem Statement}{equation.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}What Spot Counts Can Determine}{6}{subsection.0.3.2}\protected@file@percent }
-\newlabel{sec:m-ident}{{3.2}{6}{What Spot Counts Can Determine}{subsection.0.3.2}{}}
-\newlabel{prop:invariance}{{1}{6}{Invariance}{subsection.0.3.2}{}}
-\newlabel{eq:feasible_equal}{{2}{6}{What Spot Counts Can Determine}{equation.2}{}}
-\newlabel{eq:skellam_decay}{{3}{6}{What Spot Counts Can Determine}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Identifiability Limits of Spot Counts}{5}{subsection.0.3.2}\protected@file@percent }
+\newlabel{sec:m-ident}{{3.2}{5}{Identifiability Limits of Spot Counts}{subsection.0.3.2}{}}
+\newlabel{prop:invariance}{{1}{5}{Invariance}{subsection.0.3.2}{}}
+\newlabel{eq:feasible_equal}{{2}{5}{Identifiability Limits of Spot Counts}{equation.2}{}}
+\newlabel{eq:skellam_decay}{{3}{6}{Identifiability Limits of Spot Counts}{equation.3}{}}
 \newlabel{prop:minimal_correction}{{2}{6}{Minimal correction}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Experimental Design}{6}{subsection.0.3.3}\protected@file@percent }
+\newlabel{sec:m-pred}{{3.3}{6}{Experimental Design}{subsection.0.3.3}{}}
+\newlabel{eq:feasible_set}{{4}{6}{Experimental Design}{equation.4}{}}
 \citation{li2026spenhance}
 \citation{janesick2023xenium}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Experimental Design}{7}{subsection.0.3.3}\protected@file@percent }
-\newlabel{sec:m-pred}{{3.3}{7}{Experimental Design}{subsection.0.3.3}{}}
-\newlabel{eq:feasible_set}{{4}{7}{Experimental Design}{equation.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{7}{section.0.4}\protected@file@percent }
-\newlabel{sec:setup}{{4}{7}{Experimental Setup}{section.0.4}{}}
 \citation{zhang2024istar}
 \citation{xue2025inferring}
 \citation{li2026finest}
@@ -71,32 +69,34 @@
 \citation{chen2022hipt}
 \citation{simeoni2025dinov3}
 \citation{filiot2024phikonv2}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{7}{section.0.4}\protected@file@percent }
+\newlabel{sec:setup}{{4}{7}{Experimental Setup}{section.0.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Sections and the analyses that use them}}{8}{table.2}\protected@file@percent }
 \newlabel{tab:data}{{2}{8}{Sections and the analyses that use them}{table.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Results}{8}{section.0.5}\protected@file@percent }
 \newlabel{sec:results}{{5}{8}{Results}{section.0.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}The Spots Leave Sub-Spot Expression Open}{8}{subsection.0.5.1}\protected@file@percent }
 \newlabel{sec:meas}{{5.1}{8}{The Spots Leave Sub-Spot Expression Open}{subsection.0.5.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces (a) Ambiguity of the constructed alternative and split-half variability versus depth; (b) change in per-superpixel bounds with a second, offset grid. Both use the calibrated set $\mathcal  F$.}}{9}{figure.2}\protected@file@percent }
-\newlabel{fig:meas}{{2}{9}{(a) Ambiguity of the constructed alternative and split-half variability versus depth; (b) change in per-superpixel bounds with a second, offset grid. Both use the calibrated set $\mathcal F$}{figure.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Alternatives that differ substantially from the reference: spot-indistinguishable ($\mathcal  F_=$) and spot-consistent up to noise ($\mathcal  F^+$)}}{9}{table.3}\protected@file@percent }
 \newlabel{tab:alt}{{3}{9}{Alternatives that differ substantially from the reference: spot-indistinguishable ($\mathcal F_=$) and spot-consistent up to noise ($\mathcal F^+$)}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Ambiguity across sequencing depth and an offset spot grid.}}{9}{figure.2}\protected@file@percent }
+\newlabel{fig:meas}{{2}{9}{Ambiguity across sequencing depth and an offset spot grid}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Four methods on the three H\&E sections (8\,\textmu m)}}{10}{table.4}\protected@file@percent }
+\newlabel{tab:xm}{{4}{10}{Four methods on the three H\&E sections (8\um )}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Prediction Errors Largely Escape the Spots}{10}{subsection.0.5.2}\protected@file@percent }
 \newlabel{sec:pred}{{5.2}{10}{Prediction Errors Largely Escape the Spots}{subsection.0.5.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces One input, four methods: 8\,\textmu m\ maps in three 1\,mm test ROIs, with each panel's total relative to the Xenium reference.}}{11}{figure.3}\protected@file@percent }
-\newlabel{fig:maps}{{3}{11}{One input, four methods: 8\um \ maps in three 1\,mm test ROIs, with each panel's total relative to the Xenium reference}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Four methods on the three H\&E sections (8\,\textmu m)}}{11}{table.4}\protected@file@percent }
-\newlabel{tab:xm}{{4}{11}{Four methods on the three H\&E sections (8\um )}{table.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces 8\,\textmu m\ error relative to interpolation ($\sigma =50$\,\textmu m) per test ROI (gene median). scstGCN: median and range over three encoders; FineST: first seed; XFuse: where it predicts. Only iStar was run on mouse brain.}}{12}{figure.4}\protected@file@percent }
-\newlabel{fig:pred}{{4}{12}{8\um \ error relative to interpolation ($\sigma =50$\um ) per test ROI (gene median). scstGCN: median and range over three encoders; FineST: first seed; XFuse: where it predicts. Only iStar was run on mouse brain}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Per-ROI 8\,\textmu m\ prediction error relative to interpolation.}}{11}{figure.3}\protected@file@percent }
+\newlabel{fig:pred}{{3}{11}{Per-ROI 8\um \ prediction error relative to interpolation}{figure.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Model selection by count splitting among the four iStar ablation cells (three splits each)}}{12}{table.5}\protected@file@percent }
 \newlabel{tab:cs}{{5}{12}{Model selection by count splitting among the four iStar ablation cells (three splits each)}{table.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Objective and output-layer ablation of iStar (colon, 8\,\textmu m)}}{13}{table.6}\protected@file@percent }
-\newlabel{tab:abl}{{6}{13}{Objective and output-layer ablation of iStar (colon, 8\um )}{table.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Limitations}{14}{section.0.6}\protected@file@percent }
-\newlabel{sec:limits}{{6}{14}{Limitations}{section.0.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{14}{section.0.7}\protected@file@percent }
-\newlabel{sec:concl}{{7}{14}{Conclusion}{section.0.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Objective and output-layer ablation of iStar (colon, 8\,\textmu m)}}{12}{table.6}\protected@file@percent }
+\newlabel{tab:abl}{{6}{12}{Objective and output-layer ablation of iStar (colon, 8\um )}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Predicted 8\,\textmu m\ expression maps across four methods.}}{13}{figure.4}\protected@file@percent }
+\newlabel{fig:maps}{{4}{13}{Predicted 8\um \ expression maps across four methods}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Limitations}{13}{section.0.6}\protected@file@percent }
+\newlabel{sec:limits}{{6}{13}{Limitations}{section.0.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{13}{section.0.7}\protected@file@percent }
+\newlabel{sec:concl}{{7}{13}{Conclusion}{section.0.7}{}}
 \bibdata{refs}
 \bibcite{batique2026uncertainty}{{1}{2026}{{Batique et~al.}}{{Batique, Nonchev, Koelzer, and R{\"a}tsch}}}
 \bibcite{bergenstrahle2022xfuse}{{2}{2022}{{Bergenstr{\r a}hle et~al.}}{{Bergenstr{\r a}hle, He, Bergenstr{\r a}hle, Abalo, Mirzazadeh, Thrane, Ji, Andersson, Larsson, Stakenborg, Boeckxstaens, Khavari, Zou, Lundeberg, and Maaskola}}}
@@ -120,5 +120,5 @@
 \bibcite{zhang2024istar}{{20}{2024}{{Zhang et~al.}}{{Zhang, Schroeder, Yan, Yang, Hu, Lee, Cho, Susztak, Xu, Feldman, Lee, Furth, Wang, and Li}}}
 \bibcite{zhao2021bayesspace}{{21}{2021}{{Zhao et~al.}}{{Zhao, Stone, Ren, Guenthoer, Smythe, Pulliam, Williams, Uytingco, Taylor, Nghiem, Bielas, and Gottardo}}}
 \bibcite{zhu2025magnet}{{22}{2025}{{Zhu et~al.}}{{Zhu, Deng, Yao, Xiong, et~al.}}}
-\newlabel{jmlrend}{{7}{17}{end of Identifiability of Super-Resolved Spatial Gene Expression}{section*.3}{}}
-\gdef \@abspage@last{17}
+\newlabel{jmlrend}{{7}{16}{end of Identifiability of Super-Resolved Spatial Gene Expression}{section*.3}{}}
+\gdef \@abspage@last{16}

@@ -2,7 +2,13 @@
 \centering
 \includegraphics[width=0.60\linewidth]{fig2_prediction.pdf}
 \vspace{-5.5mm}
-\caption{8\um\ error relative to interpolation ($\sigma=50$\um) per test ROI (gene median). scstGCN: median and range over three encoders; FineST: first seed; XFuse: where it predicts. Only iStar was run on mouse brain.}
+\caption{Per-ROI 8\um\ prediction error relative to interpolation.}
 \label{fig:pred}
+\vspace{1.5mm}
+\parbox{\linewidth}{\scriptsize\raggedright
+\begin{itemize}[leftmargin=1.1em,nosep]
+\item Gene-median 8\um\ relative $L_1$ error divided by Gaussian interpolation ($\sigma=50$\um) per test ROI.
+\item scstGCN shows median and range over three encoders; FineST uses the first seed; XFuse is evaluated on its predicted support; mouse brain includes iStar only.
+\end{itemize}}
 \vspace{-3mm}
 \end{figure}
