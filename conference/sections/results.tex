@@ -24,13 +24,15 @@
 
 \input{floats/pred}
 
-\noindent\textbf{Slide-wide validation fails to catch severe local hallucinations.} Global slide averages mask compartment-level breakdowns (Fig.~\ref{fig:pred}). In colon smooth muscle (\textit{muscularis propria}), where epithelial markers should be silent, all four models hallucinate an artificial expression floor: for \textit{CEACAM5}, iStar predicts $\approx 955$ transcripts against a reference of 77 (12.4-fold, Fig.~\ref{fig:maps}), and median dense-gene totals in muscle reach 1.9--5.4$\times$ reference across iStar, scstGCN, and FineST (XFuse: $55\times$ for \textit{CEACAM5}; interpolation: 0.9--1.0$\times$). Held-out spot validation via count splitting does not reliably expose such failures (Table~\ref{tab:cs}): slide-wide squared error selects the locally worst configuration (iStar) in all 9 splits, and slide-wide Poisson deviance selects the best model in colon and mouse brain (6/9 splits) but still fails under Breast Rep2's blank H\&E. Only restricting deviance to the failing region—identified from the Xenium reference—ranks models by local error ($\tau=1$ in five of nine splits, one adjacent swap in the rest).
+\noindent\textbf{Slide-wide validation fails to catch severe local hallucinations.} Global slide averages mask compartment-level breakdowns (Fig.~\ref{fig:pred}). In colon smooth muscle (\textit{muscularis propria}), where epithelial markers should be silent, all four models hallucinate an artificial expression floor: for carcinoembryonic antigen-related cell adhesion molecule 5 (\textit{CEACAM5}), iStar predicts $\approx 955$ transcripts against a reference of 77 (12.4-fold, Fig.~\ref{fig:maps}), and median dense-gene totals in muscle reach 1.9--5.4$\times$ reference across iStar, scstGCN, and FineST (XFuse: $55\times$ for \textit{CEACAM5}; interpolation: 0.9--1.0$\times$). Held-out spot validation via count splitting does not reliably expose such failures (Table~\ref{tab:cs}): slide-wide squared error selects the locally worst configuration (iStar) in all 9 splits, and slide-wide Poisson deviance selects the best model in colon and mouse brain (6/9 splits) but still fails under Breast Rep2's blank H\&E. Only restricting deviance to the failing region—identified from the Xenium reference—ranks models by local error ($\tau=1$ in five of nine splits, one adjacent swap in the rest).
 
 \input{floats/cs}
 
 \noindent\textbf{iStar's smooth-muscle floor stems from its training formulation.} Crossing iStar's min-max spot-mean MSE with raw-sum Poisson likelihood, and its asymptotic $\mathrm{ELU}_{\alpha=0.01}+0.01$ output with an exponential, shows that replacing the objective eliminates most of the muscle floor at unchanged whole-slide error (muscle ratios dropping from 3.64/3.16 to 1.13/1.01, and 1.10/1.03 with exponential; Table~\ref{tab:abl}), whereas changing only the output helps partially. Because loss and target scaling change together, the floor reflects iStar's overall training formulation; meanwhile, XFuse's negative binomial floor shows that a count likelihood alone does not ensure regional fidelity.
 
 \input{floats/abl}
+
+Figure~\ref{fig:maps} also shows the breast-tumor example for erb-b2 receptor tyrosine kinase 2 (\textit{ERBB2}), alongside two colon examples for \textit{CEACAM5}.
 
 \input{floats/maps}
 

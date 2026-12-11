@@ -93,11 +93,11 @@ def main():
             if i == 0:
                 ax.set_title(cname, fontsize=7, loc="center")
             if j == 0:
-                ax.set_ylabel(f"{label}\n{gene}", color=INK, fontsize=6.5)
+                ax.set_ylabel(f"{label}\n$\\mathit{{{gene}}}$", color=INK, fontsize=6.5)
         if i in (0, 2):
             cb = fig.colorbar(im, ax=axes[i if i == 0 else slice(1, 3)], shrink=0.85, pad=0.01, extend="min",
                               aspect=12 if i == 0 else 25)
-            cb.set_label(f"{gene} per 8 µm", fontsize=6)
+            cb.set_label(f"$\\mathit{{{gene}}}$ per 8 µm", fontsize=6)
             cb.ax.tick_params(labelsize=5.5)
     save(fig, "fig_methods")
     for label, gene, m in panels:
