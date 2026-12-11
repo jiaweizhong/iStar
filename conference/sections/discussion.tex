@@ -1,16 +1,10 @@
 \section{Discussion}\label{sec:discussion}
 
-In research and translational pathology workflows, super-resolved maps may be viewed alongside
-pathology slides and interpreted as molecular evidence. They could inform assessments of
-therapeutic-target expression, immune infiltration, and molecularly defined tumor margins.
-However, a systematic expression floor can place a target or an entire epithelial population
-in a compartment where an independent reference shows no expression.
-
-Because such errors are systematic rather than patient-specific, cohort pooling can make them
-appear reproducible and biomarker-like. Spot-level checks do not reliably reveal these failures:
-only 9--16\% of the 8\um\ error survives spot aggregation, and slide-wide count validation does
-not reliably identify the locally more accurate model.
-
-For diagnostic or treatment-related applications, these maps need validation within specific
-tissue compartments against an independent high-resolution reference. Slide-wide agreement is
-not enough.
+The same problem shows up in clinical workflows. Super-resolved maps already sit alongside
+pathology slides and get read as molecular evidence. They are used to locate target expression,
+grade immune infiltration, and draw molecular margins. A reproducible floor can place a target,
+or a whole epithelial population, where the reference shows nothing. Because this kind of error
+is systematic rather than tied to one patient, it can look like a robust spatial biomarker once
+a cohort is pooled. Spot-level checks cannot see it at all. If these maps are to inform diagnostic
+or treatment-adjacent decisions, they need compartment-level validation against an independent
+high-resolution reference. Slide-wide agreement is not enough.
