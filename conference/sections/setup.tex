@@ -1,8 +1,8 @@
 \section{Experimental Setup}\label{sec:setup}
 
-\input{floats/data}
-
 \noindent\textbf{Data.} We used six public 10x Xenium sections from three tissues (Table~\ref{tab:data}). Transcripts with quality value at least 20 were pooled into pseudo-Visium spots of 55\um\ on a 100\um\ grid, which are the only expression data the models see; H\&E images were registered with the alignment supplied by 10x. In each section, five 1\,mm test regions (ROIs) and three calibration ROIs were chosen by fixed rules on Xenium-derived features (transcript density, tissue fraction and cell-type diversity) before any model was run; in colon, two of the test ROIs fall in smooth muscle. Most analyses use 16 \emph{dense} genes per section, the most highly expressed and the most spatially variable ones in the calibration ROIs.
+
+\input{floats/data}
 
 \noindent\textbf{Models and environment.} We reproduced iStar~\citep{zhang2024istar}, scstGCN~\citep{xue2025inferring}, FineST~\citep{li2026finest} and XFuse~\citep{bergenstrahle2022xfuse} from their publicly released source code with default settings in PyTorch on an NVIDIA RTX 5090 GPU, training on all spots and never on the reference; linear programs were solved with HiGHS via SciPy. Table~\ref{tab:methods} summarizes how each instantiates Eq.~\eqref{eq:template}. scstGCN's default UNI encoder~\citep{chen2024uni} was not available to us, so we ran it with HIPT~\citep{chen2022hipt}, DINOv3~\citep{simeoni2025dinov3} and Phikon-v2~\citep{filiot2024phikonv2} features; FineST was run in its grid mode on iStar's features and rescaled to the observed spot totals, since its objective does not fix the output scale. XFuse had not fully converged after 20{,}000 epochs, and we treat it as supporting evidence.
 
